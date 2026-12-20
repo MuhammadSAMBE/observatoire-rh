@@ -1,0 +1,25 @@
+---
+title: "Limites"
+---
+
+## Ce que le projet ne démontre pas
+
+Les données RH sont simulées. Les résultats décrivent le comportement d'un modèle, pas celui d'une collectivité : un taux d'absentéisme, un indice par direction ou une tendance n'ont de valeur ici que comme démonstration de méthode. La simulation reprend des ordres de grandeur publiés, mais ses paramètres ont été fixés à la main.
+
+Plusieurs effets ont été introduits volontairement pour que les analyses aient quelque chose à mesurer : allongement des délais de recrutement à partir de 2025, arrêts moins fréquents mais plus longs, lien entre durée de trajet et absentéisme. Les retrouver dans les résultats montre que la chaîne fonctionne, pas que ces effets existent.
+
+## Limites de méthode
+
+Les temps de trajet sont calculés en voiture, sans congestion, entre le centre de la commune de résidence et le site. Ils sous-estiment les trajets aux heures de pointe et ignorent les transports en commun.
+
+La projection des départs applique des taux par âge observés sur deux ans à une population qui vieillit ; elle ne modélise ni les départs pour invalidité, ni les carrières longues, ni l'effet d'une nouvelle réforme des retraites. La projection de la masse salariale est un calcul d'ordre de grandeur (GVT, noria, CNRACL, point d'indice), pas une prévision budgétaire.
+
+Les références nationales ne sont pas directement comparables : le taux publié par Relyens porte sur les seuls fonctionnaires affiliés à la CNRACL et assurés auprès de lui, les chiffres de la DGAFP proviennent de l'enquête Emploi et se comptent en jours d'absence déclarés sur une semaine de référence.
+
+## Limites techniques
+
+Le projet QGIS est écrit directement en XML, sans passer par PyQGIS ; il a été vérifié par analyse du fichier mais doit encore être ouvert dans QGIS. Le tableau de bord Metabase fonctionne en local et n'est montré ici que par des captures. Les applications publiées lisent des fichiers figés au 30 septembre 2026.
+
+## Ce qu'il faudrait pour un usage réel
+
+Brancher le pipeline sur une extraction réelle du SIRH, faire valider les règles de gestion par le service paie, faire valider la pseudonymisation et les seuils de diffusion par le délégué à la protection des données, planifier le chargement mensuel et confier la base à la DSI (sauvegardes, droits, supervision).

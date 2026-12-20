@@ -1,0 +1,33 @@
+---
+title: "Cartes"
+---
+
+Toutes les cartes sont agrégées : par territoire d'action, par commune lorsque 5 agents au moins y résident, par site. Les flux domicile-travail ne sont représentés qu'à partir de 5 agents.
+
+Chaque carte porte un titre, la date ou la période des données, une légende complète, une échelle, une flèche du nord et ses sources. Les quantités (effectifs, flux) sont représentées par la taille des cercles ou l'épaisseur des traits, les taux par des aplats en classes ordonnées. Les communes couvertes par le secret statistique sont hachurées, pour ne pas les confondre avec une classe faible.
+
+## Carte interactive
+
+<iframe class="carte" src="fichiers/carte_interactive.html" title="Carte interactive des sites et des territoires"></iframe>
+
+Survoler un territoire affiche son taux et ses effectifs ; cliquer sur un site ouvre sa fiche. Le fond est le Plan IGN de la Géoplateforme, passé en gris pour laisser la lecture aux données. Le fond CARTO Positron demande désormais une clé d'API : il est utilisé à la place du Plan IGN si une clé est renseignée dans `.env` (`CARTO_CLE`). Si le fond ne s'affiche pas, voir la [capture de la carte](fichiers/carte_interactive.png).
+
+## Résidence des agents
+
+![Agents résidents pour 1 000 habitants, par commune](fichiers/carte_residence_agents.png)
+
+La métropole montpelliéraine concentre la moitié des résidents et 56 % des postes. Les Hauts cantons comptent deux postes par agent résident : les sites y dépendent d'agents venus d'autres territoires.
+
+## Absentéisme par site
+
+![Taux d'absentéisme sur douze mois par site](fichiers/carte_absenteisme_sites.png)
+
+## Flux domicile-travail
+
+![Flux domicile-travail d'au moins 5 agents](fichiers/carte_flux_domicile_travail.png)
+
+Un agent résidant dans les Hauts cantons sur quatre et un agent du Biterrois sur cinq font plus de 45 minutes de trajet, contre un sur vingt dans la métropole. Les temps sont calculés par OSRM sur le réseau OpenStreetMap, sans congestion : ils sous-estiment les trajets aux heures de pointe.
+
+## Pour aller plus loin
+
+Le [GeoPackage](fichiers/diagnostic_territorial.gpkg) et le [projet QGIS](fichiers/diagnostic_territorial.qgz) contiennent les mêmes couches, avec les mêmes classes et couleurs que les cartes ci-dessus. Le projet comprend deux mises en page A4 paysage, « Résidence des agents » et « Flux domicile-travail », avec titre, légende, échelle, flèche du nord et sources, prêtes à exporter en PDF. Il utilise des chemins relatifs : il suffit de garder les deux fichiers dans le même dossier.

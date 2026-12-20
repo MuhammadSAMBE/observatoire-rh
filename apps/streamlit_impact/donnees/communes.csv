@@ -1,0 +1,342 @@
+code_commune,nom_commune,code_territoire,nom_territoire,lon_centre,lat_centre,population
+34307,Sussargues,T1,Métropole montpelliéraine,3.9884,43.7105,2840
+34164,Montaud,T1,Métropole montpelliéraine,3.9502,43.7422,1014
+34058,Castries,T1,Métropole montpelliéraine,3.9853,43.6905,6883
+34202,Pignan,T1,Métropole montpelliéraine,3.742,43.5819,8431
+34077,Clapiers,T1,Métropole montpelliéraine,3.8848,43.666,6006
+34227,Restinclières,T1,Métropole montpelliéraine,4.0393,43.7238,2612
+34134,Lavérune,T1,Métropole montpelliéraine,3.8003,43.5848,3302
+34270,Saint-Jean-de-Védas,T1,Métropole montpelliéraine,3.8329,43.5732,13328
+34259,Saint-Georges-d'Orques,T1,Métropole montpelliéraine,3.775,43.6167,5676
+34256,Saint-Geniès-des-Mourgues,T1,Métropole montpelliéraine,4.0382,43.6972,2148
+34249,Saint-Drézéry,T1,Métropole montpelliéraine,3.9764,43.7308,3006
+34244,Saint-Brès,T1,Métropole montpelliéraine,4.0377,43.6656,3623
+34022,Baillargues,T1,Métropole montpelliéraine,4.0102,43.6565,7829
+34129,Lattes,T1,Métropole montpelliéraine,3.899,43.567,17351
+34123,Juvignac,T1,Métropole montpelliéraine,3.7908,43.6173,14055
+34179,Murviel-lès-Montpellier,T1,Métropole montpelliéraine,3.7405,43.6116,2075
+34120,Jacou,T1,Métropole montpelliéraine,3.9138,43.6648,6924
+34295,Saussan,T1,Métropole montpelliéraine,3.7829,43.5685,2069
+34172,Montpellier,T1,Métropole montpelliéraine,3.8742,43.61,310240
+34116,Grabels,T1,Métropole montpelliéraine,3.7894,43.6503,9092
+34327,Vendargues,T1,Métropole montpelliéraine,3.9657,43.6624,7262
+34095,Fabrègues,T1,Métropole montpelliéraine,3.7737,43.5312,7447
+34090,Le Crès,T1,Métropole montpelliéraine,3.9343,43.6513,9226
+34169,Montferrier-sur-Lez,T1,Métropole montpelliéraine,3.8621,43.6677,4135
+34088,Cournonterral,T1,Métropole montpelliéraine,3.7072,43.5712,7359
+34198,Pérols,T1,Métropole montpelliéraine,3.9512,43.5609,9615
+34217,Prades-le-Lez,T1,Métropole montpelliéraine,3.8648,43.7079,6184
+34087,Cournonsec,T1,Métropole montpelliéraine,3.7024,43.5395,3616
+34057,Castelnau-le-Lez,T1,Métropole montpelliéraine,3.9113,43.6372,26058
+34027,Beaulieu,T1,Métropole montpelliéraine,4.0256,43.7293,2264
+34337,Villeneuve-lès-Maguelone,T1,Métropole montpelliéraine,3.8589,43.5119,10872
+34342,Viols-en-Laval,T2,Est héraultais,3.7398,43.7435,231
+34192,Palavas-les-Flots,T2,Est héraultais,3.9346,43.5323,6133
+34280,Saint-Nazaire-de-Pézan,T2,Est héraultais,4.1177,43.6348,625
+34195,Pégairolles-de-Buèges,T2,Est héraultais,3.5741,43.8066,54
+34060,Causse-de-la-Selle,T2,Est héraultais,3.6324,43.7926,454
+34343,Viols-le-Fort,T2,Est héraultais,3.6901,43.735,1229
+34005,Agonès,T2,Est héraultais,3.7241,43.899,319
+34276,Saint-Mathieu-de-Tréviers,T2,Est héraultais,3.8628,43.7679,4979
+34274,Saint-Martin-de-Londres,T2,Est héraultais,3.7119,43.7953,2696
+34340,Villetelle,T2,Est héraultais,4.1381,43.7248,1768
+34066,Cazevieille,T2,Est héraultais,3.7869,43.7664,233
+34067,Cazilhac,T2,Est héraultais,3.694,43.9176,1605
+34272,Saint-Just,T2,Est héraultais,4.1108,43.657,3293
+34236,Rouet,T2,Est héraultais,3.8184,43.8254,71
+34238,Saint-André-de-Buèges,T2,Est héraultais,3.6438,43.8539,47
+34240,Saint-Aunès,T2,Est héraultais,3.97,43.6341,4530
+34242,Saint-Bauzille-de-Montmel,T2,Est héraultais,3.9434,43.7762,1246
+34243,Saint-Bauzille-de-Putois,T2,Est héraultais,3.757,43.9025,1766
+34314,Le Triadou,T2,Est héraultais,3.8574,43.7358,737
+34246,Entre-Vignes,T2,Est héraultais,4.081,43.7193,2200
+34247,Saint-Clément-de-Rivière,T2,Est héraultais,3.8447,43.6831,5218
+34248,Sainte-Croix-de-Quintillargues,T2,Est héraultais,3.9104,43.7675,984
+34266,Saint-Jean-de-Cuculles,T2,Est héraultais,3.8347,43.7535,531
+34265,Saint-Jean-de-Cornies,T2,Est héraultais,4.0038,43.7456,858
+34255,Saint-Gély-du-Fesc,T2,Est héraultais,3.81,43.6897,10472
+34264,Saint-Jean-de-Buèges,T2,Est héraultais,3.602,43.8337,208
+34263,Saint-Hilaire-de-Beauvoir,T2,Est héraultais,4.0175,43.752,461
+34078,Claret,T2,Est héraultais,3.8764,43.8554,1745
+34309,Teyran,T2,Est héraultais,3.9258,43.688,4787
+34344,La Grande-Motte,T2,Est héraultais,4.072,43.571,8440
+34082,Combaillaux,T2,Est héraultais,3.7847,43.6744,2001
+34099,Ferrières-les-Verreries,T2,Est héraultais,3.8026,43.8654,47
+34102,Fontanès,T2,Est héraultais,3.9203,43.7936,358
+34033,Boisseron,T2,Est héraultais,4.0747,43.7535,2185
+34297,Sauteyrargues,T2,Est héraultais,3.9187,43.8311,441
+34110,Galargues,T2,Est héraultais,4.0141,43.7844,752
+34111,Ganges,T2,Est héraultais,3.7039,43.9448,3724
+34112,Garrigues,T2,Est héraultais,4.0129,43.7996,236
+34115,Gorniès,T2,Est héraultais,3.6224,43.8848,103
+34296,Saussines,T2,Est héraultais,4.05,43.7581,1001
+34118,Guzargues,T2,Est héraultais,3.923,43.728,502
+34294,Saturargues,T2,Est héraultais,4.1174,43.7136,1022
+34127,Lansargues,T2,Est héraultais,4.0789,43.6314,3233
+34128,Laroque,T2,Est héraultais,3.7333,43.9253,1668
+34131,Lauret,T2,Est héraultais,3.881,43.8309,626
+34322,Valflaunès,T2,Est héraultais,3.8597,43.8048,795
+34290,Saint-Vincent-de-Barbeyrargues,T2,Est héraultais,3.8765,43.712,775
+34288,Saint-Sériès,T2,Est héraultais,4.1069,43.7365,972
+34145,Lunel,T2,Est héraultais,4.1329,43.678,26623
+34146,Lunel-Viel,T2,Est héraultais,4.0821,43.6803,4507
+34042,Brissac,T2,Est héraultais,3.7119,43.8681,615
+34043,Buzignargues,T2,Est héraultais,3.9951,43.7721,378
+34151,Marsillargues,T2,Est héraultais,4.1346,43.6376,6988
+34152,Mas-de-Londres,T2,Est héraultais,3.7773,43.7856,674
+34153,Les Matelles,T2,Est héraultais,3.8083,43.7281,2068
+34154,Mauguio,T2,Est héraultais,4.0128,43.5915,16522
+34321,Valergues,T2,Est héraultais,4.0572,43.6718,2238
+34048,Campagne,T2,Est héraultais,4.0332,43.7868,318
+34320,Vailhauquès,T2,Est héraultais,3.7304,43.6652,2722
+34050,Candillargues,T2,Est héraultais,4.0641,43.6184,2091
+34171,Montoulieu,T2,Est héraultais,3.8019,43.9157,189
+34174,Moulès-et-Baucels,T2,Est héraultais,3.7561,43.9488,875
+34176,Mudaison,T2,Est héraultais,4.037,43.6406,3009
+34177,Murles,T2,Est héraultais,3.7551,43.7012,353
+34014,Assas,T2,Est héraultais,3.9039,43.7144,1405
+34318,Vacquières,T2,Est héraultais,3.953,43.8286,772
+34185,Notre-Dame-de-Londres,T2,Est héraultais,3.7546,43.8376,520
+34024,Balaruc-le-Vieux,T3,Bassin de Thau,3.6971,43.465,2737
+34143,Loupian,T3,Bassin de Thau,3.6279,43.4509,2169
+34157,Mèze,T3,Bassin de Thau,3.5843,43.4323,12669
+34039,Bouzigues,T3,Bassin de Thau,3.6563,43.445,1601
+34333,Vic-la-Gardiole,T3,Bassin de Thau,3.8046,43.4838,3428
+34213,Poussan,T3,Bassin de Thau,3.6623,43.4976,6797
+34165,Montbazin,T3,Bassin de Thau,3.6694,43.5325,2877
+34113,Gigean,T3,Bassin de Thau,3.7242,43.4953,6639
+34159,Mireval,T3,Bassin de Thau,3.8022,43.5158,3301
+34150,Marseillan,T3,Bassin de Thau,3.556,43.3543,8414
+34341,Villeveyrac,T3,Bassin de Thau,3.5931,43.4956,3972
+34108,Frontignan,T3,Bassin de Thau,3.7493,43.4486,24136
+34023,Balaruc-les-Bains,T3,Bassin de Thau,3.6922,43.4476,7139
+34301,Sète,T3,Bassin de Thau,3.6441,43.3844,45337
+34278,Saint-Michel,T4,Cœur d'Hérault,3.4057,43.8429,60
+34208,Popian,T4,Cœur d'Hérault,3.534,43.6233,380
+34016,Aumelas,T4,Cœur d'Hérault,3.6056,43.5768,624
+34122,Jonquières,T4,Cœur d'Hérault,3.4781,43.6747,590
+34205,Les Plans,T4,Cœur d'Hérault,3.2712,43.7619,315
+34124,Lacoste,T4,Cœur d'Hérault,3.4211,43.6557,303
+34125,Lagamas,T4,Cœur d'Hérault,3.5319,43.6755,111
+34292,Salasc,T4,Cœur d'Hérault,3.3088,43.6249,357
+34047,Campagnan,T4,Cœur d'Hérault,3.4936,43.5406,714
+34188,Olmet-et-Villecun,T4,Cœur d'Hérault,3.3021,43.7097,163
+34204,Plaissan,T4,Cœur d'Hérault,3.5303,43.5597,1718
+34036,Le Bosc,T4,Cœur d'Hérault,3.3896,43.6985,1435
+34282,Saint-Paul-et-Valmalle,T4,Cœur d'Hérault,3.6843,43.6152,1394
+34132,Lauroux,T4,Cœur d'Hérault,3.2798,43.7914,214
+34133,Lavalette,T4,Cœur d'Hérault,3.2691,43.6959,53
+34315,Usclas-d'Hérault,T4,Cœur d'Hérault,3.4667,43.522,439
+34012,Argelliers,T4,Cœur d'Hérault,3.6764,43.7326,1002
+34323,Valmascle,T4,Cœur d'Hérault,3.3003,43.5999,52
+34267,Saint-Jean-de-Fos,T4,Cœur d'Hérault,3.5463,43.6955,1745
+34137,Liausson,T4,Cœur d'Hérault,3.3604,43.6384,156
+34138,Lieuran-Cabrières,T4,Cœur d'Hérault,3.4096,43.5907,335
+34239,Saint-André-de-Sangonis,T4,Cœur d'Hérault,3.5056,43.6492,6427
+34241,Saint-Bauzille-de-la-Sylve,T4,Cœur d'Hérault,3.5614,43.6129,947
+34197,Péret,T4,Cœur d'Hérault,3.4016,43.5763,1137
+34317,La Vacquerie-et-Saint-Martin-de-Castries,T4,Cœur d'Hérault,3.4827,43.7939,210
+34233,Roqueredonde,T4,Cœur d'Hérault,3.1964,43.7941,211
+34142,Lodève,T4,Cœur d'Hérault,3.2949,43.7296,7251
+34316,Usclas-du-Bosc,T4,Cœur d'Hérault,3.3967,43.7249,250
+34196,Pégairolles-de-l'Escalette,T4,Cœur d'Hérault,3.3337,43.8136,151
+34268,Saint-Jean-de-la-Blaquière,T4,Cœur d'Hérault,3.4304,43.7077,698
+34173,Montpeyroux,T4,Cœur d'Hérault,3.5011,43.7109,1449
+34251,Saint-Étienne-de-Gourgas,T4,Cœur d'Hérault,3.3869,43.7869,517
+34041,Brignac,T4,Cœur d'Hérault,3.4704,43.6228,978
+34253,Saint-Félix-de-l'Héras,T4,Cœur d'Hérault,3.3195,43.8351,33
+34254,Saint-Félix-de-Lodez,T4,Cœur d'Hérault,3.4682,43.6595,1135
+34281,Saint-Pargoire,T4,Cœur d'Hérault,3.5416,43.5268,2501
+34231,Romiguières,T4,Cœur d'Hérault,3.2364,43.8167,24
+34175,Mourèze,T4,Cœur d'Hérault,3.3476,43.6177,176
+34072,Celles,T4,Cœur d'Hérault,3.3567,43.668,26
+34230,Les Rives,T4,Cœur d'Hérault,3.2635,43.8562,150
+34261,Saint-Guilhem-le-Désert,T4,Cœur d'Hérault,3.5439,43.7536,237
+34262,Saint-Guiraud,T4,Cœur d'Hérault,3.4508,43.6802,267
+34313,Tressan,T4,Cœur d'Hérault,3.487,43.5718,683
+34076,Ceyras,T4,Cœur d'Hérault,3.4628,43.6512,1404
+34338,Villeneuvette,T4,Cœur d'Hérault,3.3977,43.6107,65
+34186,Octon,T4,Cœur d'Hérault,3.2936,43.6588,521
+34079,Clermont-l'Hérault,T4,Cœur d'Hérault,3.4017,43.6323,9461
+34283,Saint-Pierre-de-la-Fage,T4,Cœur d'Hérault,3.4201,43.7938,122
+34051,Canet,T4,Cœur d'Hérault,3.4821,43.5992,3619
+34194,Paulhan,T4,Cœur d'Hérault,3.4599,43.5378,4039
+34222,Puilacher,T4,Cœur d'Hérault,3.5036,43.5655,657
+34221,Puéchabon,T4,Cœur d'Hérault,3.604,43.7238,509
+34220,Le Puech,T4,Cœur d'Hérault,3.3286,43.6841,262
+34306,Soumont,T4,Cœur d'Hérault,3.3507,43.7237,246
+34064,Le Caylar,T4,Cœur d'Hérault,3.3102,43.8717,460
+34215,Pouzols,T4,Cœur d'Hérault,3.5083,43.6224,953
+34091,Le Cros,T4,Cœur d'Hérault,3.3675,43.8825,60
+34029,Bélarga,T4,Cœur d'Hérault,3.5001,43.5547,664
+34328,Vendémian,T4,Cœur d'Hérault,3.5611,43.5808,1149
+34212,Poujols,T4,Cœur d'Hérault,3.3168,43.7734,190
+34010,Aniane,T4,Cœur d'Hérault,3.5911,43.686,2979
+34304,Soubès,T4,Cœur d'Hérault,3.35,43.7817,948
+34303,Sorbs,T4,Cœur d'Hérault,3.4069,43.8884,40
+34013,Aspiran,T4,Cœur d'Hérault,3.4499,43.5654,1672
+34011,Arboras,T4,Cœur d'Hérault,3.4734,43.7205,107
+34156,Mérifons,T4,Cœur d'Hérault,3.2849,43.6361,62
+34103,Fontès,T4,Cœur d'Hérault,3.3881,43.5414,1060
+34277,Saint-Maurice-Navacelles,T4,Cœur d'Hérault,3.5039,43.8427,185
+34106,Fozières,T4,Cœur d'Hérault,3.354,43.7517,194
+34287,Saint-Saturnin-de-Lucian,T4,Cœur d'Hérault,3.4685,43.7085,303
+34035,La Boissière,T4,Cœur d'Hérault,3.6472,43.6594,1072
+34286,Saint-Privat,T4,Cœur d'Hérault,3.4285,43.7535,461
+34045,Cabrières,T4,Cœur d'Hérault,3.3473,43.5779,560
+34114,Gignac,T4,Cœur d'Hérault,3.5661,43.6416,6651
+34180,Nébian,T4,Cœur d'Hérault,3.4357,43.5999,1634
+34210,Le Pouget,T4,Cœur d'Hérault,3.5184,43.5919,2122
+34163,Montarnaud,T4,Cœur d'Hérault,3.7053,43.648,4208
+34214,Pouzolles,T5,Biterrois,3.2727,43.478,1233
+34002,Adissan,T5,Biterrois,3.4254,43.5358,1371
+34003,Agde,T5,Biterrois,3.4838,43.3084,29939
+34009,Alignan-du-Vent,T5,Biterrois,3.3389,43.4678,1796
+34015,Assignan,T5,Biterrois,2.8864,43.3997,174
+34017,Aumes,T5,Biterrois,3.4695,43.4632,498
+34018,Autignac,T5,Biterrois,3.1636,43.4991,982
+34021,Babeau-Bouldoux,T5,Biterrois,2.8918,43.4395,309
+34025,Bassan,T5,Biterrois,3.2563,43.4093,2383
+34031,Bessan,T5,Biterrois,3.4141,43.3566,5838
+34032,Béziers,T5,Biterrois,3.2342,43.3481,81545
+34037,Boujan-sur-Libron,T5,Biterrois,3.2628,43.3803,3619
+34044,Cabrerolles,T5,Biterrois,3.1226,43.5363,343
+34052,Capestang,T5,Biterrois,3.0501,43.3184,3514
+34056,Castelnau-de-Guers,T5,Biterrois,3.4718,43.436,1208
+34061,Causses-et-Veyran,T5,Biterrois,3.0897,43.4656,613
+34062,Caussiniojouls,T5,Biterrois,3.1581,43.5461,164
+34063,Caux,T5,Biterrois,3.3709,43.5031,2718
+34065,Cazedarnes,T5,Biterrois,3.0299,43.4225,682
+34068,Cazouls-d'Hérault,T5,Biterrois,3.4566,43.4996,420
+34069,Cazouls-lès-Béziers,T5,Biterrois,3.0923,43.3971,5261
+34070,Cébazan,T5,Biterrois,2.9922,43.4063,646
+34073,Cers,T5,Biterrois,3.3176,43.3314,2503
+34074,Cessenon-sur-Orb,T5,Biterrois,3.0363,43.4533,2410
+34081,Colombiers,T5,Biterrois,3.1415,43.3175,2814
+34084,Corneilhan,T5,Biterrois,3.1927,43.4026,1622
+34085,Coulobres,T5,Biterrois,3.2746,43.4506,367
+34089,Creissan,T5,Biterrois,3.0021,43.3759,1436
+34092,Cruzy,T5,Biterrois,2.9244,43.3528,992
+34094,Espondeilhan,T5,Biterrois,3.2594,43.4385,1268
+34096,Faugères,T5,Biterrois,3.174,43.5665,548
+34101,Florensac,T5,Biterrois,3.4617,43.382,5254
+34104,Fos,T5,Biterrois,3.2451,43.567,133
+34105,Fouzilhon,T5,Biterrois,3.24,43.5095,243
+34109,Gabian,T5,Biterrois,3.2621,43.5182,886
+34130,Laurens,T5,Biterrois,3.1981,43.5185,1815
+34135,Lespignan,T5,Biterrois,3.1689,43.2737,3414
+34136,Lézignan-la-Cèbe,T5,Biterrois,3.4405,43.4923,1580
+34139,Lieuran-lès-Béziers,T5,Biterrois,3.2324,43.4109,1486
+34140,Lignan-sur-Orb,T5,Biterrois,3.1728,43.383,3227
+34147,Magalas,T5,Biterrois,3.2216,43.4778,3582
+34148,Maraussan,T5,Biterrois,3.154,43.3733,4789
+34149,Margon,T5,Biterrois,3.3048,43.4877,778
+34155,Maureilhan,T5,Biterrois,3.0982,43.3517,2495
+34161,Montady,T5,Biterrois,3.1177,43.3277,3990
+34162,Montagnac,T5,Biterrois,3.5067,43.4709,4515
+34166,Montblanc,T5,Biterrois,3.3569,43.3775,2932
+34167,Montels,T5,Biterrois,3.0294,43.2889,247
+34168,Montesquieu,T5,Biterrois,3.2708,43.5637,75
+34170,Montouliers,T5,Biterrois,2.9068,43.3356,242
+34178,Murviel-lès-Béziers,T5,Biterrois,3.1362,43.4597,3000
+34181,Neffiès,T5,Biterrois,3.3363,43.5381,1008
+34182,Nézignan-l'Évêque,T5,Biterrois,3.4052,43.4222,1718
+34183,Nissan-lez-Enserune,T5,Biterrois,3.1051,43.282,4124
+34184,Nizas,T5,Biterrois,3.4167,43.5127,662
+34191,Pailhès,T5,Biterrois,3.1854,43.4386,622
+34199,Pézenas,T5,Biterrois,3.418,43.4616,7797
+34201,Pierrerue,T5,Biterrois,2.9643,43.4464,289
+34203,Pinet,T5,Biterrois,3.5149,43.4099,2049
+34206,Poilhes,T5,Biterrois,3.0915,43.304,548
+34207,Pomérols,T5,Biterrois,3.5142,43.3952,2299
+34209,Portiragnes,T5,Biterrois,3.3458,43.3024,3530
+34001,Abeilhan,T5,Biterrois,3.3026,43.46,1850
+34218,Prades-sur-Vernazobre,T5,Biterrois,2.9747,43.459,374
+34223,Puimisson,T5,Biterrois,3.2084,43.4376,1225
+34224,Puissalicon,T5,Biterrois,3.2377,43.4552,1353
+34225,Puisserguier,T5,Biterrois,3.056,43.379,3078
+34226,Quarante,T5,Biterrois,2.9881,43.353,1776
+34234,Roquessels,T5,Biterrois,3.2297,43.5514,119
+34237,Roujan,T5,Biterrois,3.3082,43.5119,2336
+34245,Saint-Chinian,T5,Biterrois,2.9276,43.4274,1811
+34258,Saint-Geniès-de-Fontedit,T5,Biterrois,3.1734,43.4685,1722
+34279,Saint-Nazaire-de-Ladarez,T5,Biterrois,3.0847,43.5206,327
+34285,Saint-Pons-de-Mauchiens,T5,Biterrois,3.5136,43.5102,667
+34289,Saint-Thibéry,T5,Biterrois,3.3939,43.3931,3132
+34298,Sauvian,T5,Biterrois,3.2541,43.2885,5608
+34299,Sérignan,T5,Biterrois,3.3011,43.271,8588
+34300,Servian,T5,Biterrois,3.3017,43.4121,5517
+34310,Thézan-lès-Béziers,T5,Biterrois,3.1593,43.4126,3124
+34311,Tourbes,T5,Biterrois,3.3722,43.4449,1936
+34319,Vailhan,T5,Biterrois,3.2958,43.558,142
+34324,Valras-Plage,T5,Biterrois,3.2909,43.2471,4432
+34325,Valros,T5,Biterrois,3.3648,43.4193,1685
+34329,Vendres,T5,Biterrois,3.2304,43.2569,2616
+34332,Vias,T5,Biterrois,3.3948,43.3091,5952
+34336,Villeneuve-lès-Béziers,T5,Biterrois,3.2909,43.3178,4500
+34339,Villespassans,T5,Biterrois,2.9161,43.3812,185
+34008,Les Aires,T6,Hauts cantons,3.0676,43.5687,618
+34193,Pardailhan,T6,Hauts cantons,2.8288,43.447,193
+34190,Oupia,T6,Hauts cantons,2.7791,43.2897,274
+34189,Olonzac,T6,Hauts cantons,2.7431,43.2816,1693
+34187,Olargues,T6,Hauts cantons,2.9173,43.538,488
+34284,Saint-Pons-de-Thomières,T6,Hauts cantons,2.7498,43.4823,1706
+34331,Verreries-de-Moussans,T6,Hauts cantons,2.6794,43.45,84
+34160,Mons,T6,Hauts cantons,2.9755,43.5716,678
+34158,Minerve,T6,Hauts cantons,2.7166,43.3624,98
+34144,Lunas-les-Châteaux,T6,Hauts cantons,3.1951,43.6977,832
+34007,Aigues-Vives,T6,Hauts cantons,2.8231,43.3503,476
+34141,La Livinière,T6,Hauts cantons,2.637,43.3377,530
+34291,Saint-Vincent-d'Olargues,T6,Hauts cantons,2.8693,43.558,355
+34126,Lamalou-les-Bains,T6,Hauts cantons,3.0847,43.5982,2389
+34293,La Salvetat-sur-Agout,T6,Hauts cantons,2.6915,43.6027,1108
+34121,Joncels,T6,Hauts cantons,3.1834,43.7691,256
+34119,Hérépian,T6,Hauts cantons,3.1194,43.5923,1594
+34117,Graissessac,T6,Hauts cantons,3.0873,43.6866,554
+34107,Fraisse-sur-Agout,T6,Hauts cantons,2.7992,43.5964,319
+34028,Bédarieux,T6,Hauts cantons,3.1637,43.6113,5804
+34334,Vieussan,T6,Hauts cantons,2.9975,43.5402,267
+34335,Villemagne-l'Argentière,T6,Hauts cantons,3.1208,43.6189,415
+34100,Ferrières-Poussarou,T6,Hauts cantons,2.9065,43.4811,74
+34302,Siran,T6,Hauts cantons,2.6641,43.3298,754
+34098,Ferrals-les-Montagnes,T6,Hauts cantons,2.6392,43.4174,156
+34097,Félines-Minervois,T6,Hauts cantons,2.582,43.3571,502
+34305,Le Soulié,T6,Hauts cantons,2.6862,43.5397,137
+34086,Courniou,T6,Hauts cantons,2.6951,43.4889,610
+34083,Combes,T6,Hauts cantons,3.0511,43.6025,318
+34308,Taussac-la-Billière,T6,Hauts cantons,3.0766,43.6339,460
+34080,Colombières-sur-Orb,T6,Hauts cantons,3.0078,43.5858,498
+34006,Aigne,T6,Hauts cantons,2.7922,43.3241,301
+34026,Beaufort,T6,Hauts cantons,2.7705,43.3032,214
+34312,La Tour-sur-Orb,T6,Hauts cantons,3.1522,43.6632,1350
+34075,Cesseras,T6,Hauts cantons,2.7018,43.3311,435
+34071,Ceilhes-et-Rocozels,T6,Hauts cantons,3.0998,43.8093,242
+34059,La Caunette,T6,Hauts cantons,2.7895,43.3689,326
+34055,Castanet-le-Haut,T6,Hauts cantons,2.95,43.6771,224
+34054,Cassagnoles,T6,Hauts cantons,2.5994,43.3994,109
+34053,Carlencas-et-Levas,T6,Hauts cantons,3.2191,43.627,110
+34020,Azillanet,T6,Hauts cantons,2.7475,43.3263,357
+34049,Camplong,T6,Hauts cantons,3.1056,43.6842,212
+34046,Cambon-et-Salvergues,T6,Hauts cantons,2.8877,43.6249,52
+34040,Brenas,T6,Hauts cantons,3.2521,43.6402,58
+34038,Le Bousquet-d'Orb,T6,Hauts cantons,3.1495,43.7011,1599
+34004,Agel,T6,Hauts cantons,2.8544,43.3498,240
+34019,Avène,T6,Hauts cantons,3.1107,43.7513,294
+34326,Vélieux,T6,Hauts cantons,2.7446,43.3931,95
+34034,Boisset,T6,Hauts cantons,2.6847,43.4041,43
+34030,Berlou,T6,Hauts cantons,2.948,43.4997,211
+34260,Saint-Gervais-sur-Mare,T6,Hauts cantons,3.0535,43.6627,859
+34257,Saint-Geniès-de-Varensal,T6,Hauts cantons,3.002,43.688,202
+34252,Saint-Étienne-Estréchoux,T6,Hauts cantons,3.1048,43.6608,259
+34250,Saint-Étienne-d'Albagnan,T6,Hauts cantons,2.8634,43.5342,302
+34235,Rosis,T6,Hauts cantons,2.9989,43.6295,279
+34232,Roquebrun,T6,Hauts cantons,2.9978,43.5065,601
+34269,Saint-Jean-de-Minervois,T6,Hauts cantons,2.8187,43.4051,131
+34229,Riols,T6,Hauts cantons,2.7995,43.4985,708
+34271,Saint-Julien,T6,Hauts cantons,2.8955,43.583,228
+34228,Rieussec,T6,Hauts cantons,2.7302,43.4186,82
+34273,Saint-Martin-de-l'Arçon,T6,Hauts cantons,2.9865,43.582,101
+34219,Prémian,T6,Hauts cantons,2.8217,43.5401,479
+34216,Le Pradal,T6,Hauts cantons,3.0954,43.6333,319
+34211,Le Poujol-sur-Orb,T6,Hauts cantons,3.0528,43.5848,947
+34200,Pézènes-les-Mines,T6,Hauts cantons,3.2444,43.6002,237

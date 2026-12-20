@@ -1,0 +1,35 @@
+---
+title: "Applications"
+---
+
+Les deux applications lisent uniquement des fichiers agrégés, où aucune cellule ne porte sur moins de 5 agents. Elles peuvent donc être publiées sans exposer de donnée individuelle.
+
+## Étude prospective (R Shiny)
+
+L'application projette sur dix ans les départs à la retraite et la masse salariale de l'emploi permanent. Les taux de départ par âge sont ceux observés entre septembre 2024 et septembre 2026. Les paramètres réglables sont la propension au départ, le GVT positif, l'écart de coût entre partant et remplaçant (effet de noria), le taux de remplacement des départs, la revalorisation du point d'indice et le taux employeur CNRACL au-delà de 2028.
+
+[Lien vers l'application publiée : à compléter après déploiement sur shinyapps.io.]{.mention}
+
+![Application de prospective](fichiers/shiny_prospective.png)
+
+## Étude d'impact (Streamlit)
+
+L'application répond à la demande décrite dans la fiche d'exemple : regrouper deux sites sur un site candidat et mesurer l'effet sur les trajets des agents (temps, distance, nombre d'agents dont le trajet s'allonge de plus de 15 minutes), sur les émissions et sur les coûts de déplacement, avec ou sans télétravail. Les sites candidats ont été géocodés par la Base adresse nationale et les temps calculés par OSRM.
+
+Elle présente aussi le lien entre durée de trajet et absentéisme. Ce lien a été introduit dans la simulation : l'application montre comment le mesurer, pas qu'il existe.
+
+[Lien vers l'application publiée : à compléter après déploiement sur Streamlit Community Cloud.]{.mention}
+
+![Application d'étude d'impact](fichiers/streamlit_impact.png)
+
+## Tableau de bord Metabase
+
+Le tableau de bord tourne en local (Docker). Il est créé par un script qui appelle l'API de Metabase : 26 questions, dont deux cartes, et deux filtres, le mois de référence et la direction. Sous chaque indicateur clé, l'écart avec l'année précédente est calculé en SQL et rédigé en français : en points pour les taux, en valeur pour les autres indicateurs. Les stocks sont mesurés en fin de mois, les flux sur 12 mois glissants.
+
+![Tableau de bord complet, ensemble de la collectivité, septembre 2026](fichiers/metabase_tableau_de_bord.png)
+
+![Le même tableau de bord filtré sur la direction des routes, décembre 2025](fichiers/metabase_filtre_direction.png)
+
+## Documentation de l'infocentre
+
+La [documentation dbt](fichiers/dbt_docs/index.html) décrit chaque modèle, ses colonnes et ses tests, avec le graphe de lignage.

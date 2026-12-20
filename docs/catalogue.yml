@@ -1,0 +1,141 @@
+# Catalogue des jeux de données de l'observatoire. Source du fichier docs/catalogue.md.
+jeux:
+  - identifiant: sirh-extraction
+    titre: Extraction mensuelle du SIRH (simulée)
+    description: >-
+      Agents, postes, affectations, absences et éléments de paie du Département fictif, du 1er janvier 2023
+      au 30 septembre 2026. Données générées par simulation (graine 34) puis pseudonymisées par HMAC-SHA256.
+      L'extraction nominative n'est jamais versionnée.
+    producteur: Service Études et Données (DGA RH), Département fictif
+    source: src/observatoire/simulation.py
+    emplacement: schéma PostgreSQL brut, tables agents, postes, affectations, absences, remunerations
+    couverture_temporelle: 2023-01-01 au 2026-09-30
+    couverture_spatiale: Département fictif implanté dans l'Hérault
+    frequence: mensuelle
+    licence: usage interne, données à caractère personnel pseudonymisées
+    acces: restreint (service Études et Données)
+    contact: service Études et Données
+
+  - identifiant: qualite-anomalies
+    titre: Anomalies détectées par le contrôle qualité
+    description: >-
+      Résultat des 18 règles de contrôle (schémas pandera et règles métier). Les lignes bloquantes sont écartées
+      du staging dbt ; les autres sont signalées.
+    producteur: Service Études et Données
+    source: src/observatoire/qualite.py
+    emplacement: schéma qualite, table anomalies ; livrables/qualite/anomalies.xlsx
+    frequence: à chaque chargement
+    licence: usage interne
+    acces: restreint
+
+  - identifiant: infocentre-marts
+    titre: Infocentre RH (modèle en étoile)
+    description: >-
+      Dimensions (mois, direction, site, poste, motif, commune, agent) et faits (effectifs, mouvements, postes,
+      arrêts, absences, rémunérations) produits par dbt. Documentation détaillée dans livrables/dbt_docs.
+    producteur: Service Études et Données
+    source: dbt/models
+    emplacement: schémas staging, intermediaire, marts
+    couverture_temporelle: 2023-01 à 2026-09
+    frequence: mensuelle
+    licence: usage interne
+    acces: restreint (directions sur demande, via le tableau de bord)
+
+  - identifiant: diffusion
+    titre: Vues de diffusion agrégées
+    description: >-
+      Indicateurs mensuels, absentéisme annuel par direction, sites et communes de résidence. Secret statistique
+      appliqué (aucune cellule sous 5 agents). Seules ces vues sont exposées dans Metabase.
+    producteur: Service Études et Données
+    source: dbt/models/diffusion
+    emplacement: schéma diffusion
+    frequence: mensuelle
+    licence: diffusion interne
+    acces: directions et élus
+
+  - identifiant: donnees-ouvertes-absenteisme
+    titre: Absentéisme trimestriel par direction et catégorie
+    description: >-
+      Jeu agrégé publiable, accompagné d'un schéma Table Schema validé avec frictionless. Cellules de moins de 5 agents
+      masquées avec secret secondaire.
+    producteur: Service Études et Données
+    source: src/observatoire/exports.py
+    emplacement: livrables/open_data/absenteisme_trimestriel_direction_categorie.csv et schema.json
+    couverture_temporelle: 2023T1 à 2026T3
+    frequence: trimestrielle
+    licence: Licence Ouverte Etalab 2.0
+    acces: public
+
+  - identifiant: geo-communes
+    titre: Communes et EPCI de l'Hérault
+    description: Contours, centres et populations légales des 341 communes et 17 EPCI.
+    producteur: IGN et INSEE, via geo.api.gouv.fr
+    source: https://geo.api.gouv.fr
+    emplacement: donnees/externes/referentiel_geographique.gpkg ; schéma referentiel
+    couverture_spatiale: département de l'Hérault (34)
+    frequence: annuelle
+    licence: Licence Ouverte Etalab 2.0
+    acces: public
+
+  - identifiant: geo-cantons
+    titre: Cantons de l'Hérault
+    description: Contours des 25 cantons (ADMIN EXPRESS COG CARTO).
+    producteur: IGN
+    source: https://data.geopf.fr/wfs/ows
+    emplacement: donnees/externes/referentiel_geographique.gpkg
+    frequence: annuelle
+    licence: Licence Ouverte Etalab 2.0
+    acces: public
+
+  - identifiant: insee-densite
+    titre: Grille communale de densité à 7 niveaux (2024)
+    description: Niveau de densité de chaque commune, utilisé pour qualifier la résidence des agents.
+    producteur: INSEE
+    source: https://www.insee.fr/fr/statistiques/fichier/6439600/grille_densite_7_niveaux_2024.xlsx
+    emplacement: donnees/externes/densite_communes_insee_2024.csv
+    frequence: annuelle
+    licence: Licence Ouverte Etalab 2.0
+    acces: public
+
+  - identifiant: ofgl-frais-personnel
+    titre: Frais de personnel des départements (comptes consolidés)
+    description: >-
+      Frais de personnel et dépenses de fonctionnement des départements de 2019 à 2025, utilisés pour situer
+      le poids du chapitre 012.
+    producteur: Observatoire des finances et de la gestion publique locales (OFGL)
+    source: https://data.ofgl.fr
+    emplacement: donnees/externes/ofgl_frais_personnel_departements.csv
+    couverture_temporelle: 2019 à 2025
+    frequence: annuelle
+    licence: Licence Ouverte Etalab 2.0
+    acces: public
+
+  - identifiant: ban-sites
+    titre: Géocodage des sites et collèges
+    description: Coordonnées des 32 sites, des collèges et des 4 sites candidats, avec le score de géocodage.
+    producteur: Base adresse nationale, via la Géoplateforme
+    source: https://data.geopf.fr/geocodage/search
+    emplacement: donnees/externes/sites_geocodes.csv
+    licence: Licence Ouverte Etalab 2.0
+    acces: public
+
+  - identifiant: osrm-trajets
+    titre: Temps de trajet routier communes vers sites
+    description: >-
+      Matrice des durées et distances en voiture entre le centre de chaque commune et chaque site (30 690 couples),
+      calculée par OSRM sur un extrait OpenStreetMap. Heures creuses, sans congestion.
+    producteur: Service Études et Données, à partir d'OpenStreetMap
+    source: src/observatoire/trajets.py
+    emplacement: donnees/externes/temps_trajet_communes_sites.csv
+    licence: ODbL (données OpenStreetMap)
+    acces: public
+
+  - identifiant: references-nationales
+    titre: Références nationales sur l'absentéisme
+    description: Chiffres publiés par Relyens et la DGAFP, avec leur périmètre et leur lien, utilisés pour situer les résultats.
+    producteur: Service Études et Données
+    source: donnees/references/references_nationales.csv
+    emplacement: schéma referentiel, table references_nationales
+    frequence: annuelle
+    licence: selon la source
+    acces: public

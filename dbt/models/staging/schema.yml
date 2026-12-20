@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_agents
+    description: Agents de l'extraction, hors lignes écartées par le contrôle qualité (doublons, sexe absent, âge incohérent).
+    columns:
+      - name: agent_id
+        description: Identifiant pseudonymisé (HMAC-SHA256 du matricule, clé conservée hors base).
+        data_tests: [unique, not_null]
+      - name: sexe
+        data_tests:
+          - accepted_values: {arguments: {values: ["F", "M"]}}
+      - name: mois_naissance
+        description: Premier jour du mois de naissance (minimisation de la date de naissance).
+        data_tests: [not_null]
+  - name: stg_affectations
+    description: Périodes d'affectation valides. Les agents sur emploi non permanent (remplaçants) sont conservés mais repérés.
+    columns:
+      - name: affectation_id
+        data_tests: [unique, not_null]
+      - name: poste_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_postes'), field: poste_id}}
+      - name: statut
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Titulaire", "Stagiaire", "Contractuel permanent", "Contractuel non permanent"]
+  - name: stg_postes
+    columns:
+      - name: poste_id
+        data_tests: [unique, not_null]
+      - name: categorie
+        data_tests:
+          - accepted_values: {arguments: {values: ["A", "B", "C"]}}
+  - name: stg_absences
+    description: Lignes d'arrêt valides (initiaux et prolongations), avant consolidation.
+    columns:
+      - name: absence_id
+        data_tests: [not_null]
+      - name: code_motif
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_motifs_absence'), field: code_motif}}
+  - name: stg_remunerations
+    description: Éléments de paie mensuels. Le coût total correspond à la rémunération brute augmentée des charges patronales.
+    data_tests:
+      - combinaison_unique:
+          arguments:
+            colonnes: [agent_id, mois, poste_id, statut]
+    columns:
+      - name: brut_total
+        data_tests:
+          - positif
+  - name: stg_motifs_absence
+    columns:
+      - name: code_motif
+        data_tests: [unique, not_null]
+  - name: stg_sites
+    columns:
+      - name: code_site
+        data_tests: [unique, not_null]
+  - name: stg_communes
+    columns:
+      - name: code_commune
+        data_tests: [unique, not_null]
+  - name: stg_temps_trajet
+    description: Temps de trajet en voiture (OSRM, réseau OpenStreetMap, sans congestion) entre le centre de chaque commune et chaque site.

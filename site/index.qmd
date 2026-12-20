@@ -1,0 +1,35 @@
+---
+title: "Observatoire RH d'un Département"
+subtitle: "Infocentre, bilans d'absentéisme, études et cartes pour une DGA Ressources humaines"
+toc: false
+---
+
+Ce site présente un projet personnel : la construction, de bout en bout, de l'observatoire des ressources humaines d'un conseil départemental. La collectivité est fictive et ses données RH sont simulées ; les données ouvertes (communes, EPCI, cantons, densité, adresses, réseau routier, finances locales) sont réelles et situent les sites dans l'Hérault.
+
+Le projet suit le travail d'un service Études et Données : produire des données fiables, les organiser dans un infocentre, publier les bilans trimestriels et annuels, éclairer les décisions par des études et des cartes.
+
+[Tableau 1 : Quelques chiffres de la collectivité fictive]{.titre-tableau}
+
+| Indicateur | Valeur | Précision |
+|:-----------------------------------------------|---------:|:---------------------------------|
+| Agents sur emploi permanent | 5 568 | situation au 30 septembre 2026 |
+| Taux d'absentéisme pour raison de santé en 2025 | 8,2 % | jours calendaires, hors maternité |
+| Départs à la retraite attendus d'ici 2031 | 740 | 13 % des agents en poste |
+| Cotisations CNRACL en 2028 | +11,4 M€ | par rapport au taux de 2025 |
+
+[Source : infocentre RH, bilan annuel 2025 de l'absentéisme et projection des départs et de la masse salariale. Données simulées.]{.source}
+
+## Ce que contient le projet
+
+Une chaîne reproductible part d'une extraction du SIRH, la contrôle par 18 règles de qualité, la pseudonymise et la charge dans PostgreSQL. dbt la transforme en un modèle en étoile testé (effectifs, absences, rémunérations). Toutes les restitutions sont produites depuis cette base : classeurs Excel des bilans, notes PDF, tableau de bord Metabase, GeoPackage et projet QGIS, application de prospective en R Shiny et étude d'impact en Streamlit.
+
+![Tableau de bord des directions, créé par l'API de Metabase](fichiers/metabase_apercu.png)
+
+## Par où commencer
+
+- La [synthèse pour la direction](fichiers/synthese_direction.pdf) résume en deux pages les constats, les alertes et les recommandations.
+- Le [bilan annuel 2025](fichiers/bilan_absenteisme_2025.xlsx) et sa [note de commentaire](fichiers/note_bilan_absenteisme_2025.pdf) montrent le livrable récurrent du service.
+- La page [Méthode](methode.qmd) décrit l'architecture, les contrôles et les définitions des indicateurs.
+- La page [Limites](limites.qmd) dit ce que le projet ne démontre pas.
+
+[Données RH simulées. Aucune donnée ne concerne une personne réelle.]{.mention}

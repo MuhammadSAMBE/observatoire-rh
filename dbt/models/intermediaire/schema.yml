@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_calendrier_mois
+    description: Un mois par ligne sur la période d'observation.
+    columns:
+      - name: mois
+        data_tests: [unique, not_null]
+  - name: int_affectations_mois
+    description: Présence de chaque affectation dans chaque mois, en jours calendaires et en jours pondérés par la quotité.
+    columns:
+      - name: jours_presence
+        data_tests:
+          - entre: {arguments: {minimum: 1, maximum: 31}}
+  - name: int_arrets
+    description: >
+      Arrêts consolidés. Une prolongation contiguë et de même motif est rattachée à l'arrêt initial : c'est l'arrêt
+      consolidé qui sert au calcul de la fréquence et de la durée moyenne.
+    columns:
+      - name: arret_id
+        data_tests: [unique, not_null]
+      - name: duree_jours
+        data_tests:
+          - entre: {arguments: {minimum: 1, maximum: 1830}}
+  - name: int_absences_mois
+    description: Jours d'absence de chaque arrêt, par affectation et par mois, limités aux jours de présence.
+  - name: int_agents_poste
+    description: Dernier poste de chaque agent et temps de trajet domicile-travail associé.
+    columns:
+      - name: agent_id
+        data_tests: [unique]

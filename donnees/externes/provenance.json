@@ -1,0 +1,10 @@
+{
+  "referentiel_geographique.gpkg": {
+    "communes, epci": "https://geo.api.gouv.fr (API Découpage administratif, populations légales INSEE, contours IGN)",
+    "cantons": "https://data.geopf.fr/wfs/ows (IGN, ADMIN EXPRESS COG CARTO)"
+  },
+  "densite_communes_insee_2024.csv": "https://www.insee.fr/fr/statistiques/fichier/6439600/grille_densite_7_niveaux_2024.xlsx",
+  "ofgl_frais_personnel_departements.csv": "https://data.ofgl.fr (OFGL, comptes consolidés des départements)",
+  "sites_geocodes.csv": "https://data.geopf.fr/geocodage/search (Base adresse nationale)",
+  "date_extraction": "2026-12-20"
+}

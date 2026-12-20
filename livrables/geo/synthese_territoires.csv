@@ -1,0 +1,7 @@
+code_territoire,nom_territoire,population,agents_residents,agents_en_poste,trajet_moyen_min,part_plus_45_min,taux_absenteisme_12_mois,agents_pour_1000_hab,ratio_postes_residents
+T1,Métropole montpelliéraine,522542,2758,3104,19.0,0.053,0.0795,5.28,1.13
+T2,Est héraultais,161228,657,524,26.0,0.097,0.0973,4.07,0.8
+T3,Bassin de Thau,131216,491,348,29.0,0.104,0.1055,3.74,0.71
+T4,Cœur d'Hérault,86257,390,369,28.0,0.128,0.0997,4.52,0.95
+T5,Biterrois,292600,1181,1029,26.0,0.196,0.0767,4.04,0.87
+T6,Hauts cantons,36446,91,194,32.0,0.275,0.0916,2.5,2.13

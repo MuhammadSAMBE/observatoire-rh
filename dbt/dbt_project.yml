@@ -1,0 +1,30 @@
+name: observatoire_rh
+version: "1.0.0"
+config-version: 2
+profile: observatoire_rh
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  debut_periode: "2023-01-01"
+  fin_periode: "2026-09-30"
+  seuil_secret: 5
+
+models:
+  observatoire_rh:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediaire:
+      +schema: intermediaire
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+    diffusion:
+      +schema: diffusion
+      +materialized: view

@@ -1,0 +1,14 @@
+# Fichier généré depuis charte/charte.yml par `python -m observatoire.charte` : ne pas modifier.
+[theme]
+base = "light"
+primaryColor = "#A0245E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F2F2"
+textColor = "#262626"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_arrets
+    description: Univers Absences, niveau arrêt. Un arrêt consolidé par ligne, avec classe de durée et rattachement au poste occupé au début de l'arrêt.
+    columns:
+      - name: arret_id
+        data_tests: [unique, not_null]
+      - name: classe_duree
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["1 à 3 jours", "4 à 7 jours", "8 à 30 jours", "31 à 90 jours", "91 à 180 jours", "Plus de 180 jours"]
+  - name: fct_absences_mensuelles
+    description: Univers Absences, niveau jour. Jours calendaires d'absence par arrêt, affectation et mois, et coût direct estimé.
+    columns:
+      - name: jours_absence
+        data_tests:
+          - entre: {arguments: {minimum: 1, maximum: 31}}
+      - name: cout_estime
+        data_tests: [positif]
+  - name: agg_absenteisme_mensuel
+    description: >
+      Table agrégée de l'univers Absences pour les bilans et le tableau de bord. Numérateurs et dénominateurs sont stockés
+      séparément : un taux se calcule toujours comme somme des jours d'absence divisée par somme des jours de présence,
+      jamais comme moyenne de taux.
+    columns:
+      - name: jours_presence
+        description: Jours calendaires de présence sous contrat (dénominateur du taux d'absentéisme).
+        data_tests: [not_null]
+      - name: jours_absence_sante
+        description: Jours calendaires d'absence pour raison de santé (hors maternité et paternité).

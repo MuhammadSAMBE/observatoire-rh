@@ -1,0 +1,35 @@
+# Paramètres communs à tout le projet
+graine: 34
+collectivite: "Département fictif"
+departement_code: "34"
+periode:
+  debut: "2023-01-01"
+  fin: "2026-09-30"
+bilans:
+  annuel: 2025
+  trimestriel: "2026T3"
+secret_statistique:
+  seuil: 5
+effectif_cible: 5500
+
+# Rémunération (sources : décret 2023-519 pour le point, décret 2025-86 pour la CNRACL)
+point_indice_mensuel: 4.92278
+taux_cnracl_employeur:
+  2023: 0.3065
+  2024: 0.3165
+  2025: 0.3465
+  2026: 0.3765
+  2027: 0.4065
+  2028: 0.4365
+# Autres charges patronales des titulaires (maladie, allocations familiales, CNFPT, CDG, FNAL, ATIACL)
+taux_autres_charges_titulaires: 0.157
+# Charges patronales des contractuels (régime général, Ircantec)
+taux_charges_contractuels: 0.42
+
+# Trajets (barème fiscal 5 CV, revenus 2025 ; ordre de grandeur Base Empreinte ADEME)
+trajets:
+  emission_kgco2e_par_km: 0.218
+  cout_euro_par_km: 0.636
+  jours_travailles_par_an: 205
+
+# couleurs et polices : charte/charte.yml

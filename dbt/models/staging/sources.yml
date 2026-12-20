@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: brut
+    description: Extraction SIRH simulée, pseudonymisée par le pipeline Python avant chargement.
+    tables:
+      - name: agents
+        description: Une ligne par agent (identifiant pseudonymisé, mois de naissance, commune de résidence).
+      - name: affectations
+        description: Périodes d'affectation sur un poste avec statut et quotité. Un changement de statut ouvre une nouvelle période.
+      - name: postes
+        description: Postes budgétaires avec direction, site, métier, catégorie, filière et grade.
+      - name: absences
+        description: Lignes d'arrêt telles que saisies dans le SIRH (arrêt initial puis prolongations).
+      - name: remunerations
+        description: Éléments de paie mensuels par agent.
+      - name: motifs_absence
+        description: Référentiel des motifs d'absence.
+  - name: referentiel
+    description: Référentiels internes et données ouvertes (INSEE, IGN, BAN, OFGL).
+    tables:
+      - name: communes
+      - name: epci
+      - name: cantons
+      - name: departement
+      - name: territoires
+      - name: directions
+      - name: sites
+      - name: temps_trajet
+      - name: ofgl_departements
+      - name: references_nationales
+  - name: qualite
+    description: Résultats des contrôles qualité du pipeline.
+    tables:
+      - name: anomalies
+      - name: synthese_controles

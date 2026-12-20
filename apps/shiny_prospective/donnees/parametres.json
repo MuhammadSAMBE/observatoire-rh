@@ -1,0 +1,12 @@
+{
+  "taux_cnracl": {
+    "2023": 0.3065,
+    "2024": 0.3165,
+    "2025": 0.3465,
+    "2026": 0.3765,
+    "2027": 0.4065,
+    "2028": 0.4365
+  },
+  "annee_depart": 2026,
+  "source": "Infocentre RH, situation au 30 septembre 2026 (données simulées)"
+}

@@ -1,0 +1,107 @@
+{
+  "name": "absenteisme-trimestriel-direction-categorie",
+  "title": "Absentéisme trimestriel par direction et catégorie (Département fictif, données simulées)",
+  "description": "Agrégats trimestriels de l'absentéisme pour raison de santé des agents sur emploi permanent. Secret statistique : les cellules de moins de 5 agents et, si nécessaire, une cellule complémentaire de la même direction sont laissées vides.",
+  "version": "1.0.0",
+  "created": "2026-12-20",
+  "licenses": [
+    {
+      "name": "etalab-2.0",
+      "title": "Licence Ouverte / Open Licence version 2.0",
+      "path": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    }
+  ],
+  "missingValues": [
+    ""
+  ],
+  "fields": [
+    {
+      "name": "trimestre",
+      "type": "string",
+      "title": "Trimestre",
+      "description": "Trimestre civil au format AAAAT1 à AAAAT4.",
+      "constraints": {
+        "required": true,
+        "pattern": "^20[0-9]{2}T[1-4]$"
+      }
+    },
+    {
+      "name": "dga",
+      "type": "string",
+      "title": "Direction générale adjointe",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "direction",
+      "type": "string",
+      "title": "Direction",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "categorie",
+      "type": "string",
+      "title": "Catégorie hiérarchique",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "name": "effectif_moyen",
+      "type": "number",
+      "title": "Effectif moyen",
+      "description": "Jours de présence des agents sur emploi permanent divisés par le nombre de jours du trimestre.",
+      "constraints": {
+        "minimum": 5
+      }
+    },
+    {
+      "name": "jours_absence_sante",
+      "type": "integer",
+      "title": "Jours d'absence pour raison de santé",
+      "description": "Jours calendaires, hors maternité et paternité.",
+      "constraints": {
+        "minimum": 0
+      }
+    },
+    {
+      "name": "taux_absenteisme_sante",
+      "type": "number",
+      "title": "Taux d'absentéisme pour raison de santé",
+      "description": "Jours d'absence pour raison de santé divisés par les jours de présence (valeur entre 0 et 1).",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    {
+      "name": "arrets_pour_100_agents",
+      "type": "number",
+      "title": "Arrêts pour 100 agents",
+      "description": "Arrêts débutés dans le trimestre (prolongations exclues) pour 100 agents en effectif moyen.",
+      "constraints": {
+        "minimum": 0
+      }
+    },
+    {
+      "name": "secret_statistique",
+      "type": "string",
+      "title": "Secret statistique appliqué",
+      "constraints": {
+        "required": true,
+        "enum": [
+          "oui",
+          "non"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Installer l'environnement
+        run: uv sync --all-groups
+      - name: Lancer les tests (ceux de l'infocentre sont ignorés sans base)
+        run: uv run pytest -q
+      - name: Contrôler la rédaction
+        run: sudo apt-get install -y poppler-utils && uv run python outils/controle_redaction.py

@@ -1,0 +1,44 @@
+---
+title: "Le projet"
+---
+
+## Commande
+
+Le « Département fictif » compte environ 5 500 agents répartis dans 15 directions, 32 sites et 54 collèges. Sa DGA Ressources humaines dispose d'un service Études et Données chargé des bilans, des tableaux de bord et des études. Le projet reconstitue les travaux de ce service sur la période du 1er janvier 2023 au 30 septembre 2026.
+
+Il répond à quatre besoins : un bilan d'absentéisme trimestriel produit sans retraitement manuel, des indicateurs dont la définition ne varie pas, un accès des directions à des chiffres agrégés, et des études qui éclairent les arbitrages budgétaires du chapitre 012.
+
+## Données
+
+| Source | Contenu | Nature |
+|---|---|---|
+| Simulation (graine 34) | agents, postes, affectations, arrêts, paie mensuelle | fictive |
+| geo.api.gouv.fr | 341 communes, 17 EPCI, populations légales, contours | réelle |
+| Géoplateforme IGN (WFS) | 25 cantons (ADMIN EXPRESS COG CARTO) | réelle |
+| INSEE | grille communale de densité 2024 | réelle |
+| Base adresse nationale | géocodage de 90 sites et collèges | réelle |
+| OpenStreetMap et OSRM | 30 690 temps de trajet routiers commune vers site | réelle |
+| OFGL | frais de personnel des départements, 2019 à 2025 | réelle |
+| Relyens, DGAFP | références nationales d'absentéisme | réelle |
+
+La simulation reprend les ordres de grandeur d'un département : pyramide des âges, part des catégories A, B et C, grilles indiciaires, régime indemnitaire (IFSE, CIA), saisonnalité des arrêts, congés de longue maladie, accidents de service. Des anomalies y sont injectées volontairement (doublons, dates incohérentes, motifs inconnus, chevauchements d'arrêts) pour que les contrôles qualité aient quelque chose à trouver.
+
+## Livrables et activités du poste
+
+| Livrable | Activité correspondante |
+|---|---|
+| Cadrage, planning, jalons, fiche de demande d'étude | pilotage de projet, analyse des besoins |
+| Veille sur l'absentéisme | veille réglementaire et statistique |
+| Pipeline de production, catalogue, jeu open data | production de données, données ouvertes |
+| Infocentre dbt et correspondance avec un univers BusinessObjects | administration de l'infocentre, système d'information décisionnel |
+| Bilans trimestriel et annuel de l'absentéisme | bilans récurrents |
+| Tableau de bord Metabase | tableaux de bord stratégiques |
+| Diagnostic organisationnel | diagnostics organisationnels |
+| Application de prospective (R Shiny) | études prospectives, masse salariale |
+| Étude d'impact (Streamlit) | études d'impact, projets transversaux |
+| Diagnostic territorial (PostGIS, QGIS) | diagnostics, analyse spatiale |
+| Pseudonymisation, secret statistique, note RGPD | confidentialité |
+| Synthèse pour la direction | aide à la décision |
+| Guide de passation | appui à l'autre analyste du service |
+
+Le détail de chaque livrable figure sur la page [Livrables](livrables.qmd).

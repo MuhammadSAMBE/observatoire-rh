@@ -1,0 +1,91 @@
+code_site,nom_site,type_site,code_commune,adresse_ban,score_ban,type_ban,longitude,latitude
+S01,Hôtel du Département,siege,34172,Rue d'Alco 34080 Montpellier,0.979,street,3.841486,43.616191
+S02,Maison des solidarités Montpellier Nord,solidarites,34172,Avenue de Lodève 34070 Montpellier,0.986,street,3.853195,43.611186
+S03,Maison des solidarités Montpellier Est,solidarites,34172,Avenue de la Pompignane 34000 Montpellier,0.983,street,3.898028,43.614075
+S04,Maison des solidarités Castelnau-le-Lez,solidarites,34057,Avenue de l’Europe 34170 Castelnau-le-Lez,0.974,street,3.908801,43.631348
+S05,Maison des solidarités Lattes,solidarites,34129,Avenue de Montpellier 34970 Lattes,0.968,street,3.902313,43.568374
+S06,Maison des solidarités Béziers,solidarites,34032,Avenue Georges Clémenceau 34500 Béziers,0.977,street,3.21975,43.348344
+S07,Maison des solidarités Béziers Ouest,solidarites,34032,Avenue de la Devèze 34500 Béziers,0.968,street,3.241859,43.331163
+S08,Maison des solidarités Sète,solidarites,34301,Quai de Bosc 34200 Sète,0.969,street,3.69467,43.408716
+S09,Maison des solidarités Frontignan,solidarites,34108,Rue Frederic Mistral 34110 Frontignan,0.754,street,3.752742,43.447769
+S10,Maison des solidarités Lunel,solidarites,34145,Avenue Victor Hugo 34400 Lunel,0.968,street,4.132991,43.678141
+S11,Maison des solidarités Mauguio,solidarites,34154,Mauguio,0.948,municipality,3.995434,43.59327
+S12,Maison des solidarités Agde,solidarites,34003,Avenue du 8 Mai 1945 34300 Agde,0.966,street,3.474559,43.316806
+S13,Maison des solidarités Pézenas,solidarites,34199,Avenue de Verdun 34120 Pézenas,0.964,street,3.42133,43.454152
+S14,Maison des solidarités Clermont-l'Hérault,solidarites,34079,Avenue du President Wilson 34800 Clermont-l'Hérault,0.96,street,3.435088,43.623845
+S15,Maison des solidarités Lodève,solidarites,34142,Boulevard Montalangue 34700 Lodève,0.956,street,3.322825,43.731567
+S16,Maison des solidarités Ganges,solidarites,34111,Avenue Louis Pasteur 34190 Ganges,0.678,street,3.709515,43.933611
+S17,Maison des solidarités Bédarieux,solidarites,34028,Avenue Jean Jaures 34600 Bédarieux,0.965,street,3.152798,43.612738
+S18,Maison des solidarités Saint-Pons-de-Thomières,solidarites,34284,Avenue de la Gare 34220 Saint-Pons-de-Thomières,0.958,street,2.767603,43.487543
+S19,Maison des solidarités Saint-Gély-du-Fesc,solidarites,34255,Avenue des Cevennes 34980 Saint-Gély-du-Fesc,0.958,street,3.804739,43.698379
+S20,Agence routière Montpellier,routes,34270,Rue de la Treille 34430 Saint-Jean-de-Védas,0.681,street,3.825621,43.577898
+S21,Agence routière Béziers,routes,34032,Route de Bédarieux 34500 Béziers,0.973,street,3.223054,43.357297
+S22,Centre routier Lodève,routes,34142,Route de Montpellier 34700 Lodève,0.63,street,3.32733,43.710741
+S23,Centre routier Saint-Martin-de-Londres,routes,34274,Route des Cévennes 34380 Saint-Martin-de-Londres,0.603,street,3.733428,43.793821
+S24,Centre routier Olonzac,routes,34189,Avenue d’Homps 34210 Olonzac,0.954,street,2.729508,43.27988
+S25,Centre routier Lunel,routes,34145,Avenue de Mauguio 34400 Lunel,0.967,street,4.127424,43.674145
+S26,Centre routier Pézenas,routes,34199,chemin Bas de Montagnac 34120 Pézenas,0.508,street,3.428194,43.464003
+S27,Centre routier Bédarieux,routes,34028,Avenue Abbe Tarroux 34600 Bédarieux,0.957,street,3.155558,43.618221
+S28,Centre routier Mèze,routes,34157,Route de Montpellier 34140 Mèze,0.959,street,3.609954,43.430282
+S29,Pôle culturel départemental,culture,34172,Rue Saint-Priest 34090 Montpellier,0.978,street,3.840548,43.634085
+S30,Médiathèque départementale Béziers,culture,34032,Avenue Jean Moulin 34500 Béziers,0.978,street,3.227584,43.35023
+S31,Domaine départemental de Gignac,environnement,34114,Avenue du Mas Salat 34150 Gignac,0.961,street,3.541147,43.659061
+S32,Base nature du Salagou,environnement,34079,Rue Roger Salasc 34800 Clermont-l'Hérault,0.595,street,3.435485,43.625504
+K01,Site candidat Saint-Jean-de-Védas,candidat,34270,Rue de la Treille 34430 Saint-Jean-de-Védas,0.681,street,3.825621,43.577898
+K02,Site candidat Pérols,candidat,34198,Avenue de Montpellier 34470 Pérols,0.964,street,3.946814,43.567803
+K03,Site candidat Clermont-l'Hérault,candidat,34079,Avenue du President Wilson 34800 Clermont-l'Hérault,0.96,street,3.435088,43.623845
+K04,Site candidat Castelnau-le-Lez,candidat,34057,Avenue de l’Europe 34170 Castelnau-le-Lez,0.974,street,3.908801,43.631348
+C01,Collège 01 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,street,3.879238,43.611573
+C02,Collège 02 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.880722906988887,43.60030268399863
+C03,Collège 03 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.891882344627454,43.62257038451617
+C04,Collège 04 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.855605491460941,43.608783771500434
+C05,Collège 05 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.9018809777776977,43.60197449184373
+C06,Collège 06 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.8716009606114885,43.63049595054957
+C07,Collège 07 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.864611908280524,43.59278674685795
+C08,Collège 08 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.9111161956565312,43.61934133005604
+C09,Collège 09 (Montpellier),college,34172,Rue du Collège 34000 Montpellier,0.974,municipality_decale,3.8459570161030916,43.62072301179972
+C10,Collège 10 (Béziers),college,34032,Rue du Collège 34500 Béziers,0.966,street,3.210572,43.343072
+C11,Collège 11 (Béziers),college,34032,Rue du Collège 34500 Béziers,0.966,municipality_decale,3.212056906988887,43.33180168399863
+C12,Collège 12 (Béziers),college,34032,Rue du Collège 34500 Béziers,0.966,municipality_decale,3.223216344627454,43.35406938451617
+C13,Collège 13 (Béziers),college,34032,Rue du Collège 34500 Béziers,0.966,municipality_decale,3.186939491460941,43.34028277150043
+C14,Collège 14 (Sète),college,34301,Sète,0.953,municipality_decale,3.679477275413505,43.41222370544441
+C15,Collège 15 (Sète),college,34301,Sète,0.953,municipality_decale,3.689810906988887,43.39554968399863
+C16,Collège 16 (Agde),college,34003,Agde,0.951,municipality_decale,3.475948275413505,43.30818270544441
+C17,Collège 17 (Agde),college,34003,Agde,0.951,municipality_decale,3.486281906988887,43.29150868399863
+C18,Collège 18 (Lunel),college,34145,Lunel,0.95,municipality_decale,4.125913275413505,43.68755670544441
+C19,Collège 19 (Lunel),college,34145,Lunel,0.95,municipality_decale,4.136246906988887,43.67088268399863
+C20,Collège 20 (Castelnau-le-Lez),college,34057,Rue du Prado 34170 Castelnau-le-Lez,0.557,street,3.895367,43.630069
+C21,Collège 21 (Frontignan),college,34108,Rue du Golfe 34110 Frontignan,0.583,street,3.798762,43.447807
+C22,Collège 22 (Lattes),college,34129,Lattes,0.948,municipality_decale,3.8915242754135053,43.57592670544441
+C23,Collège 23 (Mauguio),college,34154,Mauguio,0.948,municipality_decale,3.986585275413505,43.598673705444405
+C24,Collège 24 (Juvignac),college,34123,Juvignac,0.948,municipality_decale,3.7924082754135053,43.626115705444406
+C25,Collège 25 (Saint-Jean-de-Védas),college,34270,Rue du Brucq 34430 Saint-Jean-de-Védas,0.581,street,3.831569,43.566276
+C26,Collège 26 (Mèze),college,34157,Rue du College 34140 Mèze,0.96,street,3.606175,43.426204
+C27,Collège 27 (Villeneuve-lès-Maguelone),college,34337,Allée du Collège 34750 Villeneuve-lès-Maguelone,0.745,street,3.852881,43.533892
+C28,Collège 28 (Saint-Gély-du-Fesc),college,34255,Rue du Juge 34980 Saint-Gély-du-Fesc,0.658,street,3.809458,43.687124
+C29,Collège 29 (Clermont-l'Hérault),college,34079,Rue Corneille 34800 Clermont-l'Hérault,0.625,street,3.434654,43.627536
+C30,Collège 30 (Grabels),college,34116,Rue de la Colline 34790 Grabels,0.503,street,3.802982,43.650715
+C31,Collège 31 (Sérignan),college,34299,Rue du Col Vert 34410 Sérignan,0.551,street,3.26356,43.245685
+C32,Collège 32 (Maraussan),college,34148,Rue du Cres 34370 Maraussan,0.532,street,3.159339,43.36647
+C33,Collège 33 (Pézenas),college,34199,Pézenas,0.945,municipality_decale,3.410092275413505,43.46230470544441
+C34,Collège 34 (Lodève),college,34142,Rue de l’Ancien College 34700 Lodève,0.519,street,3.32258,43.730789
+C35,Collège 35 (Gignac),college,34114,Gignac,0.944,municipality_decale,3.5555872754135054,43.65444970544441
+C36,Collège 36 (Bédarieux),college,34028,Rue du Causse 34600 Bédarieux,0.547,street,3.154151,43.616717
+C37,Collège 37 (Ganges),college,34111,Ganges,0.941,municipality_decale,3.701850275413505,43.94301770544441
+C38,Collège 38 (Saint-Pons-de-Thomières),college,34284,Place du Collège 34220 Saint-Pons-de-Thomières,0.737,street,2.761166,43.489156
+C39,Collège 39 (Saint-Martin-de-Londres),college,34274,Rue du Cade 34380 Saint-Martin-de-Londres,0.679,street,3.725499,43.786598
+C40,Collège 40 (Capestang),college,34052,Rue du Chalet 34310 Capestang,0.544,street,3.053126,43.326996
+C41,Collège 41 (Saint-Chinian),college,34245,Rue de la Colline 34360 Saint-Chinian,0.553,street,2.943432,43.424755
+C42,Collège 42 (Florensac),college,34101,Rue du Coucou 34510 Florensac,0.544,street,3.471599,43.392631
+C43,Collège 43 (Servian),college,34300,Rue du Commerce 34290 Servian,0.536,street,3.299319,43.427785
+C44,Collège 44 (Cazouls-lès-Béziers),college,34069,Rue du Docteur Cot 34370 Cazouls-lès-Béziers,0.561,street,3.100312,43.392915
+C45,Collège 45 (Castries),college,34058,Rue du Cade 34160 Castries,0.572,street,3.977858,43.685476
+C46,Collège 46 (Cournonterral),college,34088,Rue du Parc 34660 Cournonterral,0.537,street,3.716186,43.558277
+C47,Collège 47 (Valras-Plage),college,34324,Rue Corneille 34350 Valras-Plage,0.576,street,3.290016,43.25258
+C48,Collège 48 (Lamalou-les-Bains),college,34126,Rue du Pré 34240 Lamalou-les-Bains,0.614,street,3.081407,43.60158
+C49,Collège 49 (Olonzac),college,34189,Olonzac,0.938,municipality_decale,2.7176702754135054,43.29126970544441
+C50,Collège 50 (Saint-Mathieu-de-Tréviers),college,34276,Rue du Solan 34270 Saint-Mathieu-de-Tréviers,0.646,street,3.860098,43.7665
+C51,Collège 51 (Marsillargues),college,34151,Rue de Liège 34590 Marsillargues,0.56,street,4.177013,43.66682
+C52,Collège 52 (Balaruc-les-Bains),college,34023,Rue du Stade 34540 Balaruc-les-Bains,0.591,street,3.674137,43.441649
+C53,Collège 53 (Paulhan),college,34194,Paulhan,0.942,municipality_decale,3.455363275413505,43.54740970544441
+C54,Collège 54 (Saint-André-de-Sangonis),college,34239,Rue du Couvent 34725 Saint-André-de-Sangonis,0.644,street,3.508656,43.647636

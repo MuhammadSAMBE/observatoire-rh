@@ -1,0 +1,26 @@
+select
+    r.mois,
+    extract(year from r.mois)::int as annee,
+    r.agent_id,
+    r.poste_id,
+    r.statut,
+    r.statut in ('Titulaire', 'Stagiaire', 'Contractuel permanent') as emploi_permanent,
+    r.quotite,
+    r.indice_majore,
+    p.code_direction,
+    p.dga,
+    p.code_site,
+    p.categorie,
+    p.filiere,
+    r.traitement_indiciaire,
+    r.nbi,
+    r.ifse,
+    r.cia,
+    r.sft,
+    r.heures_supplementaires,
+    r.retenue_absence,
+    r.brut_total,
+    r.charges_patronales,
+    r.cout_total
+from {{ ref('stg_remunerations') }} r
+join {{ ref('dim_poste') }} p using (poste_id)

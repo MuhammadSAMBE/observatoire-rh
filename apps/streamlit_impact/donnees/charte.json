@@ -1,0 +1,32 @@
+{
+ "avertissement": "Fichier généré depuis charte/charte.yml par `python -m observatoire.charte` : ne pas modifier.",
+ "collectivite": "Département fictif",
+ "couleurs": {
+  "prune": "#A0245E",
+  "prune_fonce": "#601036",
+  "vert_eau": "#6FCBAE",
+  "vert_eau_clair": "#C5EADF",
+  "anis": "#B5C83A",
+  "texte": "#262626",
+  "gris_fonce": "#595959",
+  "gris": "#8C8C8C",
+  "gris_clair": "#D9D9D9",
+  "fond": "#F2F2F2",
+  "blanc": "#FFFFFF"
+ },
+ "series": [
+  "#A0245E",
+  "#6FCBAE",
+  "#8C8C8C",
+  "#B5C83A",
+  "#D9D9D9"
+ ],
+ "degrade": [
+  "#FFE7F0",
+  "#E7A8BD",
+  "#C56A8C",
+  "#A0245E",
+  "#601036"
+ ],
+ "police": "Source Sans 3"
+}

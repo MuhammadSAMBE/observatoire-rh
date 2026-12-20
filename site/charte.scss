@@ -1,0 +1,48 @@
+/* Thème du site. Les couleurs viennent de charte/charte.yml, par le fichier généré couleurs.scss
+   (déclaré après celui-ci dans _quarto.yml, ses variables sont donc définies avant). */
+
+/*-- scss:defaults --*/
+$primary: $prune;
+$secondary: $gris-fonce;
+$body-color: $texte;
+$body-bg: $blanc;
+$link-color: $prune;
+$link-hover-color: $prune-fonce;
+$navbar-bg: $blanc;
+$navbar-fg: $texte;
+$navbar-hl: $prune;
+$footer-bg: $blanc;
+$footer-fg: $gris-fonce;
+$font-family-sans-serif: $police-texte, Arial, sans-serif;
+$headings-font-weight: 600;
+$headings-color: $prune;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+$table-border-color: $gris-clair;
+$code-color: $prune-fonce;
+$border-radius: 2px;
+$toc-color: $gris-fonce;
+
+/*-- scss:rules --*/
+@font-face { font-family: "Source Sans 3"; src: url("polices/SourceSans3-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Source Sans 3"; src: url("polices/SourceSans3-It.ttf"); font-style: italic; }
+@font-face { font-family: "Source Sans 3"; src: url("polices/SourceSans3-Semibold.ttf"); font-weight: 600; }
+@font-face { font-family: "Source Sans 3"; src: url("polices/SourceSans3-Bold.ttf"); font-weight: 700; }
+
+.navbar { border-bottom: 1px solid $gris-clair; }
+.navbar-title { font-weight: 600; color: $prune !important; }
+h1.title { margin-bottom: .2rem; }
+.subtitle { color: $gris-fonce; }
+h2 { margin-top: 2.2rem; }
+
+.mention, .source { color: $gris-fonce; font-size: .88rem; }
+.titre-tableau { font-weight: 600; margin: 1.2rem 0 .4rem; }
+
+table { font-size: .93rem; }
+thead th, .table > thead > tr > th { background-color: $vert-eau-clair !important; color: $texte !important; font-weight: 600;
+  border-bottom: 1px solid $gris !important; }
+.table td, .table th { border-color: $gris-clair; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+figure img, .quarto-figure img { border: 1px solid $gris-clair; }
+.figure-caption, figcaption { color: $gris-fonce; }
+iframe.carte { width: 100%; height: 620px; border: 1px solid $gris-clair; }

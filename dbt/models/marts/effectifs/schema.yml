@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_effectifs_mensuels
+    description: >
+      Univers Effectifs. Photographie au dernier jour du mois, une ligne par agent présent.
+      L'effectif physique compte les agents, l'ETP somme les quotités de temps de travail.
+    data_tests:
+      - combinaison_unique:
+          arguments:
+            colonnes: [mois, agent_id]
+    columns:
+      - name: etp
+        data_tests:
+          - entre: {arguments: {minimum: 0.5, maximum: 1}}
+      - name: age
+        data_tests:
+          - entre: {arguments: {minimum: 16, maximum: 70}}
+      - name: categorie
+        data_tests:
+          - accepted_values: {arguments: {values: ["A", "B", "C"]}}
+  - name: fct_mouvements
+    description: Entrées (recrutements, remplacements) et sorties (retraite, mutation, démission, fin de contrat...) sur la période.
+    columns:
+      - name: sens
+        data_tests:
+          - accepted_values: {arguments: {values: ["Entrée", "Sortie"]}}
+  - name: fct_postes_mensuels
+    description: Postes budgétaires ouverts au dernier jour du mois et indicateur de poste pourvu par un agent sur emploi permanent.
+    data_tests:
+      - combinaison_unique:
+          arguments:
+            colonnes: [mois, poste_id]

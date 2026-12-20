@@ -1,0 +1,46 @@
+# Documents personnels, hors dépôt public
+EXPLICATIONS.md
+CV_MouhamedSambe.pdf
+Département de l'Hérault - Analyste de données F_H.pdf
+candidature/
+ecart_competences.md
+
+# Secrets
+.env
+
+# Environnements et caches
+.venv/
+__pycache__/
+.pytest_cache/
+.cache/
+*.pyc
+.DS_Store
+.Rhistory
+.Rproj.user/
+rsconnect/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+logs/
+
+# Quarto
+site/_site/
+site/.quarto/
+**/.quarto/
+**/*.quarto_ipynb
+
+# Extraction nominative simulée : régénérée par le pipeline, jamais versionnée
+donnees/simulees/extraction_sirh/
+
+# Site : fichiers copiés au rendu depuis livrables/
+site/fichiers/
+site/polices/
+
+# fichiers de verrou d'Excel
+~$*
+
+# fichiers temporaires de SQLite (GeoPackage ouvert)
+*.gpkg-shm
+*.gpkg-wal

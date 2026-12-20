@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Rapport de contrôle qualité</title><style>
+body { font-family: 'Source Sans 3', Arial, sans-serif; color: #262626; background: #FFFFFF; margin: 0; line-height: 1.5; }
+main { max-width: 960px; margin: 0 auto; padding: 40px 32px 56px; }
+.entete { font-size: .9rem; color: #595959; border-bottom: 1px solid #D9D9D9; padding-bottom: 8px; margin-bottom: 28px; }
+h1 { color: #A0245E; font-weight: 600; font-size: 1.6rem; margin: 0 0 .3rem; }
+h2 { color: #A0245E; font-weight: 600; font-size: 1.15rem; margin-top: 2rem; }
+.chapeau { color: #595959; margin-top: 0; }
+.titre-tableau { font-weight: 600; margin: 1.4rem 0 .4rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th { background: #C5EADF; color: #262626; text-align: left; padding: 5px 7px; font-weight: 600;
+      border: 1px solid #D9D9D9; }
+td { border: 1px solid #D9D9D9; padding: 4px 7px; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.source { font-size: .82rem; color: #595959; margin: .35rem 0 0; }
+.bloquante { color: #A0245E; font-weight: 600; }
+code { font-size: .88em; }
+</style></head>
+<body><main>
+<p class="entete">Département fictif, DGA Ressources humaines, service Études et Données</p>
+<h1>Rapport de contrôle qualité de l'extraction SIRH</h1>
+<p class="chapeau">Contrôle du 20/12/2026. Extraction simulée, pseudonymisée avant contrôle.</p>
+<p>Le contrôle a détecté 377 anomalies. 129 lignes ont été écartées de l'infocentre (anomalies
+bloquantes) et 248 avertissements ont été transmis aux gestionnaires.</p>
+<p>Une anomalie bloquante écarte la ligne concernée de l'infocentre : le modèle de staging dbt fait une anti-jointure
+sur la table <code>qualite.anomalies</code>. Les avertissements ne sont pas exclus ; ils sont signalés au service gestionnaire
+pour correction dans le SIRH à la source.</p>
+<h2>1. Synthèse par règle</h2>
+<p class="titre-tableau">Tableau 1 : Résultat des contrôles par règle</p>
+<table><tr><th>Règle</th><th>Table</th><th>Contrôle</th><th>Gravité</th><th class="n">Lignes contrôlées</th><th class="n">Anomalies</th><th class="n">Pour mille</th></tr>
+<tr><td>R01</td><td>agents</td><td>Identifiant agent en double</td>
+<td class="bloquante">bloquante</td><td class="n">8 592</td><td class="n">3</td><td class="n">0,35</td></tr>
+<tr><td>R02</td><td>agents</td><td>Sexe absent ou non conforme</td>
+<td class="bloquante">bloquante</td><td class="n">8 592</td><td class="n">4</td><td class="n">0,47</td></tr>
+<tr><td>R03</td><td>agents</td><td>Âge incohérent (moins de 16 ans ou plus de 70 ans au début de la période)</td>
+<td class="bloquante">bloquante</td><td class="n">8 592</td><td class="n">5</td><td class="n">0,58</td></tr>
+<tr><td>R04</td><td>agents</td><td>Commune de résidence hors référentiel</td>
+<td class="avertissement">avertissement</td><td class="n">8 592</td><td class="n">0</td><td class="n">0,00</td></tr>
+<tr><td>R10</td><td>affectations</td><td>Poste inconnu du référentiel des postes</td>
+<td class="bloquante">bloquante</td><td class="n">9 706</td><td class="n">4</td><td class="n">0,41</td></tr>
+<tr><td>R11</td><td>affectations</td><td>Date de fin antérieure à la date de début</td>
+<td class="bloquante">bloquante</td><td class="n">9 706</td><td class="n">3</td><td class="n">0,31</td></tr>
+<tr><td>R12</td><td>affectations</td><td>Statut ou quotité non conforme</td>
+<td class="bloquante">bloquante</td><td class="n">9 706</td><td class="n">0</td><td class="n">0,00</td></tr>
+<tr><td>R13</td><td>affectations</td><td>Agent inconnu</td>
+<td class="bloquante">bloquante</td><td class="n">9 706</td><td class="n">0</td><td class="n">0,00</td></tr>
+<tr><td>R20</td><td>absences</td><td>Motif d'absence inconnu</td>
+<td class="bloquante">bloquante</td><td class="n">45 368</td><td class="n">12</td><td class="n">0,26</td></tr>
+<tr><td>R21</td><td>absences</td><td>Date de fin antérieure à la date de début</td>
+<td class="bloquante">bloquante</td><td class="n">45 368</td><td class="n">16</td><td class="n">0,35</td></tr>
+<tr><td>R22</td><td>absences</td><td>Ligne d'absence en double</td>
+<td class="bloquante">bloquante</td><td class="n">45 368</td><td class="n">40</td><td class="n">0,88</td></tr>
+<tr><td>R23</td><td>absences</td><td>Absence en dehors des périodes d'affectation</td>
+<td class="bloquante">bloquante</td><td class="n">45 368</td><td class="n">17</td><td class="n">0,37</td></tr>
+<tr><td>R24</td><td>absences</td><td>Absence qui chevauche une autre absence du même agent</td>
+<td class="bloquante">bloquante</td><td class="n">45 368</td><td class="n">7</td><td class="n">0,15</td></tr>
+<tr><td>R25</td><td>absences</td><td>Congé de maternité saisi pour un agent de sexe masculin</td>
+<td class="bloquante">bloquante</td><td class="n">45 368</td><td class="n">3</td><td class="n">0,07</td></tr>
+<tr><td>R26</td><td>absences</td><td>Saisie plus de 30 jours après le début de l'arrêt</td>
+<td class="avertissement">avertissement</td><td class="n">45 368</td><td class="n">248</td><td class="n">5,47</td></tr>
+<tr><td>R30</td><td>remunerations</td><td>Indice majoré hors grille</td>
+<td class="bloquante">bloquante</td><td class="n">260 883</td><td class="n">10</td><td class="n">0,04</td></tr>
+<tr><td>R31</td><td>remunerations</td><td>Montant brut négatif</td>
+<td class="bloquante">bloquante</td><td class="n">260 883</td><td class="n">5</td><td class="n">0,02</td></tr>
+<tr><td>R32</td><td>remunerations</td><td>Agent inconnu</td>
+<td class="bloquante">bloquante</td><td class="n">260 883</td><td class="n">0</td><td class="n">0,00</td></tr>
+</table>
+<p class="source">Source : extraction SIRH simulée, contrôles de <code>observatoire.qualite</code>.</p>
+<p class="source">Lecture : la règle R01 a contrôlé 8 592 lignes de la table agents
+et relevé 3 anomalies, soit 0,35 pour mille.</p>
+<h2>2. Détail des anomalies bloquantes</h2>
+<p class="titre-tableau">Tableau 2 : Les 60 premières anomalies bloquantes</p>
+<table><tr><th>Table</th><th class="n">Ligne</th><th>Règle</th><th>Détail</th></tr>
+<tr><td>agents</td><td class="n">8590</td><td>R01</td><td></td></tr>
+<tr><td>agents</td><td class="n">8591</td><td>R01</td><td></td></tr>
+<tr><td>agents</td><td class="n">8592</td><td>R01</td><td></td></tr>
+<tr><td>agents</td><td class="n">681</td><td>R02</td><td>nan</td></tr>
+<tr><td>agents</td><td class="n">1477</td><td>R02</td><td>nan</td></tr>
+<tr><td>agents</td><td class="n">1803</td><td>R02</td><td>nan</td></tr>
+<tr><td>agents</td><td class="n">4266</td><td>R02</td><td>nan</td></tr>
+<tr><td>agents</td><td class="n">1576</td><td>R03</td><td>1900-01-01</td></tr>
+<tr><td>agents</td><td class="n">4875</td><td>R03</td><td>1900-01-01</td></tr>
+<tr><td>agents</td><td class="n">5136</td><td>R03</td><td>1900-01-01</td></tr>
+<tr><td>agents</td><td class="n">5655</td><td>R03</td><td>1900-01-01</td></tr>
+<tr><td>agents</td><td class="n">5866</td><td>R03</td><td>1900-01-01</td></tr>
+<tr><td>affectations</td><td class="n">1323</td><td>R10</td><td>P99999</td></tr>
+<tr><td>affectations</td><td class="n">4266</td><td>R10</td><td>P99999</td></tr>
+<tr><td>affectations</td><td class="n">6468</td><td>R10</td><td>P99999</td></tr>
+<tr><td>affectations</td><td class="n">8455</td><td>R10</td><td>P99999</td></tr>
+<tr><td>affectations</td><td class="n">2662</td><td>R11</td><td>2025-06-07 > 2022-04-01</td></tr>
+<tr><td>affectations</td><td class="n">6810</td><td>R11</td><td>2025-02-05 > 2024-01-31</td></tr>
+<tr><td>affectations</td><td class="n">9105</td><td>R11</td><td>2023-01-25 > 2022-12-30</td></tr>
+<tr><td>absences</td><td class="n">825</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">1220</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">3639</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">12078</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">13791</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">15155</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">19377</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">23226</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">26959</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">30364</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">36130</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">40246</td><td>R20</td><td>MAL</td></tr>
+<tr><td>absences</td><td class="n">7331</td><td>R21</td><td>2025-01-17 > 2025-01-14</td></tr>
+<tr><td>absences</td><td class="n">7446</td><td>R21</td><td>2022-12-28 > 2022-12-10</td></tr>
+<tr><td>absences</td><td class="n">8279</td><td>R21</td><td>2026-08-17 > 2026-08-07</td></tr>
+<tr><td>absences</td><td class="n">12374</td><td>R21</td><td>2022-12-07 > 2022-12-04</td></tr>
+<tr><td>absences</td><td class="n">14347</td><td>R21</td><td>2024-10-19 > 2024-09-24</td></tr>
+<tr><td>absences</td><td class="n">19195</td><td>R21</td><td>2023-07-05 > 2023-06-27</td></tr>
+<tr><td>absences</td><td class="n">23127</td><td>R21</td><td>2024-01-19 > 2024-01-09</td></tr>
+<tr><td>absences</td><td class="n">23549</td><td>R21</td><td>2024-10-05 > 2024-09-12</td></tr>
+<tr><td>absences</td><td class="n">25193</td><td>R21</td><td>2024-05-21 > 2024-05-07</td></tr>
+<tr><td>absences</td><td class="n">28667</td><td>R21</td><td>2025-09-08 > 2025-08-22</td></tr>
+<tr><td>absences</td><td class="n">30469</td><td>R21</td><td>2022-11-24 > 2022-11-19</td></tr>
+<tr><td>absences</td><td class="n">33615</td><td>R21</td><td>2025-07-02 > 2025-06-28</td></tr>
+<tr><td>absences</td><td class="n">33964</td><td>R21</td><td>2023-02-26 > 2022-12-29</td></tr>
+<tr><td>absences</td><td class="n">40781</td><td>R21</td><td>2023-05-01 > 2023-04-25</td></tr>
+<tr><td>absences</td><td class="n">41428</td><td>R21</td><td>2023-09-17 > 2023-08-25</td></tr>
+<tr><td>absences</td><td class="n">45322</td><td>R21</td><td>2026-09-21 > 2026-09-20</td></tr>
+<tr><td>absences</td><td class="n">45329</td><td>R22</td><td>AB007247-2</td></tr>
+<tr><td>absences</td><td class="n">45330</td><td>R22</td><td>AB007772-0</td></tr>
+<tr><td>absences</td><td class="n">45331</td><td>R22</td><td>AB022481-6</td></tr>
+<tr><td>absences</td><td class="n">45332</td><td>R22</td><td>AB017285-0</td></tr>
+<tr><td>absences</td><td class="n">45333</td><td>R22</td><td>AB010879-0</td></tr>
+<tr><td>absences</td><td class="n">45334</td><td>R22</td><td>AB003159-4</td></tr>
+<tr><td>absences</td><td class="n">45335</td><td>R22</td><td>AB012894-0</td></tr>
+<tr><td>absences</td><td class="n">45336</td><td>R22</td><td>AB003400-2</td></tr>
+<tr><td>absences</td><td class="n">45337</td><td>R22</td><td>AB014779-0</td></tr>
+<tr><td>absences</td><td class="n">45338</td><td>R22</td><td>AB009763-0</td></tr>
+<tr><td>absences</td><td class="n">45339</td><td>R22</td><td>AB019173-0</td></tr>
+<tr><td>absences</td><td class="n">45340</td><td>R22</td><td>AB019016-1</td></tr>
+<tr><td>absences</td><td class="n">45341</td><td>R22</td><td>AB006906-0</td></tr>
+</table>
+<p class="source">Source : table <code>qualite.anomalies</code>. La liste complète est fournie dans le fichier
+<code>anomalies.xlsx</code> et dans la table <code>qualite.anomalies</code>.</p>
+<p class="source">Lecture : chaque ligne désigne une ligne de l'extraction écartée de l'infocentre et la règle qu'elle enfreint.</p>
+</main></body></html>

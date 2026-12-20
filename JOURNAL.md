@@ -1,0 +1,108 @@
+# Journal de bord
+
+Reprise en cas d'interruption : lire la dernière entrée, puis la colonne « Critère de fin » de PLAN.md.
+
+## 20/12/2026
+
+### Étape 0 : socle
+
+- Environnement constaté : macOS 15.5 (Apple M4), Docker 29.9 avec 7,7 Go de mémoire, R 4.5.2, Quarto 1.11.9, uv 0.14, Python système 3.15.3.
+- Décision : Python 3.12 via uv pour la compatibilité de dbt-postgres, GeoPandas et Streamlit.
+- Installation lancée en tâche de fond : paquets R `rsconnect`, `DT`, `plotly`, outil `osmium-tool` (Homebrew), images Docker PostGIS, Metabase et OSRM.
+- Le fichier `ecart_competences.md` mentionné dans l'historique n'est plus présent dans le dossier. Le CV et l'offre restent hors du dépôt public (`.gitignore`).
+- Sources de veille vérifiées : panorama Relyens 2026 (données 2025), rapport annuel DGAFP 2025, décret n° 2025-86 (CNRACL), loi n° 2025-127 (CMO à 90 %), décret n° 2020-1493 (RSU).
+
+### Étape 2 : production de données (terminée)
+
+- Extraction réelle : 341 communes et 17 EPCI (API Découpage administratif), 25 cantons (Géoplateforme IGN, WFS ADMIN EXPRESS), grille de densité INSEE 2024, frais de personnel des départements 2019-2025 (OFGL), 90 sites géocodés (BAN via la Géoplateforme).
+- OSRM : l'image officielle `postgis/postgis` n'existe pas en arm64, remplacée par `imresamu/postgis:17-3.5`. OSRM préparé sur un extrait Hérault (143 Mo) en moins d'une minute ; matrice de 30 690 couples commune-site.
+- Simulation : 5 841 postes, environ 5 600 agents permanents, 1 800 remplaçants, 42 000 lignes d'arrêt, 260 000 lignes de paie. Calage en trois passes : il manquait le stock de congés longs en cours au 1er janvier 2023 (taux sous-estimé à 4,9 %) puis les arrêts de maladie ordinaire en cours à cette date (janvier 2023 trop bas).
+- Problème rencontré : les vues dbt bloquaient le rechargement des référentiels. Le pipeline supprime désormais les schémas dbt avant chargement.
+- Contrôles qualité : 18 règles (pandera et règles métier), toutes les anomalies injectées sont retrouvées, plus quelques anomalies nées de la simulation.
+
+### Étape 3 : infocentre dbt (terminée)
+
+- 33 modèles (staging, intermédiaire, marts Effectifs, Absences, Rémunérations, diffusion). `dbt build` : 33 modèles et 65 tests, dont 64 réussis et 1 avertissement attendu (15 lignes de paie écartées par le contrôle qualité).
+- Décision : les taux se calculent toujours comme somme des jours d'absence divisée par somme des jours de présence ; la table agrégée stocke numérateurs et dénominateurs.
+
+### Étape 4 : bilans d'absentéisme (terminée)
+
+- Classeurs Excel T3 2026 et 2025 (8 onglets, graphiques natifs), notes de commentaire de 2 pages en PDF (Quarto et Typst).
+- Erreur corrigée : la méthodologie comparait nos jours d'absence par agent aux 13,3 jours de la DGAFP, qui proviennent de l'enquête Emploi. Comparaison retirée.
+- Ajout : indice comparatif par direction (standardisation indirecte par catégorie), pour ne pas attribuer à une direction un écart qui tient à sa structure d'effectifs.
+- LibreOffice installé par Homebrew pour contrôler le rendu des classeurs.
+
+### Étape 5 : tableau de bord Metabase (terminée)
+
+- Script `observatoire.metabase` : configuration initiale, connexion à l'infocentre (schémas marts et diffusion seulement), 16 questions, carte des territoires par un GeoJSON servi par un conteneur nginx, captures par Playwright.
+- Problèmes rencontrés : séparateurs numériques anglais (réglages de langue corrigés), regroupement « Other » dépendant de la hauteur de la carte, GeoJSON refusé sans extension `.json`.
+
+### Étape 6 : diagnostic territorial (terminée)
+
+- GeoPackage à 6 couches avec styles intégrés, projet `.qgz` écrit directement en XML (`qgis_process` ne répond pas sur cette machine), cartes PNG et carte Folium.
+- À vérifier par l'utilisateur : ouverture du `.qgz` dans QGIS.
+
+### Correction de la simulation
+
+- Les départs à la retraite présentaient un pic artificiel en 2023 (216, puis 60 par an) : la pyramide initiale accumulait des agents au-delà de l'âge d'ouverture des droits. Tirage des âges remplacé par une loi bêta et éclaircissement au-delà de 62 ans et 9 mois. Résultat : 60, 87, 83 départs de 2023 à 2025, âge moyen 47 ans, 12 % d'agents de 60 ans et plus.
+- Toute la chaîne a été relancée ; les chiffres des bilans ont changé (taux 2025 : 8,2 %).
+
+### Étapes 7 et 8 : exports, prospective, synthèse, cadrage (terminées)
+
+- `observatoire.exports` : jeu open data trimestriel (660 lignes, schéma Table Schema validé par frictionless), catalogue `docs/catalogue.md`, données agrégées des applications, diagnostic organisationnel par direction et par site.
+- `observatoire.prospective` : projection calée sur les taux de départ observés par âge (septembre 2024 à septembre 2026). 745 départs d'ici 2031, 1 636 d'ici 2036. Masse salariale : effet CNRACL de 11,4 M€ en 2028.
+- Synthèse pour la direction (2 pages), note de cadrage (2 pages), fiche de demande d'étude, planning Mermaid, jalons (CSV et Excel à formules). Le calendrier du cadrage est une mise en situation, signalée comme telle.
+
+### Étapes 9 à 16 : portfolio, applications, documents, contrôle (terminées)
+
+- Portfolio Quarto (9 pages, thème de la charte), workflow GitHub Pages, workflow de tests. Tous les liens vers les fichiers vérifiés après rendu.
+- Application Streamlit (regroupement de sites, télétravail, trajet et absentéisme) et application Shiny (départs, pyramide, masse salariale) ; captures dans `livrables/captures/`.
+- Notes : veille (1 page), RGPD (1 page), guide de passation, diagnostic organisationnel ; `make notes` produit les 9 PDF.
+- Tests : 25 tests pytest, dont la concordance des projections R et Python.
+- Documentation : README principal et par module, méthodologie, indicateurs, dictionnaire généré, catalogue, univers BusinessObjects, DEPLOIEMENT.md.
+- Contrôle de rédaction : `make controle`, 0 alerte. Relecture recruteur consignée dans AMELIORATIONS.md.
+- Reste à faire par l'utilisateur : publication (DEPLOIEMENT.md) et ouverture du projet QGIS.
+
+### Étape 17 : tableau de bord daté, comparé et filtrable (terminée)
+
+- Vue `diffusion.diff_tableau_bord_direction` : indicateurs clés par mois et par périmètre (15 directions et l'ensemble), avec la valeur N-1. Stocks en fin de mois, flux sur 12 mois glissants, secret sous 5 agents. Deux tests dbt : cohérence avec `diff_indicateurs_mensuels` et secret statistique.
+- Metabase : filtres « Mois de référence » (décembre 2024 à septembre 2026) et « Direction » ; huit indicateurs clés datés et comparés à N-1 ; graphiques en comparaison 12 mois glissants et 12 mois précédents ; texte d'en-tête qui reprend les filtres choisis.
+- Choix : les indicateurs clés passent par l'éditeur de requêtes de Metabase, et non par du SQL, car seul un regroupement mensuel déclaré affiche la date au format « sept. 2026 ».
+- Limite constatée : Metabase abrège la valeur N-1 au-delà de 1 000 (« 6k ») ; corrigé à l'étape 18.
+- Tests : `tests/test_tableau_de_bord.py` exécute chaque requête pour deux périmètres et deux mois, et vérifie qu'à décembre 2025 le taux sur 12 mois est celui du bilan annuel (8,2 %, contre 8,5 % en 2024).
+- Captures du portfolio régénérées, dont une vue filtrée sur la direction des routes en décembre 2025.
+
+### Étape 18 : écarts rédigés en français et masse salariale alignée (terminée)
+
+- La comparaison automatique de Metabase affichait un écart relatif au format anglais (« +3.96% vs. N-1 ») et abrégeait les valeurs (« 6k »). Elle est remplacée par une vue `diffusion.diff_indicateurs_cles` qui rédige la valeur et l'écart en SQL, par exemple « +0,3 pt par rapport à sept. 2025 ». Écart en points pour les taux, en agents, ETP, années ou millions d'euros pour les autres.
+- Chaque indicateur clé occupe deux cartes : la valeur, puis l'écart sur un an. Trois indicateurs par ligne pour que les écarts tiennent sur une ligne ; ajout du taux d'absentéisme pour maladie ordinaire (neuf indicateurs, une ligne par thème).
+- Masse salariale du tableau de bord alignée sur la synthèse : emplois permanents seulement, à partir des rémunérations (251,2 M€ en 2025 dans les deux documents).
+- Tests : format français sans point décimal ni abréviation, écart des taux égal à la différence en points (arrondi au dixième, demi vers le haut), masse salariale égale à celle de la synthèse.
+
+### Étape 19 : cartes revues selon les règles de sémiologie (terminée)
+
+- Habillage commun aux trois cartes PNG : titre, sous-titre daté (situation au 30 septembre 2026, ou octobre 2025 à septembre 2026 pour les taux), légende hors du cadre de carte, échelle en kilomètres, flèche du nord, sources avec date d'extraction, projection et réalisation.
+- Résidence : quatre classes à seuils arrondis (la classe « moins de 1 » était vide, puisqu'une commune diffusée compte au moins 5 agents), repères (sites, limites) en haut de la légende, communes en secret hachurées sur fond clair.
+- Absentéisme par site : cercles proportionnels à l'effectif avec légende des tailles, couleur ocre au-delà de 15 % au-dessus de la moyenne. Flux : légende des épaisseurs (5, 20 et 50 agents) et des sites.
+- Limites intérieures des territoires en gris continu, limite départementale tracée une seule fois.
+- Carte interactive : le fond CARTO Positron renvoie désormais des tuiles marquées « API KEY REQUIRED » ; fond Plan IGN de la Géoplateforme (sans clé) passé en gris, Positron utilisé si `CARTO_CLE` est renseignée. Taux au format « 8,4 % », légende des classes et des cercles, échelle, flèche du nord, sources. Capture enregistrée dans `livrables/captures/`.
+- Projet QGIS : mêmes classes que les cartes (rendu à règles, secret hachuré), sites et flux en classes de taille ou d'épaisseur pour que la légende soit lisible, deux mises en page A4 paysage. Le test `tests/test_projet_qgis.py` vérifie la structure du XML.
+- Non vérifié : ouverture du projet et export des mises en page dans QGIS. Le QGIS installé sur cette machine est bloqué par la quarantaine de macOS (`qgis_process` arrêté dès le lancement).
+
+### Étape 20 : refonte visuelle sur une charte unique (terminée)
+
+- `charte/charte.yml` devient la seule référence des couleurs et des polices : prune dominant, vert d'eau secondaire, vert anis d'appoint, gris neutres. Les programmes Python la lisent par `observatoire.charte` ; le gabarit Typst la reçoit au rendu ; le thème du site, la configuration Streamlit et les deux applications reçoivent des fichiers dérivés (`make charte`). `tests/test_charte.py` vérifie les contrastes, l'ordre du dégradé, la synchronisation des fichiers dérivés et l'absence de couleur écrite en dur ailleurs.
+- Style sobre des publications statistiques : suppression des tuiles de chiffres clés, des bordures colorées et des bandeaux en majuscules. Les chiffres des tuiles sont repris dans des tableaux numérotés.
+- Classeurs Excel (bilans, diagnostic organisationnel, anomalies, jalons) : module commun `observatoire.excel`, tableaux et graphiques numérotés dans tout le classeur, source et note de lecture sous chaque tableau, données des graphiques regroupées dans un dernier onglet.
+- Notes PDF : format de note administrative (De, À, Objet, Date, référence), parties numérotées, points de vigilance et alertes rédigés en paragraphes, tableaux et graphiques numérotés et sourcés, « Page n sur N ».
+- Cartes, projet QGIS, carte interactive, Metabase, Shiny et Streamlit : couleurs de la charte ; dégradé prune à une seule teinte pour les classes, lisible par les personnes daltoniennes. Les captures des applications sont refaites par `outils/capturer_applications.py`.
+- Limite : l'interface de Metabase garde ses couleurs par défaut (réglage réservé à la version payante).
+
+- Correction relevée en régénérant les bilans : le taux d'exposition par tranche d'âge changeait d'une exécution à l'autre, car la requête retenait un mois quelconque de présence de l'agent dans la période (`distinct on` sans tri sur le mois). Elle retient maintenant le dernier mois de présence. Le taux d'ensemble ne change pas (56,7 % en 2025) ; les taux par tranche d'âge bougent de 1,2 point au plus.
+
+### Étape 21 : sécurisation des accès et publication (terminée)
+
+- Le mot de passe PostgreSQL n'a plus de valeur par défaut dans les fichiers suivis (`docker-compose.yml`, `dbt/profiles.yml`, `config.py`, `metabase.py`, `.env.example`) : il est lu dans `.env` uniquement, et `infra/creer_env.sh` le génère au hasard. Sans lui, Docker Compose et Python s'arrêtent avec un message explicite.
+- Le mot de passe de la base locale a été changé ; la connexion de Metabase à l'infocentre est mise à jour par `base_infocentre()` quand elle existe déjà.
+- PostgreSQL, le serveur GeoJSON et OSRM n'écoutent plus que sur la machine locale (127.0.0.1), comme Metabase.
+- Publication du dépôt sur GitHub et du portfolio sur GitHub Pages, selon `DEPLOIEMENT.md`.

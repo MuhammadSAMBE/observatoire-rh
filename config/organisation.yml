@@ -1,0 +1,266 @@
+# Organisation du Département fictif. Les sites sont placés dans des communes réelles de l'Hérault,
+# les intitulés et les effectifs sont inventés.
+
+territoires:
+  T1: {nom: "Métropole montpelliéraine", epci: ["243400017"]}
+  T2: {nom: "Est héraultais", epci: ["243400520", "243400470", "200022986", "243400736"]}
+  T3: {nom: "Bassin de Thau", epci: ["200066355"]}
+  T4: {nom: "Cœur d'Hérault", epci: ["200017341", "243400355", "243400694"]}
+  T5: {nom: "Biterrois", epci: ["243400769", "243400488", "200071058", "243400819", "200042653"]}
+  T6: {nom: "Hauts cantons", epci: ["200042646", "200066348", "200066553"]}
+
+# Métiers : code: [libellé, catégorie, filière, grade, part dans la direction, encadrant]
+directions:
+  DGS:
+    nom: "Direction générale des services"
+    dga: "DGS"
+    effectif: 120
+    sites: [siege]
+    metiers:
+      - [Directeur ou directrice, A, Administrative, Attaché principal, 0.08, oui]
+      - [Chargé de mission, A, Administrative, Attaché, 0.30, non]
+      - [Chargé de communication, B, Administrative, Rédacteur, 0.22, non]
+      - [Assistant de direction, C, Administrative, Adjoint administratif, 0.40, non]
+  DRH:
+    nom: "Direction des ressources humaines"
+    dga: "DGA Ressources"
+    effectif: 185
+    sites: [siege]
+    metiers:
+      - [Responsable de service RH, A, Administrative, Attaché principal, 0.07, oui]
+      - [Chargé d'études RH, A, Administrative, Attaché, 0.12, non]
+      - [Gestionnaire carrière et paie, B, Administrative, Rédacteur, 0.36, non]
+      - [Assistant RH, C, Administrative, Adjoint administratif, 0.35, non]
+      - [Responsable d'équipe RH, B, Administrative, Rédacteur principal, 0.10, oui]
+  DFI:
+    nom: "Direction des finances"
+    dga: "DGA Ressources"
+    effectif: 70
+    sites: [siege]
+    metiers:
+      - [Responsable financier, A, Administrative, Attaché principal, 0.10, oui]
+      - [Analyste financier, A, Administrative, Attaché, 0.20, non]
+      - [Gestionnaire comptable, B, Administrative, Rédacteur, 0.40, non]
+      - [Assistant comptable, C, Administrative, Adjoint administratif, 0.30, non]
+  DSI:
+    nom: "Direction des systèmes d'information"
+    dga: "DGA Ressources"
+    effectif: 110
+    sites: [siege]
+    metiers:
+      - [Chef de projet informatique, A, Technique, Ingénieur, 0.35, non]
+      - [Responsable de service informatique, A, Technique, Ingénieur principal, 0.08, oui]
+      - [Technicien informatique, B, Technique, Technicien, 0.42, non]
+      - [Agent de support, C, Technique, Adjoint technique, 0.15, non]
+  DPM:
+    nom: "Direction du patrimoine et des moyens"
+    dga: "DGA Ressources"
+    effectif: 220
+    sites: [siege, solidarites]
+    metiers:
+      - [Responsable patrimoine, A, Technique, Ingénieur, 0.06, oui]
+      - [Technicien bâtiment, B, Technique, Technicien, 0.18, non]
+      - [Agent de maintenance, C, Technique, Adjoint technique, 0.46, non]
+      - [Agent d'accueil, C, Administrative, Adjoint administratif, 0.20, non]
+      - [Chef d'équipe maintenance, C, Technique, Agent de maîtrise, 0.10, oui]
+  DEF:
+    nom: "Direction de l'enfance et de la famille"
+    dga: "DGA Solidarités"
+    effectif: 900
+    sites: [siege, solidarites]
+    metiers:
+      - [Responsable enfance, A, Sociale, Conseiller socio-éducatif, 0.05, oui]
+      - [Assistant socio-éducatif, A, Sociale, Assistant socio-éducatif, 0.40, non]
+      - [Puériculteur ou puéricultrice, A, Médico-sociale, Puéricultrice, 0.12, non]
+      - [Médecin de PMI, A, Médico-sociale, Médecin, 0.04, non]
+      - [Psychologue, A, Médico-sociale, Psychologue, 0.05, non]
+      - [Auxiliaire de puériculture, B, Médico-sociale, Auxiliaire de puériculture, 0.08, non]
+      - [Secrétaire médico-sociale, C, Administrative, Adjoint administratif, 0.22, non]
+      - [Responsable d'équipe enfance, A, Sociale, Conseiller socio-éducatif, 0.04, oui]
+  DAU:
+    nom: "Direction de l'autonomie"
+    dga: "DGA Solidarités"
+    effectif: 450
+    sites: [siege, solidarites]
+    metiers:
+      - [Responsable autonomie, A, Administrative, Attaché principal, 0.05, oui]
+      - [Évaluateur médico-social, A, Médico-sociale, Infirmier en soins généraux, 0.22, non]
+      - [Travailleur social autonomie, A, Sociale, Assistant socio-éducatif, 0.18, non]
+      - [Instructeur de prestations, B, Administrative, Rédacteur, 0.25, non]
+      - [Agent administratif autonomie, C, Administrative, Adjoint administratif, 0.27, non]
+      - [Chef d'unité autonomie, B, Administrative, Rédacteur principal, 0.03, oui]
+  DIN:
+    nom: "Direction de l'insertion"
+    dga: "DGA Solidarités"
+    effectif: 350
+    sites: [siege, solidarites]
+    metiers:
+      - [Responsable insertion, A, Administrative, Attaché principal, 0.05, oui]
+      - [Référent insertion, A, Sociale, Assistant socio-éducatif, 0.35, non]
+      - [Chargé d'insertion professionnelle, B, Administrative, Rédacteur, 0.25, non]
+      - [Gestionnaire RSA, C, Administrative, Adjoint administratif, 0.32, non]
+      - [Chef d'unité insertion, B, Administrative, Rédacteur principal, 0.03, oui]
+  DAS:
+    nom: "Direction de l'action sociale territoriale"
+    dga: "DGA Solidarités"
+    effectif: 700
+    sites: [solidarites]
+    metiers:
+      - [Responsable de maison des solidarités, A, Sociale, Conseiller socio-éducatif, 0.04, oui]
+      - [Assistant de service social, A, Sociale, Assistant socio-éducatif, 0.42, non]
+      - [Conseiller en économie sociale et familiale, A, Sociale, Assistant socio-éducatif, 0.10, non]
+      - [Agent d'accueil social, C, Sociale, Agent social, 0.18, non]
+      - [Secrétaire de maison des solidarités, C, Administrative, Adjoint administratif, 0.22, non]
+      - [Responsable d'équipe sociale, A, Sociale, Conseiller socio-éducatif, 0.04, oui]
+  DRO:
+    nom: "Direction des routes"
+    dga: "DGA Aménagement et environnement"
+    effectif: 700
+    sites: [siege, routes]
+    metiers:
+      - [Responsable d'agence routière, A, Technique, Ingénieur principal, 0.02, oui]
+      - [Ingénieur routes, A, Technique, Ingénieur, 0.05, non]
+      - [Technicien routes, B, Technique, Technicien, 0.12, non]
+      - [Agent d'exploitation routière, C, Technique, Adjoint technique, 0.62, non]
+      - [Chef d'équipe routière, C, Technique, Agent de maîtrise, 0.10, oui]
+      - [Gestionnaire administratif routes, C, Administrative, Adjoint administratif, 0.09, non]
+  DEN:
+    nom: "Direction de l'environnement"
+    dga: "DGA Aménagement et environnement"
+    effectif: 200
+    sites: [siege, environnement]
+    metiers:
+      - [Responsable environnement, A, Technique, Ingénieur principal, 0.05, oui]
+      - [Chargé de mission environnement, A, Technique, Ingénieur, 0.20, non]
+      - [Technicien espaces naturels, B, Technique, Technicien, 0.25, non]
+      - [Agent des espaces naturels, C, Technique, Adjoint technique, 0.42, non]
+      - [Gestionnaire administratif, C, Administrative, Adjoint administratif, 0.08, non]
+  DAM:
+    nom: "Direction de l'aménagement et de l'habitat"
+    dga: "DGA Aménagement et environnement"
+    effectif: 180
+    sites: [siege]
+    metiers:
+      - [Responsable aménagement, A, Administrative, Attaché principal, 0.07, oui]
+      - [Chargé d'opérations, A, Technique, Ingénieur, 0.30, non]
+      - [Instructeur habitat, B, Administrative, Rédacteur, 0.33, non]
+      - [Géomaticien, B, Technique, Technicien, 0.08, non]
+      - [Assistant administratif, C, Administrative, Adjoint administratif, 0.22, non]
+  DED:
+    nom: "Direction de l'éducation et des collèges"
+    dga: "DGA Éducation, culture et sports"
+    effectif: 1035
+    sites: [siege, college]
+    metiers:
+      - [Responsable éducation, A, Administrative, Attaché principal, 0.01, oui]
+      - [Gestionnaire collèges, B, Administrative, Rédacteur, 0.03, non]
+      - [Agent polyvalent des collèges, C, Technique, Adjoint technique des établissements d'enseignement, 0.70, non]
+      - [Cuisinier, C, Technique, Adjoint technique des établissements d'enseignement, 0.14, non]
+      - [Chef de cuisine, C, Technique, Agent de maîtrise, 0.06, oui]
+      - [Agent de maintenance des collèges, C, Technique, Adjoint technique des établissements d'enseignement, 0.06, non]
+  DCU:
+    nom: "Direction de la culture et du patrimoine"
+    dga: "DGA Éducation, culture et sports"
+    effectif: 180
+    sites: [siege, culture]
+    metiers:
+      - [Responsable culture, A, Culturelle, Attaché de conservation, 0.06, oui]
+      - [Archiviste, A, Culturelle, Attaché de conservation, 0.12, non]
+      - [Bibliothécaire, A, Culturelle, Bibliothécaire, 0.10, non]
+      - [Assistant de conservation, B, Culturelle, Assistant de conservation, 0.30, non]
+      - [Adjoint du patrimoine, C, Culturelle, Adjoint du patrimoine, 0.42, non]
+  DSJ:
+    nom: "Direction des sports et de la jeunesse"
+    dga: "DGA Éducation, culture et sports"
+    effectif: 100
+    sites: [siege, culture]
+    metiers:
+      - [Responsable sports et jeunesse, A, Sportive, Conseiller des APS, 0.08, oui]
+      - [Éducateur sportif, B, Sportive, Éducateur des APS, 0.35, non]
+      - [Animateur jeunesse, B, Animation, Animateur, 0.27, non]
+      - [Adjoint d'animation, C, Animation, Adjoint d'animation, 0.30, non]
+
+# Sites : code: [nom, type, code commune, adresse à géocoder]
+sites:
+  S01: [Hôtel du Département, siege, "34172", "Rue d'Alco"]
+  S02: [Maison des solidarités Montpellier Nord, solidarites, "34172", "Avenue de Lodève"]
+  S03: [Maison des solidarités Montpellier Est, solidarites, "34172", "Avenue de la Pompignane"]
+  S04: [Maison des solidarités Castelnau-le-Lez, solidarites, "34057", "Avenue de l'Europe"]
+  S05: [Maison des solidarités Lattes, solidarites, "34129", "Avenue de Montpellier"]
+  S06: [Maison des solidarités Béziers, solidarites, "34032", "Avenue Georges Clemenceau"]
+  S07: [Maison des solidarités Béziers Ouest, solidarites, "34032", "Avenue de la Devèze"]
+  S08: [Maison des solidarités Sète, solidarites, "34301", "Quai de Bosc"]
+  S09: [Maison des solidarités Frontignan, solidarites, "34108", "Avenue Frédéric Mistral"]
+  S10: [Maison des solidarités Lunel, solidarites, "34145", "Avenue Victor Hugo"]
+  S11: [Maison des solidarités Mauguio, solidarites, "34154", "Avenue de la Libération"]
+  S12: [Maison des solidarités Agde, solidarites, "34003", "Avenue du 8 mai 1945"]
+  S13: [Maison des solidarités Pézenas, solidarites, "34199", "Avenue de Verdun"]
+  S14: [Maison des solidarités Clermont-l'Hérault, solidarites, "34079", "Avenue du Président Wilson"]
+  S15: [Maison des solidarités Lodève, solidarites, "34142", "Boulevard Montalangue"]
+  S16: [Maison des solidarités Ganges, solidarites, "34111", "Avenue Pasteur"]
+  S17: [Maison des solidarités Bédarieux, solidarites, "34028", "Avenue Jean Jaurès"]
+  S18: [Maison des solidarités Saint-Pons-de-Thomières, solidarites, "34284", "Avenue de la Gare"]
+  S19: [Maison des solidarités Saint-Gély-du-Fesc, solidarites, "34255", "Avenue des Cévennes"]
+  S20: [Agence routière Montpellier, routes, "34270", "Rue de la Capouillère"]
+  S21: [Agence routière Béziers, routes, "34032", "Route de Bédarieux"]
+  S22: [Centre routier Lodève, routes, "34142", "Avenue de Montpellier"]
+  S23: [Centre routier Saint-Martin-de-Londres, routes, "34274", "Route de Ganges"]
+  S24: [Centre routier Olonzac, routes, "34189", "Avenue d'Homps"]
+  S25: [Centre routier Lunel, routes, "34145", "Avenue de Mauguio"]
+  S26: [Centre routier Pézenas, routes, "34199", "Route de Montagnac"]
+  S27: [Centre routier Bédarieux, routes, "34028", "Avenue Abbé Tarroux"]
+  S28: [Centre routier Mèze, routes, "34157", "Route de Montpellier"]
+  S29: [Pôle culturel départemental, culture, "34172", "Rue Saint-Priest"]
+  S30: [Médiathèque départementale Béziers, culture, "34032", "Avenue Jean Moulin"]
+  S31: [Domaine départemental de Gignac, environnement, "34114", "Avenue du Mas Salat"]
+  S32: [Base nature du Salagou, environnement, "34079", "Route de Salasc"]
+
+# Collèges : commune et nombre d'établissements fictifs
+colleges:
+  "34172": 9
+  "34032": 4
+  "34301": 2
+  "34003": 2
+  "34145": 2
+  "34057": 1
+  "34108": 1
+  "34129": 1
+  "34154": 1
+  "34123": 1
+  "34270": 1
+  "34157": 1
+  "34337": 1
+  "34255": 1
+  "34079": 1
+  "34116": 1
+  "34299": 1
+  "34148": 1
+  "34199": 1
+  "34142": 1
+  "34114": 1
+  "34028": 1
+  "34111": 1
+  "34284": 1
+  "34274": 1
+  "34052": 1
+  "34245": 1
+  "34101": 1
+  "34300": 1
+  "34069": 1
+  "34058": 1
+  "34088": 1
+  "34324": 1
+  "34126": 1
+  "34189": 1
+  "34276": 1
+  "34151": 1
+  "34023": 1
+  "34194": 1
+  "34239": 1
+
+# Sites candidats pour l'étude de déménagement
+sites_candidats:
+  K01: [Site candidat Saint-Jean-de-Védas, candidat, "34270", "Rue de la Capouillère"]
+  K02: [Site candidat Pérols, candidat, "34198", "Avenue de Montpellier"]
+  K03: [Site candidat Clermont-l'Hérault, candidat, "34079", "Avenue du Président Wilson"]
+  K04: [Site candidat Castelnau-le-Lez, candidat, "34057", "Avenue de l'Europe"]

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: diff_indicateurs_mensuels
+    description: Indicateurs clés mensuels de la collectivité, source du tableau de bord stratégique.
+    columns:
+      - name: mois
+        data_tests: [unique, not_null]
+      - name: taux_absenteisme_sante
+        data_tests:
+          - entre: {arguments: {minimum: 0.02, maximum: 0.2}}
+  - name: diff_tableau_bord_direction
+    description: >
+      Indicateurs clés du tableau de bord par mois et par périmètre (chaque direction et l'ensemble de la collectivité),
+      avec la valeur du même mois de l'année précédente (colonnes _n1). Effectifs, âge et vacance au dernier jour du mois ;
+      absentéisme, masse salariale et coût des absences sur les 12 mois qui se terminent ce mois-là. La masse salariale
+      couvre les seuls emplois permanents, comme la synthèse et la prospective. Valeurs masquées sous 5 agents.
+    data_tests:
+      - combinaison_unique: {arguments: {colonnes: [mois, perimetre]}}
+    columns:
+      - name: libelle_mois
+        data_tests: [not_null]
+      - name: perimetre
+        data_tests: [not_null]
+      - name: taux_absenteisme_12_mois
+        data_tests:
+          - entre: {arguments: {minimum: 0.02, maximum: 0.2}}
+  - name: diff_indicateurs_cles
+    description: >
+      Les neuf indicateurs clés du tableau de bord, une ligne par mois, périmètre et indicateur, avec la valeur et l'écart
+      sur un an rédigés en français (écart en points pour les taux, en valeur pour les autres indicateurs).
+    data_tests:
+      - combinaison_unique: {arguments: {colonnes: [mois, perimetre, code_indicateur]}}
+    columns:
+      - name: valeur_texte
+        data_tests: [not_null]
+      - name: ecart_texte
+        data_tests: [not_null]
+  - name: diff_absenteisme_annuel_direction
+    description: Absentéisme annuel par direction et catégorie. Les cellules de moins de 5 agents sont masquées.
+  - name: diff_sites
+    description: Effectifs et absentéisme sur douze mois glissants par site, avec coordonnées, pour les cartes.
+  - name: diff_residence_communes
+    description: Agents par commune de résidence. Les communes de moins de 5 agents sont masquées.

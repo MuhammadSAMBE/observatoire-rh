@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: fct_remunerations_mensuelles
+    description: Univers Rémunérations. Éléments de paie mensuels par agent, rattachés au poste.
+    columns:
+      - name: cout_total
+        data_tests: [not_null, positif]
+  - name: agg_masse_salariale
+    description: Masse salariale mensuelle agrégée (rémunérations brutes et charges patronales, approche chapitre 012).

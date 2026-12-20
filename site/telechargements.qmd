@@ -1,0 +1,44 @@
+---
+title: "Téléchargements"
+---
+
+Tous les fichiers sont produits par le pipeline à partir de la base. Ils portent sur une collectivité fictive.
+
+## Notes
+
+| Document | Format |
+|---|---|
+| [Synthèse pour la direction](fichiers/synthese_direction.pdf) | PDF, 2 pages |
+| [Note du bilan annuel 2025](fichiers/note_bilan_absenteisme_2025.pdf) | PDF, 2 pages |
+| [Note du bilan du troisième trimestre 2026](fichiers/note_bilan_absenteisme_T3_2026.pdf) | PDF, 2 pages |
+| [Diagnostic organisationnel](fichiers/note_diagnostic_organisationnel.pdf) | PDF |
+| [Note de veille](fichiers/veille_absenteisme.pdf) | PDF, 1 page |
+| [Note RGPD](fichiers/note_rgpd.pdf) | PDF |
+| [Note de cadrage](fichiers/note_cadrage.pdf) | PDF, 2 pages |
+| [Fiche de demande d'étude](fichiers/fiche_demande_etude.pdf) | PDF, 1 page |
+| [Guide de passation](fichiers/guide_passation.pdf) | PDF |
+
+## Classeurs et données
+
+| Fichier | Format |
+|---|---|
+| [Bilan annuel 2025](fichiers/bilan_absenteisme_2025.xlsx) | Excel |
+| [Bilan du troisième trimestre 2026](fichiers/bilan_absenteisme_T3_2026.xlsx) | Excel |
+| [Diagnostic organisationnel](fichiers/diagnostic_organisationnel.xlsx) | Excel |
+| [Suivi des jalons](fichiers/jalons.xlsx) | Excel |
+| [Anomalies détectées](fichiers/anomalies.xlsx) | Excel |
+| [Rapport de qualité](fichiers/rapport_qualite.html) | HTML |
+| [Jeu open data : absentéisme trimestriel](fichiers/absenteisme_trimestriel_direction_categorie.csv) | CSV, licence Ouverte 2.0 |
+| [Schéma du jeu open data](fichiers/schema.json) | Table Schema (JSON) |
+
+## Données géographiques
+
+| Fichier | Format |
+|---|---|
+| [Diagnostic territorial](fichiers/diagnostic_territorial.gpkg) | GeoPackage, 6 couches et styles |
+| [Projet QGIS](fichiers/diagnostic_territorial.qgz) | QGIS 3 |
+| [Synthèse par territoire](fichiers/synthese_territoires.csv) | CSV |
+
+## Code source
+
+Le dépôt contient le pipeline, les modèles dbt, les applications et ce site. La commande `make tout` reconstruit l'ensemble sur un poste disposant de Docker, uv, R et Quarto.

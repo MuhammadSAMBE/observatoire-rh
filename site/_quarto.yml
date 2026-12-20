@@ -1,0 +1,50 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: preparer.py
+  resources:
+    - fichiers/
+    - polices/
+
+lang: fr
+
+website:
+  title: "Observatoire RH d'un Département"
+  site-url: "https://MuhammadSAMBE.github.io/observatoire-rh/"
+  repo-url: "https://github.com/MuhammadSAMBE/observatoire-rh"
+  page-navigation: true
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: Accueil
+      - href: projet.qmd
+        text: Projet
+      - href: methode.qmd
+        text: Méthode
+      - href: livrables.qmd
+        text: Livrables
+      - href: cartes.qmd
+        text: Cartes
+      - href: applications.qmd
+        text: Applications
+      - href: telechargements.qmd
+        text: Téléchargements
+      - href: limites.qmd
+        text: Limites
+      - href: a-propos.qmd
+        text: À propos
+  page-footer:
+    left: "Projet personnel de démonstration. Collectivité et données RH fictives, données ouvertes réelles."
+    right: "Mouhamed Sambe, 2026"
+
+format:
+  html:
+    theme: [cosmo, charte.scss, couleurs.scss]
+    toc: true
+    toc-title: "Sur cette page"
+    toc-depth: 2
+    smooth-scroll: true
+    link-external-newwindow: true
+    mermaid:
+      theme: neutral

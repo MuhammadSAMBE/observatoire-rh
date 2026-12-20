@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_mois
+    description: Dimension temps au mois, avec trimestre au format 2026T3.
+    columns:
+      - name: mois
+        data_tests: [unique, not_null]
+  - name: dim_direction
+    description: Directions et direction générale adjointe de rattachement.
+    columns:
+      - name: code_direction
+        data_tests: [unique, not_null]
+  - name: dim_site
+    description: Sites géolocalisés (géocodage BAN), rattachés à un territoire d'action. Géométrie en Lambert-93.
+    columns:
+      - name: code_site
+        data_tests: [unique, not_null]
+  - name: dim_poste
+    description: Postes budgétaires et leurs attributs (direction, site, métier, catégorie, filière, grade, encadrement).
+    columns:
+      - name: poste_id
+        data_tests: [unique, not_null]
+      - name: code_direction
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_direction'), field: code_direction}}
+      - name: code_site
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_site'), field: code_site}}
+  - name: dim_motif
+    description: Motifs d'absence. « Raison de santé » exclut maternité et paternité ; « compressible » regroupe maladie ordinaire et accidents.
+    columns:
+      - name: code_motif
+        data_tests: [unique, not_null]
+  - name: dim_commune
+    description: Communes de l'Hérault (contours IGN, population INSEE, grille de densité INSEE 2024).
+    columns:
+      - name: code_commune
+        data_tests: [unique, not_null]
+  - name: dim_agent
+    description: Attributs stables de l'agent (pseudonymisé). La commune de résidence est une donnée sensible, jamais diffusée sous le seuil de 5 agents.
+    columns:
+      - name: agent_id
+        data_tests: [unique, not_null]

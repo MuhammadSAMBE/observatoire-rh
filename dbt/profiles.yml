@@ -1,0 +1,12 @@
+observatoire_rh:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('PG_HOTE', 'localhost') }}"
+      port: "{{ env_var('PG_PORT', '5433') | int }}"
+      user: "{{ env_var('PG_UTILISATEUR', 'analyste') }}"
+      password: "{{ env_var('PG_MOT_DE_PASSE') }}"
+      dbname: "{{ env_var('PG_BASE', 'observatoire') }}"
+      schema: public
+      threads: 4
