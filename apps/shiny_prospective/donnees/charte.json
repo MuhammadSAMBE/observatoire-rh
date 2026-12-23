@@ -12,6 +12,7 @@
   "gris": "#8C8C8C",
   "gris_clair": "#D9D9D9",
   "fond": "#F2F2F2",
+  "papier": "#FAF6F3",
   "blanc": "#FFFFFF"
  },
  "series": [
@@ -28,5 +29,6 @@
   "#A0245E",
   "#601036"
  ],
- "police": "Source Sans 3"
+ "police": "Source Sans 3",
+ "police_titre": "Fraunces"
 }

@@ -106,3 +106,14 @@ Reprise en cas d'interruption : lire la dernière entrée, puis la colonne « Cr
 - Le mot de passe de la base locale a été changé ; la connexion de Metabase à l'infocentre est mise à jour par `base_infocentre()` quand elle existe déjà.
 - PostgreSQL, le serveur GeoJSON et OSRM n'écoutent plus que sur la machine locale (127.0.0.1), comme Metabase.
 - Publication du dépôt sur GitHub et du portfolio sur GitHub Pages, selon `DEPLOIEMENT.md`.
+
+## 23/12/2026
+
+### Étape 22 : refonte du portfolio, branche `refonte-site` (en cours)
+
+- Première passe, soumise à validation avant d'être déclinée : accueil et page de l'étude d'impact. Rien n'est publié.
+- Charte : couleur `papier` (fond des grandes sections) et police de titre Fraunces ajoutées à `charte/charte.yml`, contrastes testés. Polices web hébergées dans `charte/polices/web/` : Fraunces figée en graisse 600 et réduite par `outils/polices_web.py` (licence OFL sans nom réservé, espace fine ajoutée) ; Source Sans 3 dans les fichiers WOFF2 d'Adobe, non modifiés (nom réservé « Source »).
+- Visuels du site produits par `outils/visuels_site.py` dans `livrables/site/` : carte d'ouverture des trajets sans habillage, graphique des quatre sites candidats (version large et version étroite pour téléphone), extrait du bilan Excel, extrait du rapport qualité, versions WebP allégées des cartes et des captures.
+- Étude d'impact : calcul du scénario sorti de `app.py` dans `apps/streamlit_impact/scenario.py`, utilisé aussi par les figures du site ; `tests/test_scenario_impact.py` vérifie qu'il redonne les valeurs affichées par l'application (550 agents, +4,0 min, +32,4 % de kilomètres, 413 k€).
+- Adresses des applications dans `site/_applications.yml` ; le filtre `site/filtres/applications.lua` masque le bouton et l'encadré « À essayer » tant que l'adresse est vide. Filtre `site/filtres/typographie.lua` : espaces fines insécables.
+- Captures sur ordinateur et sur mobile : `outils/capturer_site.py`.

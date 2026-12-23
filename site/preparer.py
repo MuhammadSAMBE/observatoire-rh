@@ -1,4 +1,4 @@
-# Copie des livrables et des polices dans le site avant le rendu (lancé par Quarto, bibliothèque standard seulement).
+# Copie des livrables, des visuels et des polices dans le site avant le rendu (lancé par Quarto, bibliothèque standard seulement).
 import shutil
 from pathlib import Path
 
@@ -47,4 +47,6 @@ for relatif in COPIES:
     if source.exists():
         shutil.copy2(source, FICHIERS / source.name)
 shutil.copytree(RACINE / "livrables" / "dbt_docs", FICHIERS / "dbt_docs", dirs_exist_ok=True)
-shutil.copytree(RACINE / "charte" / "polices", SITE / "polices", dirs_exist_ok=True)
+# polices web (WOFF2) et visuels du portfolio (produits par outils/visuels_site.py)
+shutil.copytree(RACINE / "charte" / "polices" / "web", SITE / "polices", dirs_exist_ok=True)
+shutil.copytree(RACINE / "livrables" / "site", SITE / "visuels", dirs_exist_ok=True)

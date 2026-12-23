@@ -24,10 +24,10 @@ COULEURS: dict[str, str] = CHARTE["couleurs"]
 PRUNE, PRUNE_FONCE = COULEURS["prune"], COULEURS["prune_fonce"]
 VERT_EAU, VERT_EAU_CLAIR, ANIS = COULEURS["vert_eau"], COULEURS["vert_eau_clair"], COULEURS["anis"]
 TEXTE, GRIS_FONCE, GRIS, GRIS_CLAIR = COULEURS["texte"], COULEURS["gris_fonce"], COULEURS["gris"], COULEURS["gris_clair"]
-FOND, BLANC = COULEURS["fond"], COULEURS["blanc"]
+FOND, PAPIER, BLANC = COULEURS["fond"], COULEURS["papier"], COULEURS["blanc"]
 SERIES: list[str] = [COULEURS[nom] for nom in CHARTE["series"]]
 DEGRADE: list[str] = CHARTE["degrade"]
-POLICE, POLICE_EXCEL = CHARTE["polices"]["texte"], CHARTE["polices"]["excel"]
+POLICE, POLICE_EXCEL, POLICE_TITRE = CHARTE["polices"]["texte"], CHARTE["polices"]["excel"], CHARTE["polices"]["titre"]
 COLLECTIVITE, SERVICE = CHARTE["collectivite"], CHARTE["service"]
 POLICES = DOSSIER_CHARTE / "polices"
 
@@ -122,7 +122,7 @@ def _scss_site() -> str:
     variables = "\n".join(f"${nom.replace('_', '-')}: {valeur};" for nom, valeur in COULEURS.items())
     degrade_scss = "\n".join(f"$degrade-{i + 1}: {c};" for i, c in enumerate(DEGRADE))
     return (f"/* {AVERTISSEMENT} */\n/*-- scss:defaults --*/\n{variables}\n{degrade_scss}\n"
-            f'$police-texte: "{POLICE}";\n')
+            f'$police-texte: "{POLICE}";\n$police-titre: "{POLICE_TITRE}";\n')
 
 
 def _config_streamlit() -> str:
@@ -133,7 +133,8 @@ def _config_streamlit() -> str:
 
 def _json_applications() -> str:
     contenu = {"avertissement": AVERTISSEMENT, "collectivite": COLLECTIVITE, "couleurs": COULEURS,
-               "series": SERIES, "degrade": DEGRADE, "police": POLICE}
+               "series": SERIES, "degrade": DEGRADE, "police": POLICE,
+               "police_titre": POLICE_TITRE}
     return json.dumps(contenu, ensure_ascii=False, indent=1) + "\n"
 
 

@@ -37,6 +37,7 @@ donnees/simulees/extraction_sirh/
 # Site : fichiers copiés au rendu depuis livrables/
 site/fichiers/
 site/polices/
+site/visuels/
 
 # fichiers de verrou d'Excel
 ~$*

@@ -1,0 +1,8 @@
+# Adresses publiques des applications : seul endroit où les renseigner.
+# Tant qu'une adresse est vide, le bouton « Ouvrir l'application » et l'encadré « À essayer » ne s'affichent pas
+# (filtre filtres/applications.lua).
+applications:
+  impact:
+    adresse: ""
+  prospective:
+    adresse: ""

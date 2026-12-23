@@ -24,6 +24,8 @@ couleurs:
   gris: "#8C8C8C"
   gris_clair: "#D9D9D9"
   fond: "#F2F2F2"
+  # blanc légèrement chaud : fond des grandes sections du site, sous un texte foncé ou prune
+  papier: "#FAF6F3"
   blanc: "#FFFFFF"
 
 # ordre des séries dans les graphiques
@@ -35,6 +37,8 @@ degrade: ["#FFE7F0", "#E7A8BD", "#C56A8C", "#A0245E", "#601036"]
 
 polices:
   texte: "Source Sans 3"
+  # titres du site et des applications (fichiers web dans polices/web/, préparés par outils/polices_web.py)
+  titre: "Fraunces"
   excel: "Arial"
 
 # contrastes minimaux vérifiés par tests/test_charte.py (WCAG 2.1, niveau AA pour le texte courant : 4,5)
@@ -49,3 +53,8 @@ contrastes:
   - [gris_fonce, fond]
   - [prune, fond]
   - [prune_fonce, blanc]
+  - [texte, papier]
+  - [prune, papier]
+  - [gris_fonce, papier]
+  - [blanc, prune_fonce]
+  - [prune_fonce, vert_eau]

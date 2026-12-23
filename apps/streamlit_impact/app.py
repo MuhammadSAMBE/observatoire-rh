@@ -9,12 +9,13 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
+from scenario import JOURS_TRAVAILLES, Parametres, detail, effets
+
 DONNEES = Path(__file__).parent / "donnees"
 # couleurs de la charte (charte/charte.yml, copiée dans donnees/charte.json par `python -m observatoire.charte`)
 COULEURS = json.loads((DONNEES / "charte.json").read_text(encoding="utf-8"))["couleurs"]
 PRUNE, VERT_EAU, TEXTE = COULEURS["prune"], COULEURS["vert_eau"], COULEURS["texte"]
 GRIS = COULEURS["gris"]
-JOURS_TRAVAILLES = 205
 SEUIL = 5
 
 st.set_page_config(page_title="Étude d'impact, sites et trajets", layout="wide")
@@ -72,29 +73,11 @@ with onglet_scenario:
     if not origine:
         st.info("Choisir au moins un site à regrouper.")
         st.stop()
-    concernes = flux[flux.code_site.isin(origine)].copy()
-    avant = concernes.merge(trajets, on=["code_commune", "code_site"], how="left")
-    apres = concernes.assign(code_site=accueil).merge(trajets, on=["code_commune", "code_site"], how="left")
-    c = avant[["code_commune", "categorie", "teletravail_jours", "agents", "duree_min", "distance_km"]].copy()
-    c["duree_apres"] = apres.duree_min.to_numpy()
-    c["distance_apres"] = apres.distance_km.to_numpy()
-    c["ecart_min"] = c.duree_apres - c.duree_min
-
-    def jours_sur_site(tt):
-        base = (5 - tt) / 5
-        supplement = part_eligible * jours_tt / 5
-        return (base - supplement).clip(lower=0) * JOURS_TRAVAILLES
-
-    jours_avant = c.teletravail_jours.map(lambda t: (5 - t) / 5 * JOURS_TRAVAILLES)
-    jours_apres = jours_sur_site(c.teletravail_jours)
-    km_avant = (c.agents * c.distance_km * 2 * jours_avant).sum()
-    km_apres = (c.agents * c.distance_apres * 2 * jours_apres).sum()
-    agents = c.agents.sum()
-    allonges = c.loc[c.ecart_min > 15, "agents"].sum()
-
-    co2_avant, co2_apres = km_avant * part_voiture * emission / 1000, km_apres * part_voiture * emission / 1000
-    temps_perdu = (c.agents * c.ecart_min.clip(lower=0) * 2 * jours_apres).sum() / 60
-    raccourcis = c.loc[c.ecart_min < -5, "agents"].sum()
+    c = detail(flux, trajets, origine, accueil)
+    e = effets(c, Parametres(jours_tt, part_eligible, emission, cout_km, part_voiture))
+    agents, allonges, raccourcis = e["agents"], e["allonges_15"], e["raccourcis_5"]
+    km_avant, km_apres, co2_avant, co2_apres = e["km_avant"], e["km_apres"], e["co2_avant"], e["co2_apres"]
+    temps_perdu = e["heures_supplementaires"]
     st.markdown("**Tableau 1 : Effets du scénario sur les trajets des agents concernés**")
     effets = pd.DataFrame([
         ("Agents concernés", nombre(agents), ""),

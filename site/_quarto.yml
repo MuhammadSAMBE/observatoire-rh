@@ -5,46 +5,45 @@ project:
   resources:
     - fichiers/
     - polices/
+    - visuels/
 
 lang: fr
+metadata-files:
+  - _applications.yml
+filters:
+  - filtres/applications.lua
+  - filtres/typographie.lua
 
 website:
   title: "Observatoire RH d'un Département"
   site-url: "https://MuhammadSAMBE.github.io/observatoire-rh/"
   repo-url: "https://github.com/MuhammadSAMBE/observatoire-rh"
-  page-navigation: true
+  page-navigation: false
   navbar:
     background: light
+    collapse-below: lg
     left:
       - href: index.qmd
         text: Accueil
-      - href: projet.qmd
-        text: Projet
-      - href: methode.qmd
-        text: Méthode
-      - href: livrables.qmd
-        text: Livrables
+      - href: realisations/index.qmd
+        text: Réalisations
       - href: cartes.qmd
         text: Cartes
       - href: applications.qmd
         text: Applications
-      - href: telechargements.qmd
-        text: Téléchargements
-      - href: limites.qmd
-        text: Limites
       - href: a-propos.qmd
         text: À propos
   page-footer:
-    left: "Projet personnel de démonstration. Collectivité et données RH fictives, données ouvertes réelles."
-    right: "Mouhamed Sambe, 2026"
+    left: "Département fictif, données RH simulées. Données ouvertes réelles : INSEE, IGN, Base adresse nationale, OpenStreetMap, OFGL."
+    right: "Mouhamed Sambe, 2026. [Code source](https://github.com/MuhammadSAMBE/observatoire-rh)"
 
 format:
   html:
     theme: [cosmo, charte.scss, couleurs.scss]
-    toc: true
-    toc-title: "Sur cette page"
-    toc-depth: 2
-    smooth-scroll: true
+    toc: false
+    smooth-scroll: false
     link-external-newwindow: true
+    lightbox: auto
+    anchor-sections: false
     mermaid:
       theme: neutral
