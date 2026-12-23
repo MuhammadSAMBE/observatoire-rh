@@ -27,7 +27,16 @@ def capturer(sortie: Path, pages: list[str]) -> None:
                 page.wait_for_timeout(500)
                 nom = chemin.replace("/", "_").replace(".html", "")
                 page.screenshot(path=str(sortie / f"{nom}_{nom_format}.png"), full_page=True)
-                debordement = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+                # bord droit le plus éloigné des éléments visibles, hors contenus à défilement propre
+                debordement = page.evaluate("""() => {
+                    let droite = 0;
+                    for (const e of document.querySelectorAll('body *')) {
+                        if (e.closest('.comparaison, .leaflet-container, pre, .sourceCode')) continue;
+                        const r = e.getBoundingClientRect();
+                        if (r.width && r.height) droite = Math.max(droite, r.right);
+                    }
+                    return Math.round(droite - window.innerWidth);
+                }""")
                 polices = page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight)")
                 print(f"{nom_format:10} {chemin:34} débordement horizontal : {debordement} px ; polices : {sorted(set(polices))}")
             contexte.close()

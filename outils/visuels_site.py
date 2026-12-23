@@ -132,6 +132,33 @@ def figure_candidats(s: pd.DataFrame, etroit: bool = False) -> Path:
     return chemin
 
 
+def ecart(x: float) -> str:
+    """Écart relatif signé, au format français (signe moins typographique)."""
+    texte = nombre(abs(100 * x), 1) + "\u202f%"
+    return ("+" if x >= 0 else "\u2212") + texte
+
+
+def tableau_kilometres(s: pd.DataFrame) -> Path:
+    """Variation des kilomètres parcourus en un an selon le site d'accueil, avec et sans télétravail supplémentaire."""
+    meilleur = s.trajet_apres.idxmin()
+    lignes = "\n".join(
+        f'<tr{" class=\"retenu\"" if i == meilleur else ""}><td>{r.site}</td><td>{nombre(r.trajet_apres, 1)}\u202fmin</td>'
+        f"<td>{ecart(r.km_apres / r.km_avant - 1)}</td><td>{ecart(r.km_avec_tt / r.km_avant - 1)}</td></tr>"
+        for i, r in s.iterrows())
+    html = f"""<!-- Fichier produit par outils/visuels_site.py : ne pas modifier. -->
+<table class="table">
+<thead><tr><th>Site d'accueil</th><th>Trajet aller moyen</th><th>Kilomètres, sans télétravail supplémentaire</th>
+<th>Kilomètres, avec un jour de télétravail de plus</th></tr></thead>
+<tbody>
+{lignes}
+</tbody>
+</table>
+"""
+    chemin = SORTIE / "impact_kilometres.html"
+    chemin.write_text(html, encoding="utf-8")
+    return chemin
+
+
 def extrait_bilan() -> Path:
     """Premier onglet du bilan annuel 2025, rendu par LibreOffice."""
     import pymupdf
@@ -163,7 +190,8 @@ def extrait_rapport_qualite() -> Path:
 def produire() -> None:
     SORTIE.mkdir(parents=True, exist_ok=True)
     s = scenarios()
-    produits = [ouverture(), figure_candidats(s), figure_candidats(s, etroit=True), extrait_bilan(), extrait_rapport_qualite()]
+    produits = [ouverture(), figure_candidats(s), figure_candidats(s, etroit=True), tableau_kilometres(s), extrait_bilan(),
+                extrait_rapport_qualite()]
     # cartes : versions allégées pour la galerie
     for nom in ("carte_flux_domicile_travail", "carte_residence_agents", "carte_absenteisme_sites"):
         produits.append(recadrer(CARTES / f"{nom}.png", nom, largeur=1800))

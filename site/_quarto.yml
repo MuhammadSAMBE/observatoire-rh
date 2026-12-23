@@ -13,6 +13,7 @@ metadata-files:
 filters:
   - filtres/applications.lua
   - filtres/typographie.lua
+  - filtres/titres.lua
 
 website:
   title: "Observatoire RH d'un Département"

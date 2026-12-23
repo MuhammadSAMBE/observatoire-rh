@@ -4,13 +4,17 @@ description: "Quel site d'accueil pour regrouper deux maisons des solidarités d
 page-layout: full
 ---
 
-::: {.column-screen .bande-papier}
+::: {.column-screen}
 ::: {.conteneur .entete-page}
-[Étude d'impact, Streamlit. Département fictif, données RH simulées.]{.surtitre}
-
 # Regrouper deux maisons des solidarités : quel site pour les agents ?
 
 [Sur quatre sites candidats, Castelnau-le-Lez allonge le moins les trajets : 1,4 minute de plus en moyenne. Clermont-l'Hérault ferait perdre plus de 15 minutes à 475 agents sur 550.]{.chapo}
+
+[Étude d'impact, application Streamlit. Département fictif, données RH simulées.]{.mention}
+:::
+::: {.conteneur}
+::: {.filet}
+:::
 :::
 :::
 
@@ -20,7 +24,7 @@ page-layout: full
 ::: {.partie .etroit}
 ## Contexte
 
-La DGA Solidarités veut regrouper les maisons des solidarités de Montpellier Nord et de Montpellier Est, soit 550 agents. Elle doit choisir le site d'accueil parmi quatre candidats avant le vote du budget 2027.
+La DGA Solidarités veut regrouper les maisons des solidarités de Montpellier Nord et de Montpellier Est, soit 550 agents. Elle doit choisir le site d'accueil parmi quatre candidats avant le vote du budget 2027. L'étude est réalisée par le service Études et Données de la DGA RH.
 
 [Lire la fiche de demande d'étude (PDF)](../fichiers/fiche_demande_etude.pdf){.lien-suite}
 :::
@@ -80,13 +84,23 @@ Le trajet moyen s'y allonge de 4 minutes. Les agents qui habitent à l'ouest de 
 :::
 :::
 
-::: {.partie .grand-chiffre}
-[7 %]{.valeur}
+::: {.partie}
+::: {.grand-chiffre}
+[−6,6 %]{.valeur}
 
 ::: {.texte}
-de kilomètres en moins avec un regroupement à Castelnau-le-Lez, si 60 % des agents télétravaillent un jour de plus par semaine. Sans ce jour, les kilomètres augmenteraient de 9 %.
+de kilomètres parcourus en un an si le regroupement se fait à Castelnau-le-Lez **et** que 60 % des agents télétravaillent un jour de plus par semaine.
 
-[Calcul de l'application : jours sur site × distance aller-retour, situation actuelle des mêmes agents comme référence.]{.source}
+[Par rapport aux trajets actuels des mêmes 550 agents vers leurs deux sites. Sans ce jour de télétravail, les kilomètres augmentent de 9,4 % à Castelnau-le-Lez.]{.precision}
+:::
+:::
+
+::: {.comparaison}
+[Le résultat dépend du site choisi : seul Castelnau-le-Lez fait baisser les kilomètres]{.titre-visuel}
+
+{{< include ../../livrables/site/impact_kilometres.html >}}
+
+[Lecture : à Saint-Jean-de-Védas, les kilomètres parcourus augmentent de 32,4 % sans télétravail supplémentaire, et de 13,1 % avec un jour de plus pour 60 % des agents. Calcul de l'application : jours sur site × distance aller-retour, 205 jours travaillés.]{.source}
 :::
 :::
 
@@ -94,7 +108,7 @@ de kilomètres en moins avec un regroupement à Castelnau-le-Lez, si 60 % des ag
 ::: {.bloc}
 ### Ce que l'étude permet de décider
 
-Écarter Clermont-l'Hérault, puis départager Castelnau-le-Lez et Saint-Jean-de-Védas sur d'autres critères : coût du bâtiment, desserte, accueil du public. Un jour de télétravail de plus compense la hausse des kilomètres.
+Écarter Clermont-l'Hérault, puis départager Castelnau-le-Lez et Saint-Jean-de-Védas sur d'autres critères : coût du bâtiment, desserte, accueil du public. Un jour de télétravail de plus compense la hausse des kilomètres à Castelnau-le-Lez, pas à Saint-Jean-de-Védas.
 :::
 
 ::: {.bloc .limite}

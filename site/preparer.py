@@ -47,6 +47,8 @@ for relatif in COPIES:
     if source.exists():
         shutil.copy2(source, FICHIERS / source.name)
 shutil.copytree(RACINE / "livrables" / "dbt_docs", FICHIERS / "dbt_docs", dirs_exist_ok=True)
-# polices web (WOFF2) et visuels du portfolio (produits par outils/visuels_site.py)
-shutil.copytree(RACINE / "charte" / "polices" / "web", SITE / "polices", dirs_exist_ok=True)
-shutil.copytree(RACINE / "livrables" / "site", SITE / "visuels", dirs_exist_ok=True)
+# polices web (WOFF2) et visuels du portfolio (produits par outils/visuels_site.py) :
+# dossiers recréés à chaque rendu pour ne pas garder de fichier retiré de la source
+for source, cible in [(RACINE / "charte" / "polices" / "web", SITE / "polices"), (RACINE / "livrables" / "site", SITE / "visuels")]:
+    shutil.rmtree(cible, ignore_errors=True)
+    shutil.copytree(source, cible)

@@ -24,7 +24,7 @@ COULEURS: dict[str, str] = CHARTE["couleurs"]
 PRUNE, PRUNE_FONCE = COULEURS["prune"], COULEURS["prune_fonce"]
 VERT_EAU, VERT_EAU_CLAIR, ANIS = COULEURS["vert_eau"], COULEURS["vert_eau_clair"], COULEURS["anis"]
 TEXTE, GRIS_FONCE, GRIS, GRIS_CLAIR = COULEURS["texte"], COULEURS["gris_fonce"], COULEURS["gris"], COULEURS["gris_clair"]
-FOND, PAPIER, BLANC = COULEURS["fond"], COULEURS["papier"], COULEURS["blanc"]
+FOND, BLANC = COULEURS["fond"], COULEURS["blanc"]
 SERIES: list[str] = [COULEURS[nom] for nom in CHARTE["series"]]
 DEGRADE: list[str] = CHARTE["degrade"]
 POLICE, POLICE_EXCEL, POLICE_TITRE = CHARTE["polices"]["texte"], CHARTE["polices"]["excel"], CHARTE["polices"]["titre"]
@@ -122,7 +122,8 @@ def _scss_site() -> str:
     variables = "\n".join(f"${nom.replace('_', '-')}: {valeur};" for nom, valeur in COULEURS.items())
     degrade_scss = "\n".join(f"$degrade-{i + 1}: {c};" for i, c in enumerate(DEGRADE))
     return (f"/* {AVERTISSEMENT} */\n/*-- scss:defaults --*/\n{variables}\n{degrade_scss}\n"
-            f'$police-texte: "{POLICE}";\n$police-titre: "{POLICE_TITRE}";\n')
+            f'$police-texte: "{POLICE}";\n$police-titre: "{POLICE_TITRE}";\n'
+            f'$fichier-police-titre: "{POLICE_TITRE.replace(" ", "")}-Titre.woff2";\n')
 
 
 def _config_streamlit() -> str:
