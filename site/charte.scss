@@ -24,6 +24,11 @@ $border-radius: 2px;
 $table-border-color: $gris-clair;
 $code-color: $prune-fonce;
 $toc-color: $gris-fonce;
+// schémas Mermaid : nœuds vert d'eau clair, texte et flèches foncés
+$mermaid-node-bg-color: $vert-eau-clair;
+$mermaid-node-fg-color: $texte;
+$mermaid-edge-color: $gris-fonce;
+$mermaid-label-fg-color: $texte;
 
 /*-- scss:rules --*/
 @font-face { font-family: $police-titre; src: url("polices/#{$fichier-police-titre}") format("woff2");
@@ -111,9 +116,12 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
 .visuel img, .image img { width: 100%; height: auto; display: block; }
 .cadre img { border: 1px solid $gris-clair; }
 .visuel { margin: 0; }
+.schema .cell-output-display, .schema pre.mermaid-js, .schema div.mermaid { max-width: 640px; }
+.schema svg { max-width: 100% !important; height: auto; }
 .titre-visuel { font-family: $police-titre, Arial, sans-serif; font-weight: 600; font-size: clamp(1.2rem, 1.8vw, 1.45rem);
   line-height: 1.25; color: $texte; margin-bottom: .9rem; max-width: 40ch; }
 .visuel p { max-width: none; margin: 0; }
+.image p, .galerie p { max-width: none; }
 
 /* Accueil : ouverture */
 .ouverture { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(1.5rem, 3vw, 2.5rem);
@@ -157,6 +165,7 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
   align-items: center; }
 .grand-chiffre .valeur { font-family: $police-titre, Arial, sans-serif; font-weight: 700; color: $prune; letter-spacing: -0.03em;
   font-size: clamp(4rem, 10vw, 7.5rem); line-height: .95; white-space: nowrap; }
+.grand-chiffre.long .valeur { font-size: clamp(3.2rem, 7vw, 5.5rem); }
 .grand-chiffre p { font-size: 1.15rem; }
 .grand-chiffre .precision { font-size: 1rem; color: $gris-fonce; }
 .comparaison { margin-top: 2rem; }
@@ -170,7 +179,7 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
 .limite { border-left: 3px solid $vert-eau; padding-left: 1.1rem; }
 
 /* Schéma des étapes */
-ol.etapes { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+ol.etapes { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
   counter-reset: etape; gap: 0; }
 ol.etapes li { counter-increment: etape; border-top: 2px solid $gris-clair; padding: 1rem 1.2rem 0 0; position: relative; }
 ol.etapes li:first-child { border-top-color: $prune; }
@@ -182,6 +191,7 @@ ol.etapes span { color: $gris-fonce; font-size: .95rem; line-height: 1.4; displa
 
 /* Détail repliable */
 details.detail { border-top: 1px solid $gris-clair; border-bottom: 1px solid $gris-clair; padding: .8rem 0; margin-top: 1.2rem; }
+details.detail + details.detail { border-top: none; margin-top: 0; }
 details.detail summary { cursor: pointer; font-weight: 600; color: $prune; }
 details.detail[open] summary { margin-bottom: .8rem; }
 details.detail p { font-size: .97rem; }
@@ -192,6 +202,38 @@ details.detail p { font-size: .97rem; }
 .application ol { padding-left: 1.2rem; }
 .application li { margin-bottom: .6rem; }
 .application .mention { color: $texte; }
+
+/* Galerie (agrandissement au clic) */
+.galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.galerie .large { grid-column: 1 / -1; }
+.galerie .image { margin-bottom: .6rem; }
+.galerie .titre-visuel { max-width: 46ch; }
+.galerie img { cursor: zoom-in; }
+
+/* Vignettes de documents */
+.documents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(1.2rem, 2.5vw, 2rem); }
+.document img { width: 100%; height: auto; display: block; border: 1px solid $gris-clair; aspect-ratio: 210 / 297; object-fit: cover;
+  object-position: top; }
+.document p { margin: .7rem 0 0; line-height: 1.35; }
+.document a { font-weight: 600; text-decoration: none; }
+.document a:hover { text-decoration: underline; }
+.document .source { margin-top: .2rem; }
+
+/* Sommaire des réalisations */
+.sommaire { border-bottom: 1px solid $gris-clair; }
+.entree { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 2.5rem);
+  align-items: baseline; border-top: 1px solid $gris-clair; padding: 1.6rem 0; }
+.entree .valeur { font-family: $police-titre, Arial, sans-serif; font-weight: 700; color: $prune; letter-spacing: -0.02em;
+  font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; white-space: nowrap; }
+.entree h3 { margin-bottom: .35rem; }
+.entree p { margin: 0; }
+.entree .outils { margin-top: .4rem; display: block; }
+.entree .lien-suite { justify-self: end; white-space: nowrap; }
+
+/* Applications */
+.application + .application { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.application.inverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.application.inverse .image { order: 2; }
 
 /* Tableaux (autres pages) */
 table { font-size: .93rem; }
@@ -209,13 +251,20 @@ iframe.carte { width: 100%; height: 620px; border: 1px solid $gris-clair; }
     grid-template-columns: minmax(0, 1fr); }
   .realisation.inverse .image { order: 0; }
   .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  ol.etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+  ol.etapes { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
+  .application.inverse { grid-template-columns: minmax(0, 1fr); }
+  .application.inverse .image { order: 0; }
+  .documents { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .entree { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .entree .lien-suite { justify-self: start; }
 }
 @media (max-width: 575.98px) {
   html { font-size: 17px; }
   .paire { grid-template-columns: minmax(0, 1fr); }
   .chiffres { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
   ol.etapes { grid-template-columns: minmax(0, 1fr); }
+  .galerie { grid-template-columns: minmax(0, 1fr); }
+  .documents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .boutons a.bouton, .actions a.bouton { flex: 1 1 100%; text-align: center; }
   .navbar-brand, .navbar-title { white-space: normal; }
   .navbar-title { display: block; font-size: 1rem; line-height: 1.15; }

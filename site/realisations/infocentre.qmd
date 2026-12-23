@@ -1,0 +1,122 @@
+---
+pagetitle: "Infocentre RH et qualité des données"
+description: "Contrôle qualité de l'extraction SIRH, pseudonymisation, infocentre dbt testé et secret statistique : la base commune de toutes les restitutions."
+page-layout: full
+aliases:
+  - ../methode.html
+---
+
+::: {.column-screen}
+::: {.conteneur .entete-page}
+# 377 anomalies repérées avant d'atteindre les bilans
+
+[Chaque extraction du SIRH est pseudonymisée, contrôlée par 18 règles, puis transformée par dbt en un infocentre testé. Tous les chiffres du site en sortent.]{.chapo}
+
+[Infocentre et qualité des données, PostgreSQL et dbt. Département fictif, données RH simulées.]{.mention}
+:::
+::: {.conteneur}
+::: {.filet}
+:::
+:::
+:::
+
+::: {.column-screen .bande}
+::: {.conteneur}
+
+::: {.partie .etroit}
+## Contexte
+
+Un indicateur RH n'a de valeur que si sa définition ne change pas et si les erreurs de saisie sont repérées avant le calcul. L'extraction simulée contient volontairement des doublons, des dates incohérentes et des arrêts qui se chevauchent.
+:::
+
+::: {.partie}
+## Méthode et outils
+
+<ol class="etapes">
+<li><strong>Pseudonymisation</strong><span>Matricule remplacé par un pseudonyme, date de naissance ramenée au mois</span></li>
+<li><strong>Contrôle</strong><span>18 règles : types, valeurs admises et règles de gestion</span></li>
+<li><strong>Infocentre</strong><span>dbt construit 35 modèles en étoile et passe 73 tests</span></li>
+<li><strong>Diffusion</strong><span>Aucun chiffre publié sur moins de 5 agents</span></li>
+</ol>
+
+[Outils : Python, pandera, PostgreSQL et PostGIS, dbt, Docker.]{.outils}
+
+<details class="detail">
+<summary>Méthode détaillée</summary>
+
+**Qualité.** Les 18 règles combinent des schémas pandera (types, valeurs admises) et des règles métier : absence hors période d'affectation, chevauchement d'arrêts, maternité saisie pour un homme, indice majoré hors grille, brut négatif, saisie tardive. Les lignes bloquantes sont écartées dans le staging dbt ; les autres sont signalées aux gestionnaires.
+
+**Infocentre.** dbt organise la base en couches : staging (typage, écart des lignes bloquantes), intermédiaire (calendrier, consolidation des arrêts en épisodes, présence mensuelle), marts (Effectifs, Absences, Rémunérations) et diffusion. Les tests portent sur l'unicité, la non-nullité, les relations, les valeurs admises et le domaine : jours d'absence inférieurs aux jours de présence, absence de chevauchement après consolidation, secret statistique respecté, cohérence entre effectifs et paie. Un document décrit la correspondance avec un univers SAP BusinessObjects.
+
+**Confidentialité.** L'extraction nominative ne sort jamais du pipeline. Le pseudonyme est calculé par HMAC-SHA256 avec une clé conservée hors du dépôt. Un secret secondaire empêche de retrouver une cellule masquée par différence avec le total. Les applications publiées ne lisent que des fichiers agrégés.
+
+**Données ouvertes.** Le jeu trimestriel d'absentéisme par direction et catégorie est publié avec son schéma Table Schema, validé par frictionless à chaque production.
+
+</details>
+:::
+
+## Résultats
+
+::: {.partie .texte-carte}
+::: {.texte}
+### Une seule base alimente toutes les restitutions
+
+Bilans, tableau de bord, cartes et applications lisent le même infocentre. Le pipeline se relance en une commande et produit les mêmes résultats grâce à une graine aléatoire fixe.
+:::
+
+::: {.schema}
+```{mermaid}
+flowchart TB
+  A[Extraction SIRH simulée] --> P[Pseudonymisation] --> Q[Contrôle qualité, 18 règles]
+  Q --> F[(PostgreSQL et PostGIS)]
+  B[Données ouvertes : INSEE, IGN, BAN, OSRM] --> F
+  F -->|dbt : 35 modèles, 73 tests| M[(Infocentre)]
+  M --> R[Bilans, tableau de bord, cartes, applications, open data]
+```
+:::
+:::
+
+::: {.partie .texte-carte}
+::: {.texte}
+### 129 lignes écartées, 248 signalées aux gestionnaires
+
+Une anomalie bloquante retire la ligne de l'infocentre. Un avertissement reste dans les chiffres et part au service gestionnaire, pour correction dans le SIRH.
+
+[Source : rapport de contrôle qualité du 20/12/2026, extraction simulée.]{.source}
+:::
+
+::: {.image .cadre}
+![](../visuels/extrait_rapport_qualite.webp){fig-alt="Rapport de contrôle qualité de l'extraction SIRH : synthèse des 377 anomalies et tableau des résultats par règle, gravité et nombre d'anomalies."}
+:::
+:::
+
+::: {.partie .decision}
+::: {.bloc}
+### Ce que l'infocentre permet de décider
+
+Diffuser un chiffre sans le recompter : il a la même définition dans le bilan, le tableau de bord et les applications. Réduire le délai de saisie des arrêts, aujourd'hui de 3 jours en médiane.
+:::
+
+::: {.bloc .limite}
+### Limite
+
+Pour un usage réel, les règles devraient être validées par le service paie, la pseudonymisation et les seuils de diffusion par le délégué à la protection des données.
+:::
+:::
+
+:::
+:::
+
+::: {.column-screen .bande .bande-serree .bande-fin}
+::: {.conteneur}
+::: {.actions}
+[Rapport de qualité](../fichiers/rapport_qualite.html){.bouton}
+[Documentation dbt](../fichiers/dbt_docs/index.html){.bouton .bouton-second}
+[Anomalies (Excel)](../fichiers/anomalies.xlsx){.bouton .bouton-second}
+[Note RGPD (PDF)](../fichiers/note_rgpd.pdf){.bouton .bouton-second}
+[Jeu open data (CSV)](../fichiers/absenteisme_trimestriel_direction_categorie.csv){.bouton .bouton-second}
+:::
+
+[Le schéma du jeu open data est disponible au format [Table Schema](../fichiers/schema.json).]{.mention}
+:::
+:::

@@ -1,35 +1,85 @@
 ---
-title: "Applications"
+pagetitle: "Applications"
+description: "Deux applications à manipuler : l'étude d'impact d'un regroupement de sites (Streamlit) et la prospective des départs et de la masse salariale (R Shiny)."
+page-layout: full
 ---
 
-Les deux applications lisent uniquement des fichiers agrégés, où aucune cellule ne porte sur moins de 5 agents. Elles peuvent donc être publiées sans exposer de donnée individuelle.
+::: {.column-screen}
+::: {.conteneur .entete-page}
+# Deux applications à manipuler
 
-## Étude prospective (R Shiny)
+[Choisir un site d'accueil, régler le télétravail ou le taux de remplacement des départs, et voir les chiffres changer.]{.chapo}
 
-L'application projette sur dix ans les départs à la retraite et la masse salariale de l'emploi permanent. Les taux de départ par âge sont ceux observés entre septembre 2024 et septembre 2026. Les paramètres réglables sont la propension au départ, le GVT positif, l'écart de coût entre partant et remplaçant (effet de noria), le taux de remplacement des départs, la revalorisation du point d'indice et le taux employeur CNRACL au-delà de 2028.
+[Les applications lisent uniquement des fichiers agrégés, sans aucune cellule de moins de 5 agents. Département fictif, données RH simulées.]{.mention}
+:::
+:::
 
-[Lien vers l'application publiée : à compléter après déploiement sur shinyapps.io.]{.mention}
+::: {.column-screen .bande .bande-fin}
+::: {.conteneur}
 
-![Application de prospective](fichiers/shiny_prospective.png)
+::: {.application}
+::: {.image .cadre}
+![](visuels/streamlit_impact.webp){fig-alt="Application d'étude d'impact : paramètres du scénario à gauche, tableau des effets, carte et répartition des écarts."}
+:::
 
-## Étude d'impact (Streamlit)
+::: {.texte}
+## Étude d'impact : quel site pour 550 agents ?
 
-L'application répond à la demande décrite dans la fiche d'exemple : regrouper deux sites sur un site candidat et mesurer l'effet sur les trajets des agents (temps, distance, nombre d'agents dont le trajet s'allonge de plus de 15 minutes), sur les émissions et sur les coûts de déplacement, avec ou sans télétravail. Les sites candidats ont été géocodés par la Base adresse nationale et les temps calculés par OSRM.
+Quatre sites candidats pour regrouper deux maisons des solidarités. L'application chiffre le temps de trajet, les kilomètres, les émissions et l'effet du télétravail.
 
-Elle présente aussi le lien entre durée de trajet et absentéisme. Ce lien a été introduit dans la simulation : l'application montre comment le mesurer, pas qu'il existe.
+::: {application="impact"}
+1. Choisir Clermont-l'Hérault comme site d'accueil : la carte vire au prune.
+2. Ajouter un jour de télétravail : les kilomètres et les émissions baissent aussitôt.
 
-[Lien vers l'application publiée : à compléter après déploiement sur Streamlit Community Cloud.]{.mention}
+::: {.boutons}
+[Ouvrir l'application](#application){.bouton .bouton-grand}
+:::
 
-![Application d'étude d'impact](fichiers/streamlit_impact.png)
+[Le premier chargement peut prendre une minute.]{.mention}
+:::
 
-## Tableau de bord Metabase
+[Lire l'étude](realisations/etude-impact.qmd){.lien-suite}
+:::
+:::
 
-Le tableau de bord tourne en local (Docker). Il est créé par un script qui appelle l'API de Metabase : 26 questions, dont deux cartes, et deux filtres, le mois de référence et la direction. Sous chaque indicateur clé, l'écart avec l'année précédente est calculé en SQL et rédigé en français : en points pour les taux, en valeur pour les autres indicateurs. Les stocks sont mesurés en fin de mois, les flux sur 12 mois glissants.
+::: {.application .inverse}
+::: {.image .cadre}
+![](visuels/shiny_prospective.webp){fig-alt="Application de prospective : curseurs des hypothèses à gauche, tableau des départs attendus et barres des départs par année et par catégorie."}
+:::
 
-![Tableau de bord complet, ensemble de la collectivité, septembre 2026](fichiers/metabase_tableau_de_bord.png)
+::: {.texte}
+## Prospective : départs et masse salariale
 
-![Le même tableau de bord filtré sur la direction des routes, décembre 2025](fichiers/metabase_filtre_direction.png)
+Les départs à la retraite sur dix ans, la pyramide des âges et le coût de l'emploi permanent. Six curseurs règlent les hypothèses.
 
-## Documentation de l'infocentre
+::: {application="prospective"}
+1. Dans l'onglet Pyramide des âges, choisir « Dans 10 ans » : le vide en bas de la pyramide montre ce que les recrutements devront combler.
+2. Baisser le taux de remplacement des départs à 80 % : l'onglet Masse salariale fait apparaître l'effet des départs non remplacés.
 
-La [documentation dbt](fichiers/dbt_docs/index.html) décrit chaque modèle, ses colonnes et ses tests, avec le graphe de lignage.
+::: {.boutons}
+[Ouvrir l'application](#application){.bouton .bouton-grand}
+:::
+
+[Le premier chargement peut prendre une minute.]{.mention}
+:::
+
+[Lire l'étude](realisations/prospective.qmd){.lien-suite}
+:::
+:::
+
+:::
+:::
+
+::: {.column-screen .bande .bande-serree .bande-vert}
+::: {.conteneur .appel}
+::: {.texte}
+## Le tableau de bord Metabase
+
+Il tourne en local, relié à la base : sa page le montre en captures.
+:::
+
+::: {.boutons}
+[Voir les captures](realisations/tableau-de-bord.qmd){.bouton .bouton-grand}
+:::
+:::
+:::

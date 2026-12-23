@@ -19,7 +19,6 @@ WEB = Path(__file__).resolve().parents[1] / "charte" / "polices" / "web"
 # axes figés ou limités, par police
 AXES = {
     "Public Sans": {"wght": (600, 700)},
-    "Archivo": {"wght": (600, 700), "wdth": 100},
 }
 CARACTERES = (list(range(0x20, 0x7F)) + list(range(0xA0, 0x180))
               + [0x202F, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2026, 0x20AC, 0x2212])

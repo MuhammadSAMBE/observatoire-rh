@@ -1,33 +1,122 @@
 ---
-title: "Cartes"
+pagetitle: "Cartes : résidence, trajets et absentéisme des agents"
+description: "Diagnostic territorial des agents du Département : résidence, trajets domicile-travail et absentéisme par site, avec PostGIS, une carte interactive et un projet QGIS."
+page-layout: full
 ---
 
-Toutes les cartes sont agrégées : par territoire d'action, par commune lorsque 5 agents au moins y résident, par site. Les flux domicile-travail ne sont représentés qu'à partir de 5 agents.
+::: {.column-screen}
+::: {.conteneur .entete-page}
+# Trajet moyen : 19 minutes dans la métropole, 32 dans les Hauts cantons
 
-Chaque carte porte un titre, la date ou la période des données, une légende complète, une échelle, une flèche du nord et ses sources. Les quantités (effectifs, flux) sont représentées par la taille des cercles ou l'épaisseur des traits, les taux par des aplats en classes ordonnées. Les communes couvertes par le secret statistique sont hachurées, pour ne pas les confondre avec une classe faible.
+[Cartes de résidence, de trajets et d'absentéisme par site, produites depuis PostGIS. Une carte interactive et un projet QGIS reprennent les mêmes couches.]{.chapo}
 
-## Carte interactive
+[Diagnostic territorial, PostGIS, GeoPandas et QGIS. Département fictif, données RH simulées.]{.mention}
+:::
+::: {.conteneur}
+::: {.filet}
+:::
+:::
+:::
 
-<iframe class="carte" src="fichiers/carte_interactive.html" title="Carte interactive des sites et des territoires"></iframe>
+::: {.column-screen .bande}
+::: {.conteneur}
 
-Survoler un territoire affiche son taux et ses effectifs ; cliquer sur un site ouvre sa fiche. Le fond est le Plan IGN de la Géoplateforme, passé en gris pour laisser la lecture aux données. Le fond CARTO Positron demande désormais une clé d'API : il est utilisé à la place du Plan IGN si une clé est renseignée dans `.env` (`CARTO_CLE`). Si le fond ne s'affiche pas, voir la [capture de la carte](fichiers/carte_interactive.png).
+::: {.partie .etroit}
+## Contexte
 
-## Résidence des agents
+Les 32 sites et 54 collèges du Département couvrent tout l'Hérault, des Hauts cantons au littoral. Le diagnostic relie le lieu de résidence des agents, leur lieu de travail et la durée du trajet.
+:::
 
-![Agents résidents pour 1 000 habitants, par commune](fichiers/carte_residence_agents.png)
+::: {.partie}
+## Méthode et outils
 
-La métropole montpelliéraine concentre la moitié des résidents et 56 % des postes. Les Hauts cantons comptent deux postes par agent résident : les sites y dépendent d'agents venus d'autres territoires.
+<ol class="etapes">
+<li><strong>Géocodage</strong><span>90 sites et collèges placés par la Base adresse nationale</span></li>
+<li><strong>Trajets</strong><span>30 690 temps de trajet routiers de chaque commune vers chaque site</span></li>
+<li><strong>Agrégation</strong><span>Par commune à partir de 5 agents, par territoire d'action et par site</span></li>
+<li><strong>Cartes</strong><span>Images, carte interactive, GeoPackage et projet QGIS</span></li>
+</ol>
 
-## Absentéisme par site
+[Outils : PostGIS, OSRM sur OpenStreetMap, GeoPandas, Folium, QGIS. Fonds et limites : IGN, INSEE.]{.outils}
 
-![Taux d'absentéisme sur douze mois par site](fichiers/carte_absenteisme_sites.png)
+<details class="detail">
+<summary>Sémiologie et sources</summary>
 
-## Flux domicile-travail
+Chaque carte porte un titre, la date ou la période des données, une légende complète, une échelle, une flèche du nord et ses sources. Les quantités (effectifs, flux) sont représentées par la taille des cercles ou l'épaisseur des traits, les taux par des aplats en classes ordonnées, dans un dégradé prune à une seule teinte. Les communes couvertes par le secret statistique sont hachurées, pour ne pas les confondre avec une classe faible. Les flux ne sont représentés qu'à partir de 5 agents.
 
-![Flux domicile-travail d'au moins 5 agents](fichiers/carte_flux_domicile_travail.png)
+La carte interactive utilise le Plan IGN de la Géoplateforme, passé en gris pour laisser la lecture aux données. Le GeoPackage contient 6 couches avec leurs styles ; le projet QGIS comprend deux mises en page A4 paysage, « Résidence des agents » et « Flux domicile-travail », et utilise des chemins relatifs.
 
-Un agent résidant dans les Hauts cantons sur quatre et un agent du Biterrois sur cinq font plus de 45 minutes de trajet, contre un sur vingt dans la métropole. Les temps sont calculés par OSRM sur le réseau OpenStreetMap, sans congestion : ils sous-estiment les trajets aux heures de pointe.
+</details>
+:::
 
-## Pour aller plus loin
+::: {.partie}
+## Résultats
 
-Le [GeoPackage](fichiers/diagnostic_territorial.gpkg) et le [projet QGIS](fichiers/diagnostic_territorial.qgz) contiennent les mêmes couches, avec les mêmes classes et couleurs que les cartes ci-dessus. Le projet comprend deux mises en page A4 paysage, « Résidence des agents » et « Flux domicile-travail », avec titre, légende, échelle, flèche du nord et sources, prêtes à exporter en PDF. Il utilise des chemins relatifs : il suffit de garder les deux fichiers dans le même dossier.
+::: {.galerie}
+::: {.large}
+[28 % des agents des Hauts cantons sont à plus de 45 minutes de leur lieu de travail, contre 5 % dans la métropole]{.titre-visuel}
+
+::: {.image .cadre}
+![](visuels/carte_flux_domicile_travail.webp){group="cartes" fig-alt="Carte des flux domicile-travail d'au moins 5 agents : traits prune d'épaisseur proportionnelle au nombre d'agents, convergeant vers Montpellier, Béziers et Sète."}
+:::
+:::
+
+::: {.bloc}
+[La métropole loge la moitié des agents et concentre 56 % des postes]{.titre-visuel}
+
+::: {.image .cadre}
+![](visuels/carte_residence_agents.webp){group="cartes" fig-alt="Carte des agents résidents pour 1 000 habitants par commune, en quatre classes de prune ; communes en secret statistique hachurées."}
+:::
+:::
+
+::: {.bloc}
+[Les huit taux d'absentéisme les plus élevés sont ceux de collèges de moins de 15 agents]{.titre-visuel}
+
+::: {.image .cadre}
+![](visuels/carte_absenteisme_sites.webp){group="cartes" fig-alt="Carte des sites du Département, cercles de taille proportionnelle à l'effectif et colorés selon le taux d'absentéisme sur 12 mois."}
+:::
+:::
+:::
+
+[Source : infocentre RH au 30 septembre 2026 (données simulées), temps de trajet OSRM, IGN, INSEE. Cliquer sur une carte pour l'agrandir.]{.source}
+:::
+
+::: {.partie}
+::: {.visuel}
+[Survoler un territoire affiche son taux et ses effectifs, cliquer sur un site ouvre sa fiche]{.titre-visuel}
+
+<iframe class="carte" src="fichiers/carte_interactive.html" title="Carte interactive des sites et des territoires d'action" loading="lazy"></iframe>
+
+[Si le fond ne s'affiche pas, voir la [capture de la carte](fichiers/carte_interactive.png).]{.source}
+:::
+:::
+
+::: {.partie .decision}
+::: {.bloc}
+### Ce que le diagnostic permet de décider
+
+Les Hauts cantons comptent 2,13 postes par agent résident : leurs sites dépendent d'agents venus d'ailleurs. Pour les agents à plus de 45 minutes, étudier le télétravail ou un rattachement à un site plus proche.
+:::
+
+::: {.bloc .limite}
+### Limite
+
+Les temps sont calculés en voiture, sans embouteillages, depuis le centre de la commune. Le projet QGIS a été vérifié par analyse de son fichier, pas encore ouvert dans QGIS.
+:::
+:::
+
+:::
+:::
+
+::: {.column-screen .bande .bande-serree .bande-fin}
+::: {.conteneur}
+::: {.actions}
+[GeoPackage](fichiers/diagnostic_territorial.gpkg){.bouton}
+[Projet QGIS](fichiers/diagnostic_territorial.qgz){.bouton .bouton-second}
+[Synthèse par territoire (CSV)](fichiers/synthese_territoires.csv){.bouton .bouton-second}
+[Voir l'étude d'impact](realisations/etude-impact.qmd){.bouton .bouton-second}
+:::
+
+[Garder le GeoPackage et le projet QGIS dans le même dossier : le projet utilise des chemins relatifs.]{.mention}
+:::
+:::

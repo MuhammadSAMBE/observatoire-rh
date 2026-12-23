@@ -30,7 +30,12 @@ SORTIE = LIVRABLES / "site"
 GPKG = LIVRABLES / "geo" / "diagnostic_territorial.gpkg"
 CAPTURES = LIVRABLES / "captures"
 CARTES = LIVRABLES / "cartes"
+FIGURES = LIVRABLES / "notes" / "figures"
 QUALITE_WEBP = 82
+# documents montrés en vignette (première page) sur la page des réalisations
+DOCUMENTS = ["notes/synthese_direction", "cadrage/note_cadrage", "cadrage/fiche_demande_etude", "notes/veille_absenteisme",
+             "notes/note_diagnostic_organisationnel", "notes/note_rgpd", "notes/guide_passation",
+             "notes/note_bilan_absenteisme_2025", "notes/note_bilan_absenteisme_T3_2026"]
 
 
 def webp(image: Image.Image, nom: str, largeur: int | None = None) -> Path:
@@ -187,6 +192,19 @@ def extrait_rapport_qualite() -> Path:
         return webp(Image.open(png).convert("RGB"), "extrait_rapport_qualite", 1600)
 
 
+def vignettes_documents() -> list[Path]:
+    """Première page de chaque document PDF, en vignette."""
+    import pymupdf
+
+    produits = []
+    for relatif in DOCUMENTS:
+        page = pymupdf.open(LIVRABLES / f"{relatif}.pdf")[0]
+        pixels = page.get_pixmap(dpi=110)
+        image = Image.frombytes("RGB", (pixels.width, pixels.height), pixels.samples)
+        produits.append(webp(image, f"document_{Path(relatif).name}", 640))
+    return produits
+
+
 def produire() -> None:
     SORTIE.mkdir(parents=True, exist_ok=True)
     s = scenarios()
@@ -205,6 +223,16 @@ def produire() -> None:
     produits.append(recadrer(CAPTURES / "metabase_apercu.png", "apercu_metabase", (0.205, 0.175, 0.795, 0.86), 1200))
     produits.append(recadrer(CAPTURES / "shiny_prospective.png", "apercu_shiny", (0.0, 0.0, 0.99, 0.6), 1400))
     produits.append(recadrer(CARTES / "carte_residence_agents.png", "apercu_residence", (0.0, 0.125, 1.0, 0.9), 1600))
+    # figures des notes (sans titre intégré : le titre est donné par la page)
+    for nom in ("note_bilan_absenteisme_2025_directions", "synthese_departs"):
+        produits.append(recadrer(FIGURES / f"{nom}.png", nom, largeur=1440))
+    # galerie du tableau de bord Metabase : indicateurs clés, graphiques par direction, filtre sur une direction
+    complet = CAPTURES / "metabase_tableau_de_bord.png"
+    produits.append(recadrer(complet, "metabase_indicateurs", (0.205, 0.058, 0.795, 0.362), 1600))
+    produits.append(recadrer(complet, "metabase_directions", (0.205, 0.457, 0.795, 0.742), 1600))
+    produits.append(recadrer(complet, "metabase_cartes", (0.205, 0.742, 0.795, 0.885), 1600))
+    produits.append(recadrer(CAPTURES / "metabase_filtre_direction.png", "metabase_routes", (0.205, 0.14, 0.795, 0.955), 1600))
+    produits.extend(vignettes_documents())
     for chemin in produits:
         print(f"{chemin.relative_to(RACINE)}  {chemin.stat().st_size / 1024:.0f} Ko")
     print(s[["site", "trajet_avant", "trajet_apres", "allonges_15", "km_avant", "km_apres", "km_avec_tt"]].round(1).to_string())

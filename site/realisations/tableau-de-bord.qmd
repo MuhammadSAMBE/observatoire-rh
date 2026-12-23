@@ -1,0 +1,116 @@
+---
+pagetitle: "Tableau de bord Metabase"
+description: "Tableau de bord stratégique RH sous Metabase : neuf indicateurs clés comparés à l'année précédente, filtrables par mois et par direction."
+page-layout: full
+---
+
+::: {.column-screen}
+::: {.conteneur .entete-page}
+# Neuf indicateurs clés, chacun comparé à l'année précédente
+
+[Un tableau de bord Metabase filtrable par mois et par direction, créé entièrement par programme. Il tourne en local : cette page le montre en captures.]{.chapo}
+
+[Tableau de bord, Metabase. Département fictif, données RH simulées.]{.mention}
+:::
+::: {.conteneur}
+::: {.filet}
+:::
+:::
+:::
+
+::: {.column-screen .bande}
+::: {.conteneur}
+
+::: {.partie .etroit}
+## Contexte
+
+Les directions veulent suivre leurs effectifs et leur absentéisme sans attendre le bilan trimestriel. Elles ne doivent accéder qu'à des chiffres agrégés.
+:::
+
+::: {.partie}
+## Méthode et outils
+
+<ol class="etapes">
+<li><strong>Script</strong><span>Un programme appelle l'API de Metabase : connexion, 26 questions, mise en page</span></li>
+<li><strong>Diffusion</strong><span>Indicateurs lus dans une vue de diffusion, valeurs sous 5 agents masquées</span></li>
+<li><strong>Comparaison</strong><span>Écart sur un an calculé en SQL, en points pour les taux</span></li>
+<li><strong>Filtres</strong><span>Mois de référence et direction, appliqués à toute la page</span></li>
+</ol>
+
+[Outils : Metabase et son API, SQL, PostgreSQL, Python, Docker.]{.outils}
+
+<details class="detail">
+<summary>Méthode détaillée</summary>
+
+Les stocks (effectif, vacance, âge) sont mesurés en fin de mois, les flux (absentéisme, masse salariale, coût des absences) sur les 12 mois qui s'achèvent au mois de référence. Sous chaque indicateur clé, l'écart avec la même mesure un an plus tôt est rédigé en français.
+
+Les indicateurs clés viennent d'une vue de diffusion ; les graphiques interrogent les tables agrégées de l'infocentre. Le script peut être relancé sans créer de doublon.
+
+</details>
+:::
+
+::: {.partie}
+## Résultats
+
+::: {.galerie}
+::: {.large}
+[En septembre 2026, l'absentéisme sur douze mois atteint 8,4 %, soit 0,3 point de plus qu'un an plus tôt]{.titre-visuel}
+
+::: {.image .cadre}
+![](../visuels/metabase_indicateurs.webp){group="metabase" fig-alt="Indicateurs clés du tableau de bord pour l'ensemble de la collectivité en septembre 2026 : 5 568 agents, 8,4 % d'absentéisme, 18,0 M€ de coût direct, 253,1 M€ de masse salariale, chacun avec son écart sur un an."}
+:::
+:::
+
+::: {.bloc}
+[Filtré sur la direction des routes en décembre 2025 : 687 agents et 10,0 % d'absentéisme]{.titre-visuel}
+
+::: {.image .cadre}
+![](../visuels/metabase_routes.webp){group="metabase" fig-alt="Le même tableau de bord filtré sur la direction des routes en décembre 2025 : 687 agents, 10,0 % d'absentéisme, 2,6 M€ de coût direct."}
+:::
+:::
+
+::: {.bloc}
+[L'éducation et les collèges, puis les routes, ont les taux les plus élevés sur douze mois]{.titre-visuel}
+
+::: {.image .cadre}
+![](../visuels/metabase_directions.webp){group="metabase" fig-alt="Graphiques du tableau de bord : taux d'absentéisme par direction sur 12 mois et les 12 mois précédents, jours d'absence par motif, agents par âge et par sexe."}
+:::
+:::
+
+::: {.large}
+[La métropole loge 2 758 agents, les Hauts cantons 91]{.titre-visuel}
+
+::: {.image .cadre}
+![](../visuels/metabase_cartes.webp){group="metabase" fig-alt="Deux cartes du tableau de bord : absentéisme des sites sur 12 mois, et agents permanents par territoire de résidence en aplats de prune."}
+:::
+:::
+:::
+
+[Source : captures du tableau de bord local, données simulées. Cliquer sur une image pour l'agrandir.]{.source}
+:::
+
+::: {.partie .decision}
+::: {.bloc}
+### Ce que le tableau de bord permet de décider
+
+Chaque direction peut préparer son dialogue de gestion avec les mêmes chiffres que le bilan : même infocentre, mêmes définitions. L'écart sur un an est déjà calculé sous chaque indicateur.
+:::
+
+::: {.bloc .limite}
+### Limite
+
+Le tableau de bord n'est pas publié en ligne : il demande un serveur Metabase relié à la base. Il est présenté ici par des captures.
+:::
+:::
+
+:::
+:::
+
+::: {.column-screen .bande .bande-serree .bande-fin}
+::: {.conteneur}
+::: {.actions}
+[Code du script Metabase](https://github.com/MuhammadSAMBE/observatoire-rh/blob/main/src/observatoire/metabase.py){.bouton .bouton-second}
+[Voir les bilans](bilans.qmd){.bouton .bouton-second}
+:::
+:::
+:::

@@ -1,0 +1,257 @@
+---
+pagetitle: "Réalisations"
+description: "Six réalisations d'un service Études et Données d'une DGA Ressources humaines, les documents qui les encadrent et les limites du projet."
+page-layout: full
+aliases:
+  - ../projet.html
+  - ../livrables.html
+  - ../telechargements.html
+  - ../limites.html
+---
+
+::: {.column-screen}
+::: {.conteneur .entete-page}
+# Six réalisations, une même base
+
+[Chaque réalisation répond à une question de la direction. Toutes partent de l'infocentre RH, du 1^er^ janvier 2023 au 30 septembre 2026.]{.chapo}
+
+[Département fictif de 5 568 agents, 15 directions, 32 sites et 54 collèges. Données RH simulées.]{.mention}
+:::
+:::
+
+::: {.column-screen .bande .bande-fin}
+::: {.conteneur}
+::: {.sommaire}
+::: {.entree}
+[+1,4 min]{.valeur}
+
+::: {.texte}
+### Castelnau-le-Lez allonge le moins les trajets des agents à regrouper
+
+[Étude d'impact, Python, PostGIS, OSRM, Streamlit.]{.outils}
+:::
+
+[Voir l'étude](etude-impact.qmd){.lien-suite}
+:::
+
+::: {.entree}
+[28 %]{.valeur}
+
+::: {.texte}
+### des agents des Hauts cantons sont à plus de 45 minutes de leur travail
+
+[Cartographie, PostGIS, GeoPandas, Folium, QGIS.]{.outils}
+:::
+
+[Voir les cartes](../cartes.qmd){.lien-suite}
+:::
+
+::: {.entree}
+[8,2 %]{.valeur}
+
+::: {.texte}
+### d'absentéisme en 2025, avec moins d'arrêts mais plus longs
+
+[Bilans, Excel et notes PDF produits par Python.]{.outils}
+:::
+
+[Voir les bilans](bilans.qmd){.lien-suite}
+:::
+
+::: {.entree}
+[9]{.valeur}
+
+::: {.texte}
+### indicateurs clés comparés à l'année précédente, par direction et par mois
+
+[Tableau de bord, Metabase, SQL.]{.outils}
+:::
+
+[Voir le tableau de bord](tableau-de-bord.qmd){.lien-suite}
+:::
+
+::: {.entree}
+[740]{.valeur}
+
+::: {.texte}
+### départs à la retraite attendus d'ici 2031
+
+[Étude prospective, R Shiny.]{.outils}
+:::
+
+[Voir la prospective](prospective.qmd){.lien-suite}
+:::
+
+::: {.entree}
+[377]{.valeur}
+
+::: {.texte}
+### anomalies repérées avant le chargement de l'infocentre
+
+[Infocentre et qualité, PostgreSQL, dbt, pandera.]{.outils}
+:::
+
+[Voir l'infocentre](infocentre.qmd){.lien-suite}
+:::
+:::
+:::
+:::
+
+::: {.column-screen .bande}
+::: {.conteneur}
+## Les documents du service
+
+Notes de deux pages au plus, au format d'une collectivité : référence, destinataire, objet, tableaux numérotés et sources.
+
+::: {.documents}
+::: {.document}
+[![](../visuels/document_synthese_direction.webp){.no-lightbox fig-alt="Première page de la synthèse pour la direction."}](../fichiers/synthese_direction.pdf)
+
+[Synthèse pour la direction](../fichiers/synthese_direction.pdf)
+
+[PDF, 2 pages]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_note_cadrage.webp){.no-lightbox fig-alt="Première page de la note de cadrage."}](../fichiers/note_cadrage.pdf)
+
+[Note de cadrage](../fichiers/note_cadrage.pdf)
+
+[PDF, 2 pages]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_fiche_demande_etude.webp){.no-lightbox fig-alt="Première page de la fiche de demande d'étude."}](../fichiers/fiche_demande_etude.pdf)
+
+[Fiche de demande d'étude](../fichiers/fiche_demande_etude.pdf)
+
+[PDF, 2 pages]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_veille_absenteisme.webp){.no-lightbox fig-alt="Note de veille sur l'absentéisme."}](../fichiers/veille_absenteisme.pdf)
+
+[Veille sur l'absentéisme](../fichiers/veille_absenteisme.pdf)
+
+[PDF, 1 page]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_note_diagnostic_organisationnel.webp){.no-lightbox fig-alt="Première page de la note de diagnostic organisationnel."}](../fichiers/note_diagnostic_organisationnel.pdf)
+
+[Diagnostic organisationnel](../fichiers/note_diagnostic_organisationnel.pdf)
+
+[PDF, 2 pages, et [classeur Excel](../fichiers/diagnostic_organisationnel.xlsx)]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_note_rgpd.webp){.no-lightbox fig-alt="Première page de la note RGPD."}](../fichiers/note_rgpd.pdf)
+
+[Note RGPD](../fichiers/note_rgpd.pdf)
+
+[PDF, 2 pages]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_guide_passation.webp){.no-lightbox fig-alt="Première page du guide de passation."}](../fichiers/guide_passation.pdf)
+
+[Guide de passation](../fichiers/guide_passation.pdf)
+
+[PDF, 2 pages]{.source}
+:::
+
+::: {.document}
+[![](../visuels/document_note_bilan_absenteisme_2025.webp){.no-lightbox fig-alt="Première page de la note du bilan annuel 2025."}](../fichiers/note_bilan_absenteisme_2025.pdf)
+
+[Note du bilan 2025](../fichiers/note_bilan_absenteisme_2025.pdf)
+
+[PDF, 2 pages]{.source}
+:::
+:::
+:::
+:::
+
+::: {.column-screen .bande .bande-vert}
+::: {.conteneur}
+::: {.etroit}
+## Ce que le projet ne démontre pas
+
+Les données RH sont simulées : les résultats décrivent un modèle, pas une collectivité. Certains effets y ont été introduits exprès, comme le lien entre durée de trajet et absentéisme. Les retrouver montre que la chaîne fonctionne, pas qu'ils existent.
+:::
+:::
+:::
+
+::: {.column-screen .bande .bande-serree}
+::: {.conteneur}
+<details class="detail">
+<summary>Données utilisées</summary>
+
+| Source | Contenu | Nature |
+|---|---|---|
+| Simulation (graine 34) | agents, postes, affectations, arrêts, paie mensuelle | fictive |
+| geo.api.gouv.fr | 341 communes, 17 EPCI, populations légales, contours | réelle |
+| Géoplateforme IGN (WFS) | 25 cantons (ADMIN EXPRESS COG CARTO) | réelle |
+| INSEE | grille communale de densité 2024 | réelle |
+| Base adresse nationale | géocodage de 90 sites et collèges | réelle |
+| OpenStreetMap et OSRM | 30 690 temps de trajet routiers commune vers site | réelle |
+| OFGL | frais de personnel des départements, 2019 à 2025 | réelle |
+| Relyens, DGAFP | références nationales d'absentéisme | réelle |
+
+La simulation reprend les ordres de grandeur d'un département : pyramide des âges, part des catégories A, B et C, grilles indiciaires, régime indemnitaire (IFSE, CIA), saisonnalité des arrêts, congés de longue maladie, accidents de service. Ses paramètres ont été fixés à la main. Des anomalies y sont injectées volontairement pour que les contrôles qualité aient quelque chose à trouver. Le calendrier du cadrage est une mise en situation.
+
+</details>
+
+<details class="detail">
+<summary>Correspondance avec les activités du poste</summary>
+
+| Livrable | Activité correspondante |
+|---|---|
+| Cadrage, planning, jalons, fiche de demande d'étude | pilotage de projet, analyse des besoins |
+| Veille sur l'absentéisme | veille réglementaire et statistique |
+| Pipeline de production, catalogue, jeu open data | production de données, données ouvertes |
+| Infocentre dbt et correspondance avec un univers BusinessObjects | administration de l'infocentre, système d'information décisionnel |
+| Bilans trimestriel et annuel de l'absentéisme | bilans récurrents |
+| Tableau de bord Metabase | tableaux de bord stratégiques |
+| Diagnostic organisationnel | diagnostics organisationnels |
+| Application de prospective (R Shiny) | études prospectives, masse salariale |
+| Étude d'impact (Streamlit) | études d'impact, projets transversaux |
+| Diagnostic territorial (PostGIS, QGIS) | diagnostics, analyse spatiale |
+| Pseudonymisation, secret statistique, note RGPD | confidentialité |
+| Synthèse pour la direction | aide à la décision |
+| Guide de passation | appui à l'autre analyste du service |
+
+</details>
+
+<details class="detail">
+<summary>Ce qu'il faudrait pour un usage réel</summary>
+
+Brancher le pipeline sur une extraction réelle du SIRH, faire valider les règles de gestion par le service paie, faire valider la pseudonymisation et les seuils de diffusion par le délégué à la protection des données, planifier le chargement mensuel et confier la base à la DSI (sauvegardes, droits, supervision).
+
+Les références nationales ne sont pas directement comparables : le taux publié par Relyens porte sur les seuls fonctionnaires affiliés à la CNRACL et assurés auprès de lui, les chiffres de la DGAFP proviennent de l'enquête Emploi et se comptent en jours d'absence déclarés sur une semaine de référence. Les applications publiées lisent des fichiers figés au 30 septembre 2026.
+
+</details>
+
+<details class="detail">
+<summary>Tous les fichiers</summary>
+
+| Fichier | Format |
+|---|---|
+| [Bilan annuel 2025](../fichiers/bilan_absenteisme_2025.xlsx) | Excel |
+| [Bilan du troisième trimestre 2026](../fichiers/bilan_absenteisme_T3_2026.xlsx) | Excel |
+| [Note du bilan du troisième trimestre 2026](../fichiers/note_bilan_absenteisme_T3_2026.pdf) | PDF, 2 pages |
+| [Diagnostic organisationnel](../fichiers/diagnostic_organisationnel.xlsx) | Excel |
+| [Suivi des jalons](../fichiers/jalons.xlsx) | Excel |
+| [Anomalies détectées](../fichiers/anomalies.xlsx) | Excel |
+| [Rapport de qualité](../fichiers/rapport_qualite.html) | HTML |
+| [Documentation dbt](../fichiers/dbt_docs/index.html) | HTML |
+| [Jeu open data : absentéisme trimestriel](../fichiers/absenteisme_trimestriel_direction_categorie.csv) | CSV, licence Ouverte 2.0 |
+| [Schéma du jeu open data](../fichiers/schema.json) | Table Schema (JSON) |
+| [Diagnostic territorial](../fichiers/diagnostic_territorial.gpkg) | GeoPackage, 6 couches et styles |
+| [Projet QGIS](../fichiers/diagnostic_territorial.qgz) | QGIS 3 |
+| [Synthèse par territoire](../fichiers/synthese_territoires.csv) | CSV |
+
+Le [dépôt du code](https://github.com/MuhammadSAMBE/observatoire-rh) contient le pipeline, les modèles dbt, les applications et ce site. La commande `make tout` reconstruit l'ensemble sur un poste disposant de Docker, uv, R et Quarto.
+
+</details>
+:::
+:::

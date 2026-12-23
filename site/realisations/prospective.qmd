@@ -1,0 +1,140 @@
+---
+pagetitle: "Prospective : départs à la retraite et masse salariale"
+description: "Application R Shiny : départs à la retraite sur dix ans, pyramide des âges et masse salariale de l'emploi permanent, avec des hypothèses réglables."
+page-layout: full
+---
+
+::: {.column-screen}
+::: {.conteneur .entete-page}
+# 740 départs à la retraite d'ici 2031, 1 640 d'ici 2036
+
+[Une application R Shiny projette sur dix ans les départs, la pyramide des âges et la masse salariale. Chaque hypothèse se règle.]{.chapo}
+
+[Étude prospective, application R Shiny. Département fictif, données RH simulées.]{.mention}
+:::
+::: {.conteneur}
+::: {.filet}
+:::
+:::
+:::
+
+::: {.column-screen .bande}
+::: {.conteneur}
+
+::: {.partie .etroit}
+## Contexte
+
+Le budget du personnel, le chapitre 012, doit anticiper les départs et la hausse des cotisations retraite. La projection est destinée au dialogue budgétaire et au plan de recrutement.
+
+[Lire la synthèse pour la direction (PDF)](../fichiers/synthese_direction.pdf){.lien-suite}
+:::
+
+::: {.partie}
+## Méthode et outils
+
+<ol class="etapes">
+<li><strong>Population</strong><span>Agents sur emploi permanent au 30 septembre 2026, par âge et catégorie</span></li>
+<li><strong>Taux de départ</strong><span>Observés à chaque âge entre septembre 2024 et septembre 2026</span></li>
+<li><strong>Projection</strong><span>Dix ans, la population vieillit d'un an chaque année</span></li>
+<li><strong>Masse salariale</strong><span>GVT, noria, point d'indice, CNRACL, remplacement des départs</span></li>
+</ol>
+
+[Outils : R, Shiny, bslib, ggplot2. L'application lit des fichiers agrégés, jamais la base.]{.outils}
+
+<details class="detail">
+<summary>Méthode détaillée</summary>
+
+Chaque année, on applique à chaque âge le taux de départ à la retraite observé dans la collectivité entre septembre 2024 et septembre 2026, deux années regroupées pour stabiliser les taux. Le départ est certain à 66 ans révolus, la limite d'âge étant fixée à 67 ans. Le curseur de propension multiplie tous les taux, pour représenter un report ou une anticipation des départs.
+
+La masse salariale part du coût total chargé de l'emploi permanent en 2025 (251,2 M€). Elle évolue chaque année du GVT positif, de la revalorisation éventuelle du point d'indice, de l'effet de noria (un remplaçant coûte moins cher que le partant), des économies liées aux départs non remplacés et de la hausse du taux employeur CNRACL (décret n° 2025-86, +3 points par an jusqu'en 2028).
+
+Les âges des cohortes de moins de 5 agents sont regroupés avec l'âge voisin avant publication.
+
+</details>
+:::
+
+::: {.partie}
+## Résultats
+
+::: {.visuel}
+[Le nombre de départs annuels passe de 125 à 184 en dix ans]{.titre-visuel}
+
+![](../visuels/synthese_departs.webp){fig-alt="Barres empilées des départs à la retraite par année, de 125 en 2027 à 184 en 2036, réparties entre catégories A, B et C ; la catégorie C, en gris, est la plus nombreuse." width="1201" height="431"}
+
+[Source : agents en poste au 30 septembre 2026, taux de départ observés entre septembre 2024 et septembre 2026, scénario tendanciel. Chaque année va d'octobre à septembre. Données simulées.]{.source}
+:::
+:::
+
+::: {.partie .texte-carte}
+::: {.texte}
+### La catégorie C est la plus exposée
+
+410 départs en cinq ans, soit 14 % de ses agents. Ce sont souvent des métiers des collèges et des routes, où les délais de recrutement sont déjà longs.
+
+[Onglet Départs à la retraite de l'application, scénario tendanciel.]{.source}
+:::
+
+::: {.image .cadre}
+![](../visuels/apercu_shiny.webp){fig-alt="Onglet Départs à la retraite de l'application : curseurs des hypothèses, tableau des départs attendus à 5 et 10 ans et barres des départs par année et par catégorie."}
+:::
+:::
+
+::: {.partie}
+::: {.grand-chiffre .long}
+[+11,4 M€]{.valeur}
+
+::: {.texte}
+de cotisations CNRACL en 2028 par rapport au taux de 2025, du seul fait de la hausse du taux employeur.
+
+[C'est plus que le GVT positif cumulé sur la même période (9,3 M€). À effectif constant et sans revalorisation du point, la masse salariale progresserait de 7,0 % entre 2025 et 2028.]{.precision}
+:::
+:::
+:::
+
+::: {.partie .decision}
+::: {.bloc}
+### Ce que l'étude permet de décider
+
+Intégrer la projection à la préparation du budget 2027, avec deux scénarios de taux de remplacement soumis à arbitrage. Préparer les recrutements de catégorie C dans les collèges et les centres routiers.
+:::
+
+::: {.bloc .limite}
+### Limite
+
+La projection ne modélise ni les départs pour invalidité, ni les carrières longues, ni une nouvelle réforme des retraites. La masse salariale est un ordre de grandeur, pas une prévision budgétaire.
+:::
+:::
+
+:::
+:::
+
+::: {.column-screen .bande .bande-vert application="prospective"}
+::: {.conteneur .application}
+::: {.image .cadre}
+![](../visuels/shiny_prospective.webp){fig-alt="Application de prospective : curseurs des hypothèses à gauche, tableau des départs attendus et barres des départs par année et par catégorie."}
+:::
+
+::: {.texte}
+## À essayer dans l'application
+
+1. Dans l'onglet Pyramide des âges, choisir « Dans 10 ans » : le vide en bas de la pyramide montre ce que les recrutements devront combler.
+2. Baisser le taux de remplacement des départs à 80 % : l'onglet Masse salariale fait apparaître l'effet des départs non remplacés.
+
+::: {.boutons}
+[Ouvrir l'application](#application){.bouton .bouton-grand}
+:::
+
+[Le premier chargement peut prendre une minute.]{.mention}
+:::
+:::
+:::
+
+::: {.column-screen .bande .bande-serree .bande-fin}
+::: {.conteneur}
+::: {.actions}
+[Ouvrir l'application](#application){.bouton application="prospective"}
+[Synthèse pour la direction (PDF)](../fichiers/synthese_direction.pdf){.bouton .bouton-second}
+[Code de l'application](https://github.com/MuhammadSAMBE/observatoire-rh/tree/main/apps/shiny_prospective){.bouton .bouton-second}
+:::
+:::
+:::
