@@ -13,7 +13,7 @@ aliases:
 ::: {.conteneur .entete-page}
 # Six réalisations, une même base
 
-[Chaque réalisation répond à une question de la direction. Toutes partent de l'infocentre RH, du 1^er^ janvier 2023 au 30 septembre 2026.]{.chapo}
+[Chaque réalisation répond à une question de la direction, avec les données RH de 2023 à 2026.]{.chapo}
 
 [Département fictif de 5 568 agents, 15 directions, 32 sites et 54 collèges. Données RH simulées.]{.mention}
 :::
@@ -27,8 +27,6 @@ aliases:
 
 ::: {.texte}
 ### Castelnau-le-Lez allonge le moins les trajets des agents à regrouper
-
-[Étude d'impact, Python, PostGIS, OSRM, Streamlit.]{.outils}
 :::
 
 [Voir l'étude](etude-impact.qmd){.lien-suite}
@@ -39,8 +37,6 @@ aliases:
 
 ::: {.texte}
 ### des agents des Hauts cantons sont à plus de 45 minutes de leur travail
-
-[Cartographie, PostGIS, GeoPandas, Folium, QGIS.]{.outils}
 :::
 
 [Voir les cartes](../cartes.qmd){.lien-suite}
@@ -51,8 +47,6 @@ aliases:
 
 ::: {.texte}
 ### d'absentéisme en 2025, avec moins d'arrêts mais plus longs
-
-[Bilans, Excel et notes PDF produits par Python.]{.outils}
 :::
 
 [Voir les bilans](bilans.qmd){.lien-suite}
@@ -62,9 +56,7 @@ aliases:
 [9]{.valeur}
 
 ::: {.texte}
-### indicateurs clés comparés à l'année précédente, par direction et par mois
-
-[Tableau de bord, Metabase, SQL.]{.outils}
+### indicateurs clés, comparés à l'année précédente
 :::
 
 [Voir le tableau de bord](tableau-de-bord.qmd){.lien-suite}
@@ -75,8 +67,6 @@ aliases:
 
 ::: {.texte}
 ### départs à la retraite attendus d'ici 2031
-
-[Étude prospective, R Shiny.]{.outils}
 :::
 
 [Voir la prospective](prospective.qmd){.lien-suite}
@@ -87,8 +77,6 @@ aliases:
 
 ::: {.texte}
 ### anomalies repérées avant le chargement de l'infocentre
-
-[Infocentre et qualité, PostgreSQL, dbt, pandera.]{.outils}
 :::
 
 [Voir l'infocentre](infocentre.qmd){.lien-suite}
@@ -101,39 +89,29 @@ aliases:
 ::: {.conteneur}
 ## Les documents du service
 
-Notes de deux pages au plus, au format d'une collectivité : référence, destinataire, objet, tableaux numérotés et sources.
-
 ::: {.documents}
 ::: {.document}
 [![](../visuels/document_synthese_direction.webp){.no-lightbox fig-alt="Première page de la synthèse pour la direction."}](../fichiers/synthese_direction.pdf)
 
 [Synthèse pour la direction](../fichiers/synthese_direction.pdf)
-
-[PDF, 2 pages]{.source}
 :::
 
 ::: {.document}
 [![](../visuels/document_note_cadrage.webp){.no-lightbox fig-alt="Première page de la note de cadrage."}](../fichiers/note_cadrage.pdf)
 
 [Note de cadrage](../fichiers/note_cadrage.pdf)
-
-[PDF, 2 pages]{.source}
 :::
 
 ::: {.document}
 [![](../visuels/document_fiche_demande_etude.webp){.no-lightbox fig-alt="Première page de la fiche de demande d'étude."}](../fichiers/fiche_demande_etude.pdf)
 
 [Fiche de demande d'étude](../fichiers/fiche_demande_etude.pdf)
-
-[PDF, 2 pages]{.source}
 :::
 
 ::: {.document}
 [![](../visuels/document_veille_absenteisme.webp){.no-lightbox fig-alt="Note de veille sur l'absentéisme."}](../fichiers/veille_absenteisme.pdf)
 
 [Veille sur l'absentéisme](../fichiers/veille_absenteisme.pdf)
-
-[PDF, 1 page]{.source}
 :::
 
 ::: {.document}
@@ -141,31 +119,25 @@ Notes de deux pages au plus, au format d'une collectivité : référence, destin
 
 [Diagnostic organisationnel](../fichiers/note_diagnostic_organisationnel.pdf)
 
-[PDF, 2 pages, et [classeur Excel](../fichiers/diagnostic_organisationnel.xlsx)]{.source}
+[Avec son [classeur Excel](../fichiers/diagnostic_organisationnel.xlsx)]{.source}
 :::
 
 ::: {.document}
 [![](../visuels/document_note_rgpd.webp){.no-lightbox fig-alt="Première page de la note RGPD."}](../fichiers/note_rgpd.pdf)
 
 [Note RGPD](../fichiers/note_rgpd.pdf)
-
-[PDF, 2 pages]{.source}
 :::
 
 ::: {.document}
 [![](../visuels/document_guide_passation.webp){.no-lightbox fig-alt="Première page du guide de passation."}](../fichiers/guide_passation.pdf)
 
 [Guide de passation](../fichiers/guide_passation.pdf)
-
-[PDF, 2 pages]{.source}
 :::
 
 ::: {.document}
 [![](../visuels/document_note_bilan_absenteisme_2025.webp){.no-lightbox fig-alt="Première page de la note du bilan annuel 2025."}](../fichiers/note_bilan_absenteisme_2025.pdf)
 
 [Note du bilan 2025](../fichiers/note_bilan_absenteisme_2025.pdf)
-
-[PDF, 2 pages]{.source}
 :::
 :::
 :::
@@ -176,7 +148,7 @@ Notes de deux pages au plus, au format d'une collectivité : référence, destin
 ::: {.etroit}
 ## Ce que le projet ne démontre pas
 
-Les données RH sont simulées : les résultats décrivent un modèle, pas une collectivité. Certains effets y ont été introduits exprès, comme le lien entre durée de trajet et absentéisme. Les retrouver montre que la chaîne fonctionne, pas qu'ils existent.
+Les données RH sont simulées : les résultats décrivent un modèle. Certains effets ont été ajoutés exprès, comme le lien entre trajet et absentéisme.
 :::
 :::
 :::
@@ -192,7 +164,7 @@ Les données RH sont simulées : les résultats décrivent un modèle, pas une c
 | geo.api.gouv.fr | 341 communes, 17 EPCI, populations légales, contours | réelle |
 | Géoplateforme IGN (WFS) | 25 cantons (ADMIN EXPRESS COG CARTO) | réelle |
 | INSEE | grille communale de densité 2024 | réelle |
-| Base adresse nationale | géocodage de 90 sites et collèges | réelle |
+| Base adresse nationale | géocodage de 90 lieux : 32 sites, 54 collèges et 4 sites candidats de l'étude d'impact | réelle |
 | OpenStreetMap et OSRM | 30 690 temps de trajet routiers commune vers site | réelle |
 | OFGL | frais de personnel des départements, 2019 à 2025 | réelle |
 | Relyens, DGAFP | références nationales d'absentéisme | réelle |
@@ -206,10 +178,10 @@ La simulation reprend les ordres de grandeur d'un département : pyramide des â
 
 | Livrable | Activité correspondante |
 |---|---|
-| Cadrage, planning, jalons, fiche de demande d'étude | pilotage de projet, analyse des besoins |
+| Cadrage, suivi des jalons, fiche de demande d'étude | pilotage de projet, analyse des besoins |
 | Veille sur l'absentéisme | veille réglementaire et statistique |
-| Pipeline de production, catalogue, jeu open data | production de données, données ouvertes |
-| Infocentre dbt et correspondance avec un univers BusinessObjects | administration de l'infocentre, système d'information décisionnel |
+| Pipeline de production, jeu open data | production de données, données ouvertes |
+| Infocentre dbt et [correspondance avec un univers BusinessObjects](https://github.com/MuhammadSAMBE/observatoire-rh/blob/main/docs/univers_bo.md) | administration de l'infocentre, système d'information décisionnel |
 | Bilans trimestriel et annuel de l'absentéisme | bilans récurrents |
 | Tableau de bord Metabase | tableaux de bord stratégiques |
 | Diagnostic organisationnel | diagnostics organisationnels |
@@ -250,7 +222,7 @@ Les références nationales ne sont pas directement comparables : le taux publi�
 | [Projet QGIS](../fichiers/diagnostic_territorial.qgz) | QGIS 3 |
 | [Synthèse par territoire](../fichiers/synthese_territoires.csv) | CSV |
 
-Le [dépôt du code](https://github.com/MuhammadSAMBE/observatoire-rh) contient le pipeline, les modèles dbt, les applications et ce site. La commande `make tout` reconstruit l'ensemble sur un poste disposant de Docker, uv, R et Quarto.
+Le [dépôt du code](https://github.com/MuhammadSAMBE/observatoire-rh) contient tout le projet, des données au site. Il peut être relancé en entier sur un autre poste.
 
 </details>
 :::

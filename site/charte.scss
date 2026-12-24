@@ -21,6 +21,8 @@ $headings-color: $prune;
 $font-size-root: 18px;
 $line-height-base: 1.55;
 $border-radius: 2px;
+// aucune animation : ni transition des boutons, ni effet à l'ouverture des menus
+$enable-transitions: false;
 $table-border-color: $gris-clair;
 $code-color: $prune-fonce;
 $toc-color: $gris-fonce;
@@ -77,8 +79,8 @@ picture img { width: 100%; height: auto; display: block; }
 h1, h2 { border-bottom: none; padding-bottom: 0; }
 
 /* Bandes pleine largeur */
-.bande { padding: clamp(3rem, 7vw, 5.5rem) 0; }
-.bande-serree { padding: clamp(2.2rem, 4.5vw, 3.5rem) 0; }
+.bande { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+.bande-serree { padding: clamp(2rem, 4vw, 3rem) 0; }
 .bande-fin { padding-top: 0; }
 .bande-prune { background: $prune; color: $blanc; }
 .bande-prune h2, .bande-prune h3, .bande-prune p, .bande-prune a { color: $blanc; }
@@ -116,6 +118,8 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
 .visuel img, .image img { width: 100%; height: auto; display: block; }
 .cadre img { border: 1px solid $gris-clair; }
 .visuel { margin: 0; }
+.visuel.extrait { max-width: 860px; margin-top: 1.8rem; }
+.carte-commentee .image { max-width: 760px; margin-top: 1rem; }
 .schema .cell-output-display, .schema pre.mermaid-js, .schema div.mermaid { max-width: 640px; }
 .schema svg { max-width: 100% !important; height: auto; }
 .titre-visuel { font-family: $police-titre, Arial, sans-serif; font-weight: 600; font-size: clamp(1.2rem, 1.8vw, 1.45rem);
@@ -123,12 +127,16 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
 .visuel p { max-width: none; margin: 0; }
 .image p, .galerie p { max-width: none; }
 
-/* Accueil : ouverture */
-.ouverture { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center; }
+/* Accueil : ouverture. Le texte suit la marge du contenu, la carte va jusqu'au bord droit de l'écran. */
+.ouverture { --decalage: max(#{$marge}, calc((100vw - #{$largeur}) / 2 + #{$marge}));
+  display: grid; grid-template-columns: minmax(0, calc(var(--decalage) + 25rem)) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center; padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem); }
+.ouverture .texte { padding-left: var(--decalage); }
 .ouverture h1 { color: $prune; }
-.ouverture .legende-carte { font-size: .85rem; color: $gris-fonce; margin-top: .4rem; display: block; }
-.ouverture .mention { margin-top: 1.4rem; }
+.ouverture .image { margin-right: 0; }
+.ouverture .image p { margin-bottom: 0; }
+.ouverture .legende-carte { font-size: .85rem; color: $gris-fonce; margin: .2rem $marge 0 0; display: block; }
+.ouverture .mention { margin-top: 1.2rem; }
 
 /* Chiffres clés */
 .chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(1.2rem, 3vw, 2.5rem);
@@ -141,26 +149,30 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
 
 /* Réalisations : mises en page alternées */
 .realisation { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  align-items: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .realisation.inverse { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .realisation.inverse .image { order: 2; }
 .paire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem);
-  margin-bottom: clamp(3rem, 6vw, 4.5rem); }
-.paire .image { margin-bottom: 1.2rem; aspect-ratio: 16 / 10; overflow: hidden; }
-.paire .image p, .paire .image a { height: 100%; display: block; }
-.paire .image img { height: 100%; object-fit: cover; object-position: left top; }
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.paire .image { margin-bottom: 1rem; aspect-ratio: 9 / 5; }
+.paire-basse .image { aspect-ratio: 16 / 5; }
+.paire .image p, .paire .image a, .paire .image > .d-sm-block { height: 100%; display: block; margin: 0; }
+.paire .image img { height: 100%; width: 100%; object-fit: contain; object-position: left bottom; }
 
 /* Pages de réalisation */
-.entete-page { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+.entete-page { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(1.4rem, 3vw, 2rem); }
+/* après l'en-tête d'une page, la première bande remonte sous le filet */
+.column-screen:has(.entete-page) + .bande { padding-top: clamp(1.8rem, 3.5vw, 2.6rem); }
 .entete-page .mention { margin-top: 1rem; }
 .filet { border-top: 1px solid $gris-clair; }
-.entete-page h1 { max-width: 22ch; }
+.entete-page h1 { max-width: 22ch; margin-top: 0; }
+.ouverture h1 { margin-top: 0; }
 .entete-page .chapo { max-width: 58ch; }
-.partie { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.partie { margin-bottom: clamp(2rem, 4vw, 3rem); }
 .partie:last-child, .paire:last-child { margin-bottom: 0; }
 .partie > h2 { margin-bottom: 1.2rem; }
 .texte-carte { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center; }
+  align-items: start; }
 .grand-chiffre { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem);
   align-items: center; }
 .grand-chiffre .valeur { font-family: $police-titre, Arial, sans-serif; font-weight: 700; color: $prune; letter-spacing: -0.03em;
@@ -170,7 +182,7 @@ a:focus-visible { outline: 3px solid $prune-fonce; outline-offset: 3px; }
 .grand-chiffre .precision { font-size: 1rem; color: $gris-fonce; }
 .comparaison { margin-top: 2rem; }
 .comparaison { overflow-x: auto; }
-.comparaison table { width: 100%; max-width: 760px; }
+.comparaison table { width: 100%; max-width: 640px; }
 .comparaison td:not(:first-child), .comparaison th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .comparaison td:first-child { white-space: nowrap; }
 .comparaison tr.retenu td { font-weight: 600; color: $prune; }
@@ -188,6 +200,25 @@ ol.etapes li::before { content: counter(etape); font-family: $police-titre, Aria
 ol.etapes strong { display: block; margin-bottom: .2rem; }
 ol.etapes span { color: $gris-fonce; font-size: .95rem; line-height: 1.4; display: block; }
 .outils { font-size: .95rem; color: $gris-fonce; }
+
+/* Chaîne de traitement de l'infocentre : étapes en ligne, flèches dessinées en CSS */
+ol.chaine { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr); gap: 1.6rem; counter-reset: none; }
+ol.chaine li { position: relative; background: $vert-eau-clair; border: 1px solid $vert-eau; padding: .75rem .7rem;
+  display: flex; flex-direction: column; justify-content: center; min-height: 6.2rem; }
+ol.chaine li.base { background: $prune; border-color: $prune; color: $blanc; }
+ol.chaine strong { font-weight: 600; line-height: 1.25; display: block; font-size: .92rem; overflow-wrap: anywhere; }
+ol.chaine span { font-size: .88rem; line-height: 1.35; display: block; margin-top: .25rem; }
+ol.chaine li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -1.1rem; margin-top: -.45rem;
+  border-style: solid; border-width: .45rem 0 .45rem .6rem; border-color: transparent transparent transparent $gris-fonce; }
+
+/* À propos : texte à gauche, contact et compétences à droite */
+.presentation { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start; }
+.presentation .contact { border-left: 3px solid $vert-eau; padding-left: 1.4rem; }
+.presentation .contact h2 { font-size: 1.3rem; margin-bottom: .5rem; }
+.presentation .contact h2 + p, .presentation .contact p { margin-bottom: .45rem; }
+.presentation .contact h2:not(:first-child), .presentation .contact section + section h2 { margin-top: 1.6rem; }
 
 /* Détail repliable */
 details.detail { border-top: 1px solid $gris-clair; border-bottom: 1px solid $gris-clair; padding: .8rem 0; margin-top: 1.2rem; }
@@ -221,7 +252,8 @@ details.detail p { font-size: .97rem; }
 
 /* Sommaire des réalisations */
 .sommaire { border-bottom: 1px solid $gris-clair; }
-.entree { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 2.5rem);
+.bande:has(.sommaire) { padding-bottom: 0; }
+.entree { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(11rem, 2fr); gap: clamp(1rem, 3vw, 2.5rem);
   align-items: baseline; border-top: 1px solid $gris-clair; padding: 1.6rem 0; }
 .entree .valeur { font-family: $police-titre, Arial, sans-serif; font-weight: 700; color: $prune; letter-spacing: -0.02em;
   font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; white-space: nowrap; }
@@ -247,8 +279,16 @@ iframe.carte { width: 100%; height: 620px; border: 1px solid $gris-clair; }
 
 /* Écrans moyens et petits */
 @media (max-width: 991.98px) {
-  .ouverture, .realisation, .realisation.inverse, .texte-carte, .grand-chiffre, .application, .decision {
+  .ouverture, .realisation, .realisation.inverse, .texte-carte, .grand-chiffre, .application, .decision, .presentation {
     grid-template-columns: minmax(0, 1fr); }
+  .ouverture .texte { padding-right: $marge; }
+  .ouverture .image { padding-left: $marge; }
+  /* chaîne de l'infocentre en colonne, flèches vers le bas */
+  ol.chaine { grid-auto-flow: row; gap: 1.5rem; max-width: 30rem; }
+  ol.chaine li { min-height: 0; }
+  ol.chaine li:not(:last-child)::after { top: auto; bottom: -1.05rem; right: auto; left: 1.2rem; margin-top: 0;
+    border-width: .6rem .45rem 0 .45rem; border-color: $gris-fonce transparent transparent transparent; }
+  .presentation .contact { border-left: none; border-top: 3px solid $vert-eau; padding: 1.2rem 0 0; }
   .realisation.inverse .image { order: 0; }
   .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   ol.etapes { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; }
@@ -261,17 +301,18 @@ iframe.carte { width: 100%; height: 620px; border: 1px solid $gris-clair; }
 @media (max-width: 575.98px) {
   html { font-size: 17px; }
   .paire { grid-template-columns: minmax(0, 1fr); }
+  .paire .image { aspect-ratio: auto; }
+  .paire .image img { height: auto; }
   .chiffres { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
-  ol.etapes { grid-template-columns: minmax(0, 1fr); }
+  ol.etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  ol.etapes li { padding-right: .4rem; }
   .galerie { grid-template-columns: minmax(0, 1fr); }
   .documents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .boutons a.bouton, .actions a.bouton { flex: 1 1 100%; text-align: center; }
   .navbar-brand, .navbar-title { white-space: normal; }
   .navbar-title { display: block; font-size: 1rem; line-height: 1.15; }
-  /* le trajet moyen figure déjà dans le graphique au-dessus du tableau */
   .comparaison table { font-size: .9rem; }
   .comparaison th { font-size: .8rem; }
   .comparaison th, .comparaison td { padding-left: .3rem; padding-right: .3rem; }
-  .comparaison td:nth-child(2), .comparaison th:nth-child(2) { display: none; }
 }
 .bande-vert + .bande-fin { padding-top: clamp(2.2rem, 4.5vw, 3.5rem); }

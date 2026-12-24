@@ -8,9 +8,7 @@ page-layout: full
 ::: {.conteneur .entete-page}
 # Trajet moyen : 19 minutes dans la métropole, 32 dans les Hauts cantons
 
-[Cartes de résidence, de trajets et d'absentéisme par site, produites depuis PostGIS. Une carte interactive et un projet QGIS reprennent les mêmes couches.]{.chapo}
-
-[Diagnostic territorial, PostGIS, GeoPandas et QGIS. Département fictif, données RH simulées.]{.mention}
+[Résidence, trajets et absentéisme des agents, en cartes, carte interactive et projet QGIS.]{.chapo}
 :::
 ::: {.conteneur}
 ::: {.filet}
@@ -24,20 +22,18 @@ page-layout: full
 ::: {.partie .etroit}
 ## Contexte
 
-Les 32 sites et 54 collèges du Département couvrent tout l'Hérault, des Hauts cantons au littoral. Le diagnostic relie le lieu de résidence des agents, leur lieu de travail et la durée du trajet.
+Les 32 sites et 54 collèges du Département couvrent tout l'Hérault. Le diagnostic relie lieu de résidence, lieu de travail et durée du trajet.
 :::
 
 ::: {.partie}
 ## Méthode et outils
 
 <ol class="etapes">
-<li><strong>Géocodage</strong><span>90 sites et collèges placés par la Base adresse nationale</span></li>
-<li><strong>Trajets</strong><span>30 690 temps de trajet routiers de chaque commune vers chaque site</span></li>
-<li><strong>Agrégation</strong><span>Par commune à partir de 5 agents, par territoire d'action et par site</span></li>
-<li><strong>Cartes</strong><span>Images, carte interactive, GeoPackage et projet QGIS</span></li>
+<li><strong>Géocodage</strong><span>90 lieux : les 86 sites et collèges, plus 4 sites candidats de l'étude d'impact</span></li>
+<li><strong>Trajets</strong><span>30 690 temps de trajet, des 341 communes vers ces 90 lieux</span></li>
 </ol>
 
-[Outils : PostGIS, OSRM sur OpenStreetMap, GeoPandas, Folium, QGIS. Fonds et limites : IGN, INSEE.]{.outils}
+[Outils : PostGIS, OSRM, GeoPandas, Folium, QGIS.]{.outils}
 
 <details class="detail">
 <summary>Sémiologie et sources</summary>
@@ -54,7 +50,7 @@ La carte interactive utilise le Plan IGN de la Géoplateforme, passé en gris po
 
 ::: {.galerie}
 ::: {.large}
-[28 % des agents des Hauts cantons sont à plus de 45 minutes de leur lieu de travail, contre 5 % dans la métropole]{.titre-visuel}
+[28 % des agents des Hauts cantons sont à plus de 45 minutes de leur travail, contre 5 % dans la métropole]{.titre-visuel}
 
 ::: {.image .cadre}
 ![](visuels/carte_flux_domicile_travail.webp){group="cartes" fig-alt="Carte des flux domicile-travail d'au moins 5 agents : traits prune d'épaisseur proportionnelle au nombre d'agents, convergeant vers Montpellier, Béziers et Sète."}
@@ -70,7 +66,7 @@ La carte interactive utilise le Plan IGN de la Géoplateforme, passé en gris po
 :::
 
 ::: {.bloc}
-[Les huit taux d'absentéisme les plus élevés sont ceux de collèges de moins de 15 agents]{.titre-visuel}
+[Les huit taux les plus élevés : des collèges de moins de 15 agents]{.titre-visuel}
 
 ::: {.image .cadre}
 ![](visuels/carte_absenteisme_sites.webp){group="cartes" fig-alt="Carte des sites du Département, cercles de taille proportionnelle à l'effectif et colorés selon le taux d'absentéisme sur 12 mois."}
@@ -78,16 +74,14 @@ La carte interactive utilise le Plan IGN de la Géoplateforme, passé en gris po
 :::
 :::
 
-[Source : infocentre RH au 30 septembre 2026 (données simulées), temps de trajet OSRM, IGN, INSEE. Cliquer sur une carte pour l'agrandir.]{.source}
+[Source : infocentre RH, septembre 2026, données simulées ; OSRM, IGN, INSEE. Cliquer sur une carte pour l'agrandir.]{.source}
 :::
 
 ::: {.partie}
 ::: {.visuel}
-[Survoler un territoire affiche son taux et ses effectifs, cliquer sur un site ouvre sa fiche]{.titre-visuel}
+[Carte interactive : survoler un territoire, cliquer sur un site]{.titre-visuel}
 
 <iframe class="carte" src="fichiers/carte_interactive.html" title="Carte interactive des sites et des territoires d'action" loading="lazy"></iframe>
-
-[Si le fond ne s'affiche pas, voir la [capture de la carte](fichiers/carte_interactive.png).]{.source}
 :::
 :::
 
@@ -95,13 +89,13 @@ La carte interactive utilise le Plan IGN de la Géoplateforme, passé en gris po
 ::: {.bloc}
 ### Ce que le diagnostic permet de décider
 
-Les Hauts cantons comptent 2,13 postes par agent résident : leurs sites dépendent d'agents venus d'ailleurs. Pour les agents à plus de 45 minutes, étudier le télétravail ou un rattachement à un site plus proche.
+Pour les agents à plus de 45 minutes, étudier le télétravail ou un site plus proche.
 :::
 
 ::: {.bloc .limite}
 ### Limite
 
-Les temps sont calculés en voiture, sans embouteillages, depuis le centre de la commune. Le projet QGIS a été vérifié par analyse de son fichier, pas encore ouvert dans QGIS.
+Les temps sont calculés en voiture, sans embouteillages. Le projet QGIS a été vérifié par lecture de son fichier, pas encore ouvert dans QGIS.
 :::
 :::
 
@@ -117,6 +111,6 @@ Les temps sont calculés en voiture, sans embouteillages, depuis le centre de la
 [Voir l'étude d'impact](realisations/etude-impact.qmd){.bouton .bouton-second}
 :::
 
-[Garder le GeoPackage et le projet QGIS dans le même dossier : le projet utilise des chemins relatifs.]{.mention}
+[Garder les deux fichiers QGIS dans le même dossier.]{.mention}
 :::
 :::

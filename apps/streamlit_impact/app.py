@@ -9,14 +9,30 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-from scenario import JOURS_TRAVAILLES, Parametres, detail, effets
+from scenario import CLASSES_CARTE, JOURS_TRAVAILLES, SEUIL_COMMUNE, Parametres, detail, effets, par_commune
 
 DONNEES = Path(__file__).parent / "donnees"
 # couleurs de la charte (charte/charte.yml, copiée dans donnees/charte.json par `python -m observatoire.charte`)
 COULEURS = json.loads((DONNEES / "charte.json").read_text(encoding="utf-8"))["couleurs"]
 PRUNE, VERT_EAU, TEXTE = COULEURS["prune"], COULEURS["vert_eau"], COULEURS["texte"]
-GRIS = COULEURS["gris"]
-SEUIL = 5
+GRIS, BLANC = COULEURS["gris"], COULEURS["blanc"]
+# couleur de chaque classe de la carte (scenario.CLASSES_CARTE)
+COULEUR_CLASSE = {"allonge": PRUNE, "modere": GRIS, "raccourci": VERT_EAU}
+
+
+def rayon(agents: float) -> float:
+    """Rayon des cercles de la carte, en pixels : la surface croît avec le nombre d'agents."""
+    return 4 + agents ** 0.5
+
+
+def carre(couleur_fond: str, taille: int = 14) -> str:
+    return (f'<span style="display:inline-block;width:{taille}px;height:{taille}px;background:{couleur_fond};'
+            f'border:2px solid {TEXTE};box-sizing:border-box;vertical-align:middle"></span>')
+
+
+def rond(couleur: str, r: float) -> str:
+    return (f'<span style="display:inline-block;width:{2 * r:.0f}px;height:{2 * r:.0f}px;border-radius:50%;'
+            f'background:{couleur};opacity:.85;vertical-align:middle"></span>')
 
 st.set_page_config(page_title="Étude d'impact, sites et trajets", layout="wide")
 st.markdown(f"""<style>
@@ -103,25 +119,51 @@ with onglet_scenario:
     gauche, droite = st.columns([3, 2])
     with gauche:
         st.subheader("Variation du temps de trajet par commune de résidence")
-        par_commune = c.groupby("code_commune").apply(
-            lambda g: pd.Series({"agents": g.agents.sum(), "ecart": (g.agents * g.ecart_min).sum() / g.agents.sum()}),
-            include_groups=False).reset_index().merge(communes, on="code_commune")
-        par_commune = par_commune[par_commune.agents >= SEUIL]
+        communes_carte = par_commune(c, communes)
         carte = folium.Map(location=[43.62, 3.6], zoom_start=9, tiles="OpenStreetMap")
-        for r in par_commune.itertuples():
-            couleur = PRUNE if r.ecart > 15 else (VERT_EAU if r.ecart <= 0 else GRIS)
-            folium.CircleMarker([r.lat_centre, r.lon_centre], radius=4 + r.agents ** 0.5, color=couleur, fill=True,
-                                fill_opacity=0.8, weight=1,
+        # fond gris clair et pâli, pour laisser la lecture aux cercles
+        carte.get_root().header.add_child(folium.Element(
+            "<style>.leaflet-tile-pane { filter: grayscale(1) contrast(.75) brightness(1.12); opacity: .55; }</style>"))
+        for r in communes_carte.itertuples():
+            couleur = COULEUR_CLASSE[r.classe]
+            folium.CircleMarker([r.lat_centre, r.lon_centre], radius=rayon(r.agents), color=BLANC, fill=True,
+                                fill_color=couleur, fill_opacity=0.85, weight=1,
                                 tooltip=f"{r.nom_commune} : {nombre(r.agents)} agents, {nombre(r.ecart, 1)} min").add_to(carte)
-        for code in origine + [accueil]:
+        # place des noms : le site le plus au nord a son nom au-dessus, le plus au sud en dessous,
+        # les autres du côté opposé aux autres sites, pour que les noms ne se chevauchent pas
+        affiches = sites[sites.code_site.isin(origine + [accueil])].sort_values("latitude", ascending=False)
+        places = {}
+        for rang, s in enumerate(affiches.itertuples()):
+            if rang == 0:
+                places[s.code_site] = "bottom:10px;left:-7px"
+            elif rang == len(affiches) - 1:
+                places[s.code_site] = "top:10px;left:-7px"
+            else:
+                autres = affiches[affiches.code_site != s.code_site].longitude.mean()
+                places[s.code_site] = "left:11px;top:-9px" if s.longitude > autres else "right:11px;top:-9px"
+        for code in affiches.code_site:
             s = sites[sites.code_site == code].iloc[0]
-            folium.RegularPolygonMarker([s.latitude, s.longitude], tooltip=s.nom_site, number_of_sides=4, rotation=45,
-                                        radius=9, color=TEXTE, weight=1.5, fill=True, fill_opacity=1,
-                                        fill_color=TEXTE if code == accueil else COULEURS["blanc"]).add_to(carte)
+            nom = s.nom_site.replace("Site candidat ", "").replace("Maison des solidarités ", "")
+            fond = TEXTE if code == accueil else BLANC
+            place = places[code]
+            etiquette = (f'<div style="position:relative;width:0;height:0;font:600 12px/18px sans-serif;color:{TEXTE}">'
+                         f'<span style="position:absolute;left:-7px;top:-7px;line-height:0">{carre(fond)}</span>'
+                         f'<span style="position:absolute;{place};white-space:nowrap;background:{BLANC};padding:0 4px">{nom}</span></div>')
+            folium.Marker([s.latitude, s.longitude], tooltip=s.nom_site,
+                          icon=folium.DivIcon(html=etiquette, icon_size=(0, 0), icon_anchor=(0, 0))).add_to(carte)
+        points = communes_carte[["lat_centre", "lon_centre"]].values.tolist()
+        points += sites[sites.code_site.isin(origine + [accueil])][["latitude", "longitude"]].values.tolist()
+        carte.fit_bounds([[min(p[0] for p in points), min(p[1] for p in points)],
+                          [max(p[0] for p in points), max(p[1] for p in points)]], padding=(24, 24))
         st_folium(carte, height=470, use_container_width=True, returned_objects=[])
-        st.caption("Cercles : communes de résidence. En prune : allongement de plus de 15 minutes. En gris : allongement de moins "
-                   "de 15 minutes. En vert d'eau : trajet raccourci ou inchangé. Losange plein : site d'accueil ; losange vide : "
-                   "site regroupé. Communes de moins de 5 agents non représentées.")
+        tailles = " ".join(f"{rond(GRIS, rayon(n))} {n}" for n in (5, 50, 200))
+        classes = "".join(f"<div>{rond(COULEUR_CLASSE[cle], 6)} {libelle}</div>" for cle, libelle in CLASSES_CARTE)
+        st.markdown(f"""<div style="display:flex;flex-wrap:wrap;gap:.4rem 2rem;font-size:.9rem;line-height:1.9">
+<div><div>{carre(TEXTE)} Site d'accueil</div><div>{carre(BLANC)} Site regroupé</div></div>
+<div><b>Trajet moyen des agents de la commune</b>{classes}</div>
+<div><b>Agents par commune</b><div>{tailles}</div></div></div>""", unsafe_allow_html=True)
+        st.caption(f"Cercles : communes de résidence d'au moins {SEUIL_COMMUNE} agents, placés au centre de la commune. "
+                   "Fond de carte : OpenStreetMap, passé en gris.")
     with droite:
         st.subheader("Répartition des écarts")
         classes = pd.cut(c.ecart_min, [-1000, -15, -5, 5, 15, 30, 1000],
@@ -137,7 +179,7 @@ with onglet_scenario:
             lambda g: pd.Series({"Agents": g.agents.sum(), "Trajet actuel (min)": (g.agents * g.duree_min).sum() / g.agents.sum(),
                                  "Trajet futur (min)": (g.agents * g.duree_apres).sum() / g.agents.sum()}),
             include_groups=False)
-        par_territoire = par_territoire[par_territoire.Agents >= SEUIL].round(0).astype(int)
+        par_territoire = par_territoire[par_territoire.Agents >= SEUIL_COMMUNE].round(0).astype(int)
         par_territoire.index.name = "Territoire de résidence"
         st.dataframe(par_territoire, width="stretch")
 

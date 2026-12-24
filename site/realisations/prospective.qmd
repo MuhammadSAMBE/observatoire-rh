@@ -8,9 +8,7 @@ page-layout: full
 ::: {.conteneur .entete-page}
 # 740 départs à la retraite d'ici 2031, 1 640 d'ici 2036
 
-[Une application R Shiny projette sur dix ans les départs, la pyramide des âges et la masse salariale. Chaque hypothèse se règle.]{.chapo}
-
-[Étude prospective, application R Shiny. Département fictif, données RH simulées.]{.mention}
+[Une application R Shiny projette sur dix ans les départs, la pyramide des âges et la masse salariale, avec des hypothèses réglables.]{.chapo}
 :::
 ::: {.conteneur}
 ::: {.filet}
@@ -24,22 +22,20 @@ page-layout: full
 ::: {.partie .etroit}
 ## Contexte
 
-Le budget du personnel, le chapitre 012, doit anticiper les départs et la hausse des cotisations retraite. La projection est destinée au dialogue budgétaire et au plan de recrutement.
-
-[Lire la synthèse pour la direction (PDF)](../fichiers/synthese_direction.pdf){.lien-suite}
+Le budget du personnel doit anticiper les départs et la hausse des cotisations retraite. La projection sert au dialogue budgétaire et au plan de recrutement.
 :::
 
 ::: {.partie}
 ## Méthode et outils
 
 <ol class="etapes">
-<li><strong>Population</strong><span>Agents sur emploi permanent au 30 septembre 2026, par âge et catégorie</span></li>
-<li><strong>Taux de départ</strong><span>Observés à chaque âge entre septembre 2024 et septembre 2026</span></li>
-<li><strong>Projection</strong><span>Dix ans, la population vieillit d'un an chaque année</span></li>
-<li><strong>Masse salariale</strong><span>GVT, noria, point d'indice, CNRACL, remplacement des départs</span></li>
+<li><strong>Population</strong><span>Agents en poste, par âge et catégorie</span></li>
+<li><strong>Taux de départ</strong><span>Observés à chaque âge</span></li>
+<li><strong>Projection</strong><span>Dix ans, année par année</span></li>
+<li><strong>Masse salariale</strong><span>Carrières, remplacements, cotisations</span></li>
 </ol>
 
-[Outils : R, Shiny, bslib, ggplot2. L'application lit des fichiers agrégés, jamais la base.]{.outils}
+[Outils : R, Shiny, ggplot2.]{.outils}
 
 <details class="detail">
 <summary>Méthode détaillée</summary>
@@ -59,24 +55,22 @@ Les âges des cohortes de moins de 5 agents sont regroupés avec l'âge voisin a
 ::: {.visuel}
 [Le nombre de départs annuels passe de 125 à 184 en dix ans]{.titre-visuel}
 
+::: {.d-none .d-sm-block}
 ![](../visuels/synthese_departs.webp){fig-alt="Barres empilées des départs à la retraite par année, de 125 en 2027 à 184 en 2036, réparties entre catégories A, B et C ; la catégorie C, en gris, est la plus nombreuse." width="1201" height="431"}
+:::
 
-[Source : agents en poste au 30 septembre 2026, taux de départ observés entre septembre 2024 et septembre 2026, scénario tendanciel. Chaque année va d'octobre à septembre. Données simulées.]{.source}
+::: {.d-sm-none}
+![](../visuels/synthese_departs_etroit.webp){fig-alt="Barres empilées des départs à la retraite par année, de 125 en 2027 à 184 en 2036, réparties entre catégories A, B et C ; la catégorie C, en gris, est la plus nombreuse."}
+:::
+
+[Source : scénario tendanciel, données simulées. Années d'octobre à septembre.]{.source}
 :::
 :::
 
-::: {.partie .texte-carte}
-::: {.texte}
+::: {.partie .etroit}
 ### La catégorie C est la plus exposée
 
-410 départs en cinq ans, soit 14 % de ses agents. Ce sont souvent des métiers des collèges et des routes, où les délais de recrutement sont déjà longs.
-
-[Onglet Départs à la retraite de l'application, scénario tendanciel.]{.source}
-:::
-
-::: {.image .cadre}
-![](../visuels/apercu_shiny.webp){fig-alt="Onglet Départs à la retraite de l'application : curseurs des hypothèses, tableau des départs attendus à 5 et 10 ans et barres des départs par année et par catégorie."}
-:::
+Environ 410 départs en cinq ans, soit 14 % de ses agents. Souvent des métiers des collèges et des routes, déjà longs à recruter.
 :::
 
 ::: {.partie}
@@ -84,9 +78,9 @@ Les âges des cohortes de moins de 5 agents sont regroupés avec l'âge voisin a
 [+11,4 M€]{.valeur}
 
 ::: {.texte}
-de cotisations CNRACL en 2028 par rapport au taux de 2025, du seul fait de la hausse du taux employeur.
+de cotisations retraite en 2028 par rapport à 2025, du seul fait de la hausse du taux employeur.
 
-[C'est plus que le GVT positif cumulé sur la même période (9,3 M€). À effectif constant et sans revalorisation du point, la masse salariale progresserait de 7,0 % entre 2025 et 2028.]{.precision}
+[C'est plus que l'effet des avancements de carrière sur la même période (9,3 M€).]{.precision}
 :::
 :::
 :::
@@ -95,13 +89,13 @@ de cotisations CNRACL en 2028 par rapport au taux de 2025, du seul fait de la ha
 ::: {.bloc}
 ### Ce que l'étude permet de décider
 
-Intégrer la projection à la préparation du budget 2027, avec deux scénarios de taux de remplacement soumis à arbitrage. Préparer les recrutements de catégorie C dans les collèges et les centres routiers.
+Intégrer la projection au budget 2027, avec deux taux de remplacement à arbitrer. Préparer les recrutements de catégorie C.
 :::
 
 ::: {.bloc .limite}
 ### Limite
 
-La projection ne modélise ni les départs pour invalidité, ni les carrières longues, ni une nouvelle réforme des retraites. La masse salariale est un ordre de grandeur, pas une prévision budgétaire.
+La projection ignore les départs pour invalidité, les carrières longues et toute nouvelle réforme. La masse salariale reste un ordre de grandeur.
 :::
 :::
 
@@ -111,14 +105,20 @@ La projection ne modélise ni les départs pour invalidité, ni les carrières l
 ::: {.column-screen .bande .bande-vert application="prospective"}
 ::: {.conteneur .application}
 ::: {.image .cadre}
-![](../visuels/shiny_prospective.webp){fig-alt="Application de prospective : curseurs des hypothèses à gauche, tableau des départs attendus et barres des départs par année et par catégorie."}
+::: {.d-none .d-sm-block}
+![](../visuels/shiny_pyramide_10_ans.webp){fig-alt="Pyramide des âges de l'application, réglée sur « Dans 10 ans » : agents encore en poste en couleur, agents actuels en gris ; le bas de la pyramide est vide."}
+:::
+
+::: {.d-sm-none}
+![](../visuels/shiny_pyramide_10_ans_etroit.webp){fig-alt="Pyramide des âges de l'application, réglée sur « Dans 10 ans » : agents encore en poste en couleur, agents actuels en gris ; le bas de la pyramide est vide."}
+:::
 :::
 
 ::: {.texte}
 ## À essayer dans l'application
 
-1. Dans l'onglet Pyramide des âges, choisir « Dans 10 ans » : le vide en bas de la pyramide montre ce que les recrutements devront combler.
-2. Baisser le taux de remplacement des départs à 80 % : l'onglet Masse salariale fait apparaître l'effet des départs non remplacés.
+1. Onglet Pyramide des âges, choisir « Dans 10 ans » : le bas de la pyramide montre ce que les recrutements devront combler.
+2. Baisser le taux de remplacement à 80 % : l'onglet Masse salariale montre l'effet des départs non remplacés.
 
 ::: {.boutons}
 [Ouvrir l'application](#application){.bouton .bouton-grand}

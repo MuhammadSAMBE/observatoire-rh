@@ -8,9 +8,7 @@ page-layout: full
 ::: {.conteneur .entete-page}
 # Bilans d'absentéisme : moins d'arrêts en 2025, mais plus longs
 
-[Le taux passe de 8,5 % en 2024 à 8,2 % en 2025. Deux classeurs Excel de neuf onglets le détaillent, produits sans retouche manuelle, chacun avec sa note de deux pages.]{.chapo}
-
-[Bilans annuel 2025 et trimestriel 2026, Excel et PDF. Département fictif, données RH simulées.]{.mention}
+[Le taux passe de 8,5 % en 2024 à 8,2 % en 2025. Deux classeurs Excel le détaillent, chacun avec sa note de deux pages.]{.chapo}
 :::
 ::: {.conteneur}
 ::: {.filet}
@@ -24,21 +22,35 @@ page-layout: full
 ::: {.partie .etroit}
 ## Contexte
 
-La DRH reçoit chaque trimestre un bilan de l'absentéisme. Il doit sortir sans retraitement manuel, avec des définitions identiques d'un bilan à l'autre.
-
-[Lire la note du bilan 2025 (PDF)](../fichiers/note_bilan_absenteisme_2025.pdf){.lien-suite}
+La DRH reçoit un bilan de l'absentéisme chaque trimestre. Il doit sortir sans retouche, avec les mêmes définitions à chaque fois.
 :::
 
 ::: {.partie}
 ## Méthode et outils
 
 <ol class="etapes">
-<li><strong>Infocentre</strong><span>Tables agrégées de l'infocentre dbt, sans aucune saisie</span></li>
-<li><strong>Classeur</strong><span>Neuf onglets, tableaux numérotés, graphiques natifs d'Excel</span></li>
-<li><strong>Note</strong><span>Deux pages dont le texte suit les chiffres : une hausse non significative n'y devient pas une hausse</span></li>
+<li><strong>Infocentre</strong><span>Tables agrégées, aucune saisie</span></li>
+<li><strong>Classeur</strong><span>Neuf onglets, tableaux et graphiques numérotés</span></li>
+<li><strong>Note</strong><span>Deux pages, un texte fidèle aux chiffres</span></li>
 </ol>
 
-[Outils : Python, pandas, openpyxl, Quarto et Typst pour les notes.]{.outils}
+[Outils : Python, Excel, Quarto.]{.outils}
+
+::: {.visuel .extrait}
+[Le premier onglet du classeur 2025]{.titre-visuel}
+
+::: {.image .cadre}
+::: {.d-none .d-sm-block}
+![](../visuels/extrait_bilan_2025.webp){fig-alt="Premières lignes du tableau 1 du classeur 2025 : effectif moyen, taux d'absentéisme pour raison de santé 8,2 % contre 8,5 %, maladie ordinaire, taux compressible, taux global et fréquence des arrêts."}
+:::
+
+::: {.d-sm-none}
+![](../visuels/extrait_bilan_2025_etroit.webp){fig-alt="Extrait du bilan Excel 2025, colonnes indicateur, 2025 et écart : taux d'absentéisme pour raison de santé 8,2 %, en baisse de 0,3 point."}
+:::
+:::
+
+[Source : bilan annuel 2025, données simulées.]{.source}
+:::
 
 <details class="detail">
 <summary>Définitions des indicateurs</summary>
@@ -66,24 +78,24 @@ Chaque classeur contient une synthèse, des tableaux par catégorie, filière, d
 ::: {.visuel}
 [Quatre directions dépassent la moyenne de plus de 10 %]{.titre-visuel}
 
+::: {.d-none .d-sm-block}
 ![](../visuels/note_bilan_absenteisme_2025_directions.webp){fig-alt="Barres horizontales du taux d'absentéisme 2025 par direction, de 10,0 % pour les routes à 4,9 % pour les finances ; routes, sports et jeunesse, aménagement et habitat, éducation et collèges en prune, au-dessus de la moyenne de 8,2 %." width="1432" height="663"}
+:::
 
-[Source : bilan annuel de l'absentéisme 2025, taux pour raison de santé par direction. Données simulées.]{.source}
+::: {.d-sm-none}
+![](../visuels/note_bilan_absenteisme_2025_directions_etroit.webp){fig-alt="Barres horizontales du taux d'absentéisme 2025 par direction, de 10,0 % pour les routes à 4,9 % pour les finances ; routes, sports et jeunesse, aménagement et habitat, éducation et collèges en prune, au-dessus de la moyenne de 8,2 %."}
+:::
+
+[Source : bilan annuel 2025, taux pour raison de santé, données simulées.]{.source}
 :::
 :::
 
-::: {.partie .texte-carte}
-::: {.texte}
+::: {.partie .etroit}
 ### À structure égale, deux écarts seulement tiennent
 
-L'aménagement et l'habitat (indice 1,27) et les routes (1,13) restent au-dessus de la moyenne une fois corrigé le poids de la catégorie C. L'éducation et les collèges revient à 0,99.
+L'aménagement et l'habitat (indice 1,27) et les routes (1,13) restent au-dessus de la moyenne. L'éducation et les collèges reviennent à 0,99.
 
-[L'indice compare le taux de la direction à celui qu'elle aurait si chacune de ses catégories avait le taux de la collectivité.]{.source}
-:::
-
-::: {.image .cadre}
-![](../visuels/extrait_bilan_2025.webp){fig-alt="Onglet de synthèse du classeur 2025 : tableau 1 des principaux indicateurs d'absentéisme, valeurs 2025, 2024 et écart."}
-:::
+[Indice : taux de la direction rapporté au taux attendu vu ses catégories d'agents.]{.source}
 :::
 
 ::: {.partie}
@@ -91,9 +103,9 @@ L'aménagement et l'habitat (indice 1,27) et les routes (1,13) restent au-dessus
 [30,4 jours]{.valeur}
 
 ::: {.texte}
-de durée moyenne d'un arrêt en 2025, contre 29,5 jours en 2024, alors que les arrêts sont moins nombreux : 98,6 pour 100 agents contre 101,7.
+de durée moyenne d'un arrêt en 2025, contre 29,5 jours en 2024.
 
-[Le coût direct estimé atteint 17,7 M€, soit 3 151 euros par agent : rémunération maintenue pendant les absences, charges comprises, sans le coût des remplacements.]{.precision}
+[Les arrêts sont pourtant moins nombreux : 98,6 pour 100 agents, contre 101,7.]{.precision}
 :::
 :::
 :::
@@ -102,13 +114,13 @@ de durée moyenne d'un arrêt en 2025, contre 29,5 jours en 2024, alors que les 
 ::: {.bloc}
 ### Ce que le bilan permet de décider
 
-Engager avec la direction des routes un plan d'action sur les arrêts longs et les accidents de service. Suivre l'indice comparatif de chaque direction dans le bilan trimestriel.
+Engager avec la direction des routes un plan sur les arrêts longs et les accidents de service.
 :::
 
 ::: {.bloc .limite}
 ### Limite
 
-Les chiffres du dernier mois restent provisoires : 2,8 % des arrêts sont saisis plus de 15 jours après leur début. La référence nationale de Relyens ne porte que sur les fonctionnaires affiliés à la CNRACL.
+Les chiffres du dernier mois restent provisoires : 2,8 % des arrêts sont saisis plus de 15 jours après leur début.
 :::
 :::
 
@@ -123,7 +135,5 @@ Les chiffres du dernier mois restent provisoires : 2,8 % des arrêts sont saisis
 [Bilan T3 2026 (Excel)](../fichiers/bilan_absenteisme_T3_2026.xlsx){.bouton .bouton-second}
 [Note T3 2026 (PDF)](../fichiers/note_bilan_absenteisme_T3_2026.pdf){.bouton .bouton-second}
 :::
-
-[Au troisième trimestre 2026, le taux remonte à 7,7 %, soit 0,5 point de plus qu'un an plus tôt : la note du trimestre le commente.]{.mention}
 :::
 :::

@@ -385,6 +385,7 @@ def _echelle_interactive():
     echelle = MacroElement()
     echelle._template = Template("""{% macro script(this, kwargs) %}
 L.control.scale({metric: true, imperial: false, position: 'bottomleft', maxWidth: 160}).addTo({{ this._parent.get_name() }});
+if (window.innerWidth < 600) { {{ this._parent.get_name() }}.setView([43.2, 3.45], 8); }
 {% endmacro %}""")
     return echelle
 
@@ -412,6 +413,17 @@ _STYLE_CARTE = f"""<style>
 .fond-gris {{ filter: grayscale(100%) brightness(1.18) contrast(0.6); }}
 path.leaflet-interactive:focus {{ outline: none; }}
 .cadre-nord {{ top: 90px; left: 12px; padding: 4px 6px; text-align: center; font-size: 12px; font-weight: 600; }}
+@media (max-width: 600px) {{
+  .cadre-titre {{ left: 52px; right: 58px; max-width: none; padding: 5px 8px; }}
+  .cadre-titre h1 {{ font-size: 13.5px; }}
+  .cadre-titre p {{ display: none; }}
+  .cadre-nord {{ top: 84px; }}
+  .cadre-legende {{ bottom: 116px; right: 6px; font-size: 11px; line-height: 1.35; min-width: 0; padding: 5px 7px; }}
+  .cadre-legende h2 {{ font-size: 11.5px; }}
+  .cadre-legende .mention {{ display: none; }}
+  .leaflet-control-attribution {{ font-size: 9px; }}
+  .cadre-source {{ left: 6px; right: 6px; bottom: 34px; font-size: 9.5px; line-height: 1.3; }}
+}}
 </style>"""
 
 

@@ -35,8 +35,8 @@ website:
       - href: a-propos.qmd
         text: À propos
   page-footer:
-    left: "Département fictif, données RH simulées. Données ouvertes réelles : INSEE, IGN, Base adresse nationale, OpenStreetMap, OFGL."
-    right: "Mouhamed Sambe, 2026. [Code source](https://github.com/MuhammadSAMBE/observatoire-rh)"
+    left: "Département fictif, données RH simulées."
+    right: "Mouhamed Sambe, [mouhamedsambe4591@gmail.com](mailto:mouhamedsambe4591@gmail.com). [Code source](https://github.com/MuhammadSAMBE/observatoire-rh)"
 
 format:
   html:
@@ -44,5 +44,7 @@ format:
     toc: false
     smooth-scroll: false
     link-external-newwindow: true
-    lightbox: auto
+    lightbox:
+      match: auto
+      effect: none
     anchor-sections: false

@@ -8,9 +8,7 @@ page-layout: full
 ::: {.conteneur .entete-page}
 # Regrouper deux maisons des solidarités : quel site pour les agents ?
 
-[Sur quatre sites candidats, Castelnau-le-Lez allonge le moins les trajets : 1,4 minute de plus en moyenne. Clermont-l'Hérault ferait perdre plus de 15 minutes à 475 agents sur 550.]{.chapo}
-
-[Étude d'impact, application Streamlit. Département fictif, données RH simulées.]{.mention}
+[Sur quatre sites candidats, Castelnau-le-Lez allonge le moins les trajets : 1,4 minute en moyenne.]{.chapo}
 :::
 ::: {.conteneur}
 ::: {.filet}
@@ -24,22 +22,20 @@ page-layout: full
 ::: {.partie .etroit}
 ## Contexte
 
-La DGA Solidarités veut regrouper les maisons des solidarités de Montpellier Nord et de Montpellier Est, soit 550 agents. Elle doit choisir le site d'accueil parmi quatre candidats avant le vote du budget 2027. L'étude est réalisée par le service Études et Données de la DGA RH.
-
-[Lire la fiche de demande d'étude (PDF)](../fichiers/fiche_demande_etude.pdf){.lien-suite}
+La DGA Solidarités veut regrouper deux maisons des solidarités de Montpellier, soit 550 agents. Le service Études et Données de la DGA RH compare quatre sites d'accueil avant le budget 2027.
 :::
 
 ::: {.partie}
 ## Méthode et outils
 
 <ol class="etapes">
-<li><strong>Résidence</strong><span>Commune de résidence des agents des deux sites, effectifs arrondis à 5</span></li>
-<li><strong>Trajets</strong><span>Temps et distance en voiture de chaque commune vers chaque site</span></li>
-<li><strong>Scénario</strong><span>Site d'accueil, télétravail, part des trajets en voiture</span></li>
-<li><strong>Effets</strong><span>Minutes, kilomètres, émissions et coûts, avant et après</span></li>
+<li><strong>Résidence</strong><span>Commune des agents, effectifs arrondis à 5</span></li>
+<li><strong>Trajets</strong><span>Temps et distance en voiture</span></li>
+<li><strong>Scénario</strong><span>Site, télétravail, part de la voiture</span></li>
+<li><strong>Effets</strong><span>Minutes, kilomètres, émissions, coûts</span></li>
 </ol>
 
-[Outils : Python, PostGIS, OSRM sur OpenStreetMap, Base adresse nationale, Streamlit.]{.outils}
+[Outils : Python, PostGIS, OSRM, Streamlit.]{.outils}
 
 <details class="detail">
 <summary>Méthode détaillée</summary>
@@ -66,21 +62,25 @@ Kilomètres annuels : distance aller-retour multipliée par les jours sur site, 
 </picture>
 ```
 
-[Source : 550 agents des maisons des solidarités Montpellier Nord et Est au 30 septembre 2026 (données simulées), temps de trajet OSRM.]{.source}
+[Source : 550 agents, septembre 2026, données simulées ; OSRM.]{.source}
 :::
 :::
 
-::: {.partie .texte-carte}
-::: {.texte}
+::: {.partie .carte-commentee}
 ### À Saint-Jean-de-Védas, personne ne perd plus de 15 minutes
 
-Le trajet moyen s'y allonge de 4 minutes. Les agents qui habitent à l'ouest de Montpellier y gagnent : 65 d'entre eux ont un trajet plus court de 5 minutes ou plus.
+Le trajet moyen s'y allonge de 4 minutes. À l'ouest de Montpellier, 65 agents y gagnent plus de 5 minutes.
 
-[Carte de l'application, scénario par défaut. Cercles prune : trajet allongé de plus de 15 minutes ; vert d'eau : trajet raccourci ou inchangé.]{.source}
+::: {.image}
+::: {.d-none .d-sm-block}
+![](../visuels/streamlit_carte_saint_jean.webp){fig-alt="Carte de l'application pour un regroupement à Saint-Jean-de-Védas : communes de résidence en gris ou vert d'eau, aucune en prune ; carré noir du site d'accueil et carrés blancs des deux maisons des solidarités, avec leur légende."}
 :::
 
-::: {.image .cadre}
-![](../visuels/streamlit_impact_carte.webp){fig-alt="Carte des communes de résidence autour de Montpellier, colorées selon la variation du trajet, et barres de répartition des écarts."}
+::: {.d-sm-none}
+![](../visuels/streamlit_carte_saint_jean_etroit.webp){fig-alt="Carte de l'application pour un regroupement à Saint-Jean-de-Védas : communes de résidence en gris ou vert d'eau, aucune en prune ; carré noir du site d'accueil et carrés blancs des deux maisons des solidarités, avec leur légende."}
+:::
+
+[Carte de l'application, scénario Saint-Jean-de-Védas.]{.source}
 :::
 :::
 
@@ -89,9 +89,9 @@ Le trajet moyen s'y allonge de 4 minutes. Les agents qui habitent à l'ouest de 
 [−6,6 %]{.valeur}
 
 ::: {.texte}
-de kilomètres parcourus en un an si le regroupement se fait à Castelnau-le-Lez **et** que 60 % des agents télétravaillent un jour de plus par semaine.
+de kilomètres en un an à Castelnau-le-Lez, si 60 % des agents télétravaillent un jour de plus par semaine.
 
-[Par rapport aux trajets actuels des mêmes 550 agents vers leurs deux sites. Sans ce jour de télétravail, les kilomètres augmentent de 9,4 % à Castelnau-le-Lez.]{.precision}
+[Par rapport aux trajets actuels. Sans ce jour de plus, les kilomètres augmentent de 9,4 %.]{.precision}
 :::
 :::
 
@@ -100,7 +100,7 @@ de kilomètres parcourus en un an si le regroupement se fait à Castelnau-le-Lez
 
 {{< include ../../livrables/site/impact_kilometres.html >}}
 
-[Lecture : à Saint-Jean-de-Védas, les kilomètres parcourus augmentent de 32,4 % sans télétravail supplémentaire, et de 13,1 % avec un jour de plus pour 60 % des agents. Calcul de l'application : jours sur site × distance aller-retour, 205 jours travaillés.]{.source}
+[Calcul de l'application : distance aller-retour × jours sur site.]{.source}
 :::
 :::
 
@@ -108,13 +108,13 @@ de kilomètres parcourus en un an si le regroupement se fait à Castelnau-le-Lez
 ::: {.bloc}
 ### Ce que l'étude permet de décider
 
-Écarter Clermont-l'Hérault, puis départager Castelnau-le-Lez et Saint-Jean-de-Védas sur d'autres critères : coût du bâtiment, desserte, accueil du public. Un jour de télétravail de plus compense la hausse des kilomètres à Castelnau-le-Lez, pas à Saint-Jean-de-Védas.
+Écarter Clermont-l'Hérault. Départager ensuite Castelnau-le-Lez et Saint-Jean-de-Védas sur le coût du bâtiment, la desserte et l'accueil du public.
 :::
 
 ::: {.bloc .limite}
 ### Limite
 
-Les trajets sont calculés en voiture, sans embouteillages, depuis le centre de la commune. Ils sous-estiment les heures de pointe et ignorent les transports en commun.
+Les trajets sont calculés en voiture, sans embouteillages. Ils ignorent les transports en commun.
 :::
 :::
 
@@ -124,14 +124,14 @@ Les trajets sont calculés en voiture, sans embouteillages, depuis le centre de 
 ::: {.column-screen .bande .bande-vert application="impact"}
 ::: {.conteneur .application}
 ::: {.image .cadre}
-![](../visuels/streamlit_impact.webp){fig-alt="Application d'étude d'impact : paramètres du scénario à gauche, tableau des effets, carte et répartition des écarts."}
+![](../visuels/streamlit_tableau.webp){fig-alt="Tableau des effets dans l'application : 550 agents, trajet moyen, kilomètres, émissions et coût annuel, avec l'écart pour chaque indicateur."}
 :::
 
 ::: {.texte}
 ## À essayer dans l'application
 
 1. Choisir Clermont-l'Hérault comme site d'accueil : la carte vire au prune.
-2. Ajouter un jour de télétravail : les kilomètres et les émissions baissent aussitôt.
+2. Ajouter un jour de télétravail : les kilomètres baissent aussitôt.
 
 ::: {.boutons}
 [Ouvrir l'application](#application){.bouton .bouton-grand}
@@ -150,6 +150,6 @@ Les trajets sont calculés en voiture, sans embouteillages, depuis le centre de 
 [Code de l'application](https://github.com/MuhammadSAMBE/observatoire-rh/tree/main/apps/streamlit_impact){.bouton .bouton-second}
 :::
 
-[L'onglet « Trajet et absentéisme » de l'application mesure un lien introduit dans la simulation : il montre la méthode, pas un fait observé.]{.mention}
+[L'onglet « Trajet et absentéisme » repose sur un lien introduit dans la simulation.]{.mention}
 :::
 :::

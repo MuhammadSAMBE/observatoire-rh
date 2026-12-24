@@ -55,3 +55,31 @@ def effets(c: pd.DataFrame, p: Parametres) -> dict[str, float]:
         "cout_apres": km_apres * p.part_voiture * p.cout_km,
         "heures_supplementaires": (c.agents * c.ecart_min.clip(lower=0) * 2 * jours_apres).sum() / 60,
     }
+
+
+SEUIL_COMMUNE = 5      # communes de moins de 5 agents non représentées sur la carte
+SEUIL_ALLONGE = 15     # minutes : au-delà, le trajet est dit fortement allongé
+
+# classes de la carte, dans l'ordre de la légende : (clé, libellé)
+CLASSES_CARTE = [
+    ("allonge", "Trajet allongé de plus de 15 min"),
+    ("modere", "Trajet allongé de 15 min au plus"),
+    ("raccourci", "Trajet raccourci ou inchangé"),
+]
+
+
+def classe_ecart(ecart: float) -> str:
+    """Classe de la carte selon l'écart moyen de trajet de la commune, en minutes."""
+    if ecart > SEUIL_ALLONGE:
+        return "allonge"
+    return "raccourci" if ecart <= 0 else "modere"
+
+
+def par_commune(c: pd.DataFrame, communes: pd.DataFrame) -> pd.DataFrame:
+    """Agents et écart moyen de trajet par commune de résidence, communes d'au moins SEUIL_COMMUNE agents."""
+    g = c.assign(pondere=c.agents * c.ecart_min).groupby("code_commune")[["agents", "pondere"]].sum().reset_index()
+    g["ecart"] = g.pondere / g.agents
+    g = g.drop(columns="pondere").merge(communes, on="code_commune")
+    g = g[g.agents >= SEUIL_COMMUNE].copy()
+    g["classe"] = g.ecart.map(classe_ecart)
+    return g

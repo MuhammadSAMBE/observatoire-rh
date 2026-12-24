@@ -8,9 +8,9 @@ page-layout: full
 ::: {.conteneur .entete-page}
 # Deux applications à manipuler
 
-[Choisir un site d'accueil, régler le télétravail ou le taux de remplacement des départs, et voir les chiffres changer.]{.chapo}
+[Choisir un site d'accueil, régler le télétravail ou les remplacements, et voir les chiffres changer.]{.chapo}
 
-[Les applications lisent uniquement des fichiers agrégés, sans aucune cellule de moins de 5 agents. Département fictif, données RH simulées.]{.mention}
+[Fichiers agrégés seulement. Département fictif, données RH simulées.]{.mention}
 :::
 :::
 
@@ -19,17 +19,23 @@ page-layout: full
 
 ::: {.application}
 ::: {.image .cadre}
-![](visuels/streamlit_impact.webp){fig-alt="Application d'étude d'impact : paramètres du scénario à gauche, tableau des effets, carte et répartition des écarts."}
+::: {.d-none .d-sm-block}
+![](visuels/streamlit_carte_castelnau.webp){fig-alt="Carte de l'application d'étude d'impact pour un regroupement à Castelnau-le-Lez : communes de résidence en gris ou vert d'eau, sites en carrés nommés, légende complète."}
+:::
+
+::: {.d-sm-none}
+![](visuels/streamlit_carte_castelnau_etroit.webp){fig-alt="Carte de l'application d'étude d'impact pour un regroupement à Castelnau-le-Lez : communes de résidence en gris ou vert d'eau, sites en carrés nommés, légende complète."}
+:::
 :::
 
 ::: {.texte}
 ## Étude d'impact : quel site pour 550 agents ?
 
-Quatre sites candidats pour regrouper deux maisons des solidarités. L'application chiffre le temps de trajet, les kilomètres, les émissions et l'effet du télétravail.
+Quatre sites candidats pour regrouper deux maisons des solidarités : trajets, kilomètres, émissions.
 
 ::: {application="impact"}
 1. Choisir Clermont-l'Hérault comme site d'accueil : la carte vire au prune.
-2. Ajouter un jour de télétravail : les kilomètres et les émissions baissent aussitôt.
+2. Ajouter un jour de télétravail : les kilomètres baissent aussitôt.
 
 ::: {.boutons}
 [Ouvrir l'application](#application){.bouton .bouton-grand}
@@ -44,17 +50,23 @@ Quatre sites candidats pour regrouper deux maisons des solidarités. L'applicati
 
 ::: {.application .inverse}
 ::: {.image .cadre}
-![](visuels/shiny_prospective.webp){fig-alt="Application de prospective : curseurs des hypothèses à gauche, tableau des départs attendus et barres des départs par année et par catégorie."}
+::: {.d-none .d-sm-block}
+![](visuels/shiny_pyramide_10_ans.webp){fig-alt="Pyramide des âges de l'application de prospective, réglée sur « Dans 10 ans » : agents encore en poste en couleur, agents actuels en gris."}
+:::
+
+::: {.d-sm-none}
+![](visuels/shiny_pyramide_10_ans_etroit.webp){fig-alt="Pyramide des âges de l'application de prospective, réglée sur « Dans 10 ans » : agents encore en poste en couleur, agents actuels en gris."}
+:::
 :::
 
 ::: {.texte}
 ## Prospective : départs et masse salariale
 
-Les départs à la retraite sur dix ans, la pyramide des âges et le coût de l'emploi permanent. Six curseurs règlent les hypothèses.
+Départs à la retraite, pyramide des âges et coût du personnel sur dix ans, réglables par six curseurs.
 
 ::: {application="prospective"}
-1. Dans l'onglet Pyramide des âges, choisir « Dans 10 ans » : le vide en bas de la pyramide montre ce que les recrutements devront combler.
-2. Baisser le taux de remplacement des départs à 80 % : l'onglet Masse salariale fait apparaître l'effet des départs non remplacés.
+1. Onglet Pyramide des âges, choisir « Dans 10 ans » : le bas de la pyramide montre ce que les recrutements devront combler.
+2. Baisser le taux de remplacement à 80 % : l'onglet Masse salariale montre l'effet des départs non remplacés.
 
 ::: {.boutons}
 [Ouvrir l'application](#application){.bouton .bouton-grand}
@@ -75,7 +87,7 @@ Les départs à la retraite sur dix ans, la pyramide des âges et le coût de l'
 ::: {.texte}
 ## Le tableau de bord Metabase
 
-Il tourne en local, relié à la base : sa page le montre en captures.
+Il tourne sur un serveur local, présenté en images.
 :::
 
 ::: {.boutons}

@@ -64,14 +64,15 @@ def figure_evolution(resume: dict, chemin: Path) -> None:
     plt.close(fig)
 
 
-def figure_directions(resume: dict, chemin: Path) -> None:
+def figure_directions(resume: dict, chemin: Path, etroit: bool = False) -> None:
+    """Taux par direction ; `etroit` : version en hauteur pour les petits écrans du site."""
     appliquer_style()
     d = pd.DataFrame(resume["axes"]["direction"]).sort_values("taux_absenteisme")
     d["libelle"] = d.modalite.str.replace("Direction de l'", "", regex=False).str.replace("Direction de la ", "", regex=False) \
         .str.replace("Direction des ", "", regex=False).str.replace("Direction du ", "", regex=False) \
         .str.replace("Direction générale des services", "Direction générale", regex=False).str.capitalize()
     moyenne = resume["indicateurs"]["taux_absenteisme"]
-    fig, ax = plt.subplots(figsize=(7.2, 3.3))
+    fig, ax = plt.subplots(figsize=(3.6, 5.4) if etroit else (7.2, 3.3))
     couleurs = [PRUNE if t > moyenne * 1.1 else VERT_EAU for t in d.taux_absenteisme]
     ax.barh(d.libelle, 100 * d.taux_absenteisme, color=couleurs, height=0.65)
     ax.axvline(100 * moyenne, color=GRIS_FONCE, lw=0.9, ls=(0, (3, 2)))
@@ -83,8 +84,8 @@ def figure_directions(resume: dict, chemin: Path) -> None:
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f} %")
     ax.tick_params(axis="y", labelsize=8)
     ax.legend(handles=[Patch(color=PRUNE, label="plus de 10 % au-dessus de la moyenne"),
-                       Patch(color=VERT_EAU, label="autres directions")], loc="upper left", bbox_to_anchor=(0, -0.09),
-              ncol=2, fontsize=7.5)
+                       Patch(color=VERT_EAU, label="autres directions")], loc="upper left", bbox_to_anchor=(-0.5 if etroit else 0, -0.05 if etroit else -0.09),
+              ncol=1 if etroit else 2, fontsize=7.5)
     fig.savefig(chemin)
     plt.close(fig)
 

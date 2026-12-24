@@ -44,9 +44,27 @@ def chiffres() -> dict:
     }
 
 
-def figure_departs(p: dict, chemin: Path) -> None:
+def figure_departs(p: dict, chemin: Path, etroit: bool = False) -> None:
+    """Départs par année et par catégorie ; `etroit` : barres horizontales pour les petits écrans du site."""
     appliquer_style()
     d = p["departs"].pivot_table(index="annee", columns="categorie", values="departs").fillna(0)
+    if etroit:
+        fig, ax = plt.subplots(figsize=(3.6, 4.4))
+        gauche = None
+        for cat, couleur in zip(["A", "B", "C"], SERIES):
+            ax.barh(d.index, d[cat], left=gauche, color=couleur, height=0.7, label=f"Catégorie {cat}")
+            gauche = d[cat] if gauche is None else gauche + d[cat]
+        for y, total in zip(d.index, d.sum(axis=1)):
+            ax.text(total + 3, y, nombre(total), va="center", fontsize=8, color=GRIS_FONCE)
+        ax.set_yticks(d.index)
+        ax.invert_yaxis()
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x")
+        ax.set_xlim(0, d.sum(axis=1).max() * 1.15)
+        ax.legend(loc="upper left", bbox_to_anchor=(-0.18, -0.07), ncol=3, fontsize=7.5, handlelength=1, columnspacing=0.8)
+        fig.savefig(chemin)
+        plt.close(fig)
+        return
     fig, ax = plt.subplots(figsize=(7.2, 2.2))
     bas = None
     for cat, couleur in zip(["A", "B", "C"], SERIES):

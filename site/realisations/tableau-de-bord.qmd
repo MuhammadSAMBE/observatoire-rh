@@ -8,9 +8,7 @@ page-layout: full
 ::: {.conteneur .entete-page}
 # Neuf indicateurs clés, chacun comparé à l'année précédente
 
-[Un tableau de bord Metabase filtrable par mois et par direction, créé entièrement par programme. Il tourne en local : cette page le montre en captures.]{.chapo}
-
-[Tableau de bord, Metabase. Département fictif, données RH simulées.]{.mention}
+[Un tableau de bord Metabase, filtrable par mois et par direction, présenté ici en images.]{.chapo}
 :::
 ::: {.conteneur}
 ::: {.filet}
@@ -24,20 +22,20 @@ page-layout: full
 ::: {.partie .etroit}
 ## Contexte
 
-Les directions veulent suivre leurs effectifs et leur absentéisme sans attendre le bilan trimestriel. Elles ne doivent accéder qu'à des chiffres agrégés.
+Les directions veulent suivre leurs effectifs et leur absentéisme entre deux bilans. Elles ne voient que des chiffres agrégés.
 :::
 
 ::: {.partie}
 ## Méthode et outils
 
 <ol class="etapes">
-<li><strong>Script</strong><span>Un programme appelle l'API de Metabase : connexion, 26 questions, mise en page</span></li>
-<li><strong>Diffusion</strong><span>Indicateurs lus dans une vue de diffusion, valeurs sous 5 agents masquées</span></li>
-<li><strong>Comparaison</strong><span>Écart sur un an calculé en SQL, en points pour les taux</span></li>
-<li><strong>Filtres</strong><span>Mois de référence et direction, appliqués à toute la page</span></li>
+<li><strong>Script</strong><span>26 questions créées par programme</span></li>
+<li><strong>Diffusion</strong><span>Valeurs sous 5 agents masquées</span></li>
+<li><strong>Comparaison</strong><span>Écart sur un an calculé en SQL</span></li>
+<li><strong>Filtres</strong><span>Mois et direction, pour toute la page</span></li>
 </ol>
 
-[Outils : Metabase et son API, SQL, PostgreSQL, Python, Docker.]{.outils}
+[Outils : Metabase, SQL, PostgreSQL, Python.]{.outils}
 
 <details class="detail">
 <summary>Méthode détaillée</summary>
@@ -54,52 +52,70 @@ Les indicateurs clés viennent d'une vue de diffusion ; les graphiques interroge
 
 ::: {.galerie}
 ::: {.large}
-[En septembre 2026, l'absentéisme sur douze mois atteint 8,4 %, soit 0,3 point de plus qu'un an plus tôt]{.titre-visuel}
+[Septembre 2026 : 8,4 % d'absentéisme sur douze mois, 0,3 point de plus en un an]{.titre-visuel}
 
-::: {.image .cadre}
-![](../visuels/metabase_indicateurs.webp){group="metabase" fig-alt="Indicateurs clés du tableau de bord pour l'ensemble de la collectivité en septembre 2026 : 5 568 agents, 8,4 % d'absentéisme, 18,0 M€ de coût direct, 253,1 M€ de masse salariale, chacun avec son écart sur un an."}
-:::
-:::
-
-::: {.bloc}
-[Filtré sur la direction des routes en décembre 2025 : 687 agents et 10,0 % d'absentéisme]{.titre-visuel}
-
-::: {.image .cadre}
-![](../visuels/metabase_routes.webp){group="metabase" fig-alt="Le même tableau de bord filtré sur la direction des routes en décembre 2025 : 687 agents, 10,0 % d'absentéisme, 2,6 M€ de coût direct."}
-:::
+::: {.image}
+::: {.d-none .d-sm-block}
+![](../visuels/metabase_indicateurs.webp){group="metabase" fig-alt="Trois indicateurs clés en septembre 2026 : 8,4 % d'absentéisme sur 12 mois, 5,3 % pour maladie ordinaire, 18,0 M€ de coût direct, avec leur écart sur un an."}
 :::
 
-::: {.bloc}
-[L'éducation et les collèges, puis les routes, ont les taux les plus élevés sur douze mois]{.titre-visuel}
-
-::: {.image .cadre}
-![](../visuels/metabase_directions.webp){group="metabase" fig-alt="Graphiques du tableau de bord : taux d'absentéisme par direction sur 12 mois et les 12 mois précédents, jours d'absence par motif, agents par âge et par sexe."}
+::: {.d-sm-none}
+![](../visuels/metabase_indicateurs_etroit.webp){group="metabase-etroit" fig-alt="Trois indicateurs clés en septembre 2026 : 8,4 % d'absentéisme sur 12 mois, 5,3 % pour maladie ordinaire, 18,0 M€ de coût direct, avec leur écart sur un an."}
+:::
 :::
 :::
 
 ::: {.large}
+[Direction des routes, décembre 2025 : 10,0 %, 0,1 point de moins en un an]{.titre-visuel}
+
+::: {.image}
+::: {.d-none .d-sm-block}
+![](../visuels/metabase_routes.webp){group="metabase" fig-alt="Les mêmes indicateurs filtrés sur la direction des routes en décembre 2025 : 10,0 % d'absentéisme, 5,6 % pour maladie ordinaire, 2,6 M€ de coût direct."}
+:::
+
+::: {.d-sm-none}
+![](../visuels/metabase_routes_etroit.webp){group="metabase-etroit" fig-alt="Les mêmes indicateurs filtrés sur la direction des routes en décembre 2025 : 10,0 % d'absentéisme, 5,6 % pour maladie ordinaire, 2,6 M€ de coût direct."}
+:::
+:::
+:::
+
+::: {.bloc}
+[Éducation et routes ont les taux les plus élevés (huit premières directions)]{.titre-visuel}
+
+::: {.image .cadre}
+::: {.d-none .d-sm-block}
+![](../visuels/metabase_directions.webp){group="metabase" fig-alt="Graphique du tableau de bord : taux d'absentéisme des huit directions aux taux les plus élevés, sur 12 mois et sur les 12 mois précédents."}
+:::
+
+::: {.d-sm-none}
+![](../visuels/metabase_directions_etroit.webp){group="metabase-etroit" fig-alt="Graphique du tableau de bord : taux d'absentéisme des huit directions aux taux les plus élevés, sur 12 mois et sur les 12 mois précédents."}
+:::
+:::
+:::
+
+::: {.bloc}
 [La métropole loge 2 758 agents, les Hauts cantons 91]{.titre-visuel}
 
 ::: {.image .cadre}
-![](../visuels/metabase_cartes.webp){group="metabase" fig-alt="Deux cartes du tableau de bord : absentéisme des sites sur 12 mois, et agents permanents par territoire de résidence en aplats de prune."}
+![](../visuels/metabase_territoires.webp){group="metabase" fig-alt="Carte du tableau de bord : agents permanents par territoire de résidence, en cinq aplats de prune, de 91 à 2 758 agents."}
 :::
 :::
 :::
 
-[Source : captures du tableau de bord local, données simulées. Cliquer sur une image pour l'agrandir.]{.source}
+[Source : tableau de bord local, données simulées. Cliquer pour agrandir.]{.source}
 :::
 
 ::: {.partie .decision}
 ::: {.bloc}
 ### Ce que le tableau de bord permet de décider
 
-Chaque direction peut préparer son dialogue de gestion avec les mêmes chiffres que le bilan : même infocentre, mêmes définitions. L'écart sur un an est déjà calculé sous chaque indicateur.
+Chaque direction prépare son dialogue de gestion avec les chiffres du bilan.
 :::
 
 ::: {.bloc .limite}
 ### Limite
 
-Le tableau de bord n'est pas publié en ligne : il demande un serveur Metabase relié à la base. Il est présenté ici par des captures.
+Le tableau de bord n'est pas en ligne : il demande un serveur relié à la base.
 :::
 :::
 
