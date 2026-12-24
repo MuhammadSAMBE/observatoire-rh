@@ -4,7 +4,7 @@ UV := uv run
 DBT := cd dbt && set -a && source ../.env && set +a && uv run dbt
 PY := $(UV) python -m observatoire
 
-.PHONY: aide installer charte base trajets donnees infocentre bilans notes tableau-de-bord territoire etudes site tests controle shiny streamlit bilan-trimestriel publier-base tout arreter
+.PHONY: aide installer charte base trajets donnees infocentre bilans notes tableau-de-bord territoire etudes site tests controle shiny manifeste streamlit bilan-trimestriel publier-base tout arreter
 
 aide:
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-18s %s\n", $$1, $$2}'
@@ -58,8 +58,11 @@ controle: ## Contrôler la typographie et le vocabulaire de tous les fichiers r�
 shiny: ## Lancer l'application de prospective (R Shiny) sur http://127.0.0.1:8502
 	cd apps/shiny_prospective && Rscript -e 'shiny::runApp(".", port = 8502, launch.browser = TRUE)'
 
-streamlit: ## Lancer l'étude d'impact (Streamlit) sur http://localhost:8501
-	cd apps/streamlit_impact && $(UV) streamlit run app.py
+manifeste: ## Écrire apps/shiny_prospective/manifest.json pour Posit Connect Cloud, après toute modification de l'application
+	cd apps/shiny_prospective && Rscript -e 'rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")'
+
+streamlit: ## Lancer l'étude d'impact (Streamlit) sur http://localhost:8501, depuis la racine comme sur Community Cloud
+	$(UV) streamlit run apps/streamlit_impact/app.py
 
 bilan-trimestriel: donnees infocentre bilans notes tests ## Produire le bilan trimestriel (voir le guide de passation)
 

@@ -27,7 +27,7 @@ Ordre de traitement : livrables prioritaires 1, 3, 4, 5, 6, 10, 12, 14, puis 2, 
 | 8 | Portfolio Quarto, préparation du déploiement, DEPLOIEMENT.md | Toutes | `quarto render` sans erreur, workflow GitHub Pages |
 | 9 | Veille (1 page, sources réelles) | Champ de veille | PDF d'une page |
 | 10 | Diagnostic organisationnel | Diagnostics organisationnels | Note et graphiques par direction et site |
-| 11 | Étude prospective R Shiny | Études prospectives | Application lancée en local, prête pour shinyapps.io |
+| 11 | Étude prospective R Shiny | Études prospectives | Application lancée en local, prête pour Posit Connect Cloud |
 | 12 | Étude d'impact Streamlit (télétravail, déménagement, trajets) | Études d'impact, projets transversaux | Application lancée en local, temps OSRM précalculés |
 | 13 | Confidentialité : pseudonymisation, secret statistique, note RGPD | Sens de la confidentialité | Tests pytest sur le secret statistique |
 | 14 | Guide de passation | Renfort de l'autre analyste | Guide pas à pas testé en suivant les commandes |

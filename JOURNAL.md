@@ -125,3 +125,16 @@ Reprise en cas d'interruption : lire la dernière entrée, puis la colonne « Cr
 - Corrections relevées en reprenant le contenu : schéma d'architecture remis dans l'ordre du code (pseudonymisation avant contrôle) ; chiffres dbt mis à jour d'après la dernière compilation du 20/12/2026 (35 modèles, 73 tests, à confirmer par `dbt build` avant publication) ; la fiche de demande d'étude fait 2 pages.
 - Visuels ajoutés par `outils/visuels_site.py` : figures des notes en WebP, trois vues des captures Metabase, vignettes de la première page des documents. Schémas Mermaid colorés depuis la charte (variables SCSS de Quarto).
 - Contrôles : liens internes et textes alternatifs complets, aucun débordement sur ordinateur ni sur téléphone, 0 alerte au contrôle de rédaction, boutons des applications vérifiés avec des adresses d'essai puis remis à vide. Texte visible : 3 137 mots sur 10 pages, contre 3 123 sur les 9 pages publiées.
+
+## 24/12/2026
+
+### Étape 23 : préparation du déploiement des applications, branche `refonte-site` (en cours)
+
+- Documentation officielle relue le 24/12/2026 pour Streamlit Community Cloud et Posit Connect Cloud ; `DEPLOIEMENT.md` réécrit en conséquence (Posit Connect Cloud remplace shinyapps.io).
+- Streamlit : la plateforme lance l'application depuis la racine du dépôt, le thème passe donc de `apps/streamlit_impact/.streamlit/config.toml` à `.streamlit/config.toml` à la racine, toujours produit par `observatoire.charte`. `make streamlit` lance aussi depuis la racine. Dépendances figées en `==` dans `requirements.txt` (Streamlit 1.68.0). Titres en Public Sans servie depuis `static/` ; le texte garde la Source Sans intégrée à Streamlit.
+- Noms de sites coupés dans le choix des sites : les étiquettes passent à la ligne au lieu d'être tronquées et portent l'effectif (« Maison des solidarités Montpellier Nord, 250 agents »), ce qui distingue les deux maisons des solidarités.
+- Shiny : polices hébergées dans `www/polices/` (Source Sans 3 et Public Sans, plus d'appel à Google Fonts), titres et nom de l'application en Public Sans comme sur le site. `manifest.json` produit par `make manifeste` (R 4.5.2, 41 paquets CRAN).
+- `tests/test_deploiement.py` : le manifeste correspond aux fichiers de l'application, les dépendances Python sont figées, aucune application n'accède à la base ni ne contient de secret. `tests/test_charte.py` vérifie que les polices copiées dans les applications sont à jour.
+- Test en environnement propre, à partir des seuls fichiers suivis par git : Streamlit dans un environnement Python 3.12 neuf installé depuis `requirements.txt`, Shiny avec une bibliothèque R séparée aux versions du manifeste (la bibliothèque système restait visible). Les deux démarrent sans erreur et affichent les mêmes valeurs (550 agents, 32,4 % ; 740 et 1 640 départs).
+- `docs/methodologie.md` : 73 tests dbt (dernière compilation, à confirmer par `dbt build`) et 57 tests pytest.
+- Reste avant publication : `dbt build` et les 12 tests qui demandent la base (Docker arrêté), puis déploiement des deux applications et report des adresses dans `site/_applications.yml`.

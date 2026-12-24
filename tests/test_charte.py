@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from observatoire.charte import CHARTE, COULEURS, DEGRADE, contraste, fichiers_derives, luminance
+from observatoire.charte import CHARTE, COULEURS, DEGRADE, contraste, fichiers_derives, luminance, polices_applications
 from observatoire.config import RACINE
 
 HEXA = re.compile(r"#[0-9A-Fa-f]{6}\b")
@@ -38,6 +38,12 @@ def test_fichiers_derives_a_jour():
     for chemin, contenu in fichiers_derives().items():
         assert chemin.exists(), f"{chemin} absent : lancer python -m observatoire.charte"
         assert chemin.read_text(encoding="utf-8") == contenu, f"{chemin} périmé : lancer python -m observatoire.charte"
+
+
+def test_polices_des_applications_a_jour():
+    # les applications servent les mêmes fichiers de police que le site
+    for cible, source in polices_applications().items():
+        assert cible.exists() and cible.read_bytes() == source.read_bytes(), f"{cible} périmé : lancer python -m observatoire.charte"
 
 
 def test_aucune_couleur_recopiee():

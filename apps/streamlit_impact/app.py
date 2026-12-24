@@ -22,6 +22,11 @@ st.set_page_config(page_title="Étude d'impact, sites et trajets", layout="wide"
 st.markdown(f"""<style>
 h1, h2, h3, [data-testid="stHeading"] h1, [data-testid="stHeading"] h2, [data-testid="stHeading"] h3
   {{ color: {PRUNE} !important; font-weight: 600 !important; }}
+h1, [data-testid="stHeading"] h1 {{ font-weight: 700 !important; letter-spacing: -0.02em; }}
+/* noms de sites entiers dans le choix des sites regroupés, sur deux lignes si besoin */
+[data-testid="stMultiSelectTagsContainer"] span {{ white-space: normal !important; overflow: visible !important;
+  text-overflow: clip !important; height: auto !important; line-height: 1.25; }}
+[data-testid="stMultiSelectTagsContainer"] > span > span {{ padding-top: 3px; padding-bottom: 3px; }}
 [data-testid="stTable"] thead th {{ background: {COULEURS["vert_eau_clair"]} !important; color: {TEXTE}; font-weight: 600; }}
 [data-testid="stTable"] tbody th {{ background: {COULEURS["blanc"]} !important; font-weight: 400; }}
 </style>""", unsafe_allow_html=True)
@@ -56,7 +61,7 @@ with st.sidebar:
     choix_origine = actifs[actifs.type_site.isin(["solidarites", "siege", "culture", "environnement", "routes"])]
     origine = st.multiselect(
         "Sites regroupés", choix_origine.code_site,
-        default=["S02", "S03"], format_func=lambda c: f"{libelles[c]} ({nombre(effectif_site.get(c, 0))} agents)")
+        default=["S02", "S03"], format_func=lambda c: f"{libelles[c]}, {nombre(effectif_site.get(c, 0))} agents")
     candidats = sites[sites.type_site == "candidat"].code_site.tolist() + actifs.code_site.tolist()
     accueil = st.selectbox("Site d'accueil", candidats, format_func=lambda c: libelles[c])
     st.header("Télétravail")

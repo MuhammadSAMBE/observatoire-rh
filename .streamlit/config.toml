@@ -5,7 +5,17 @@ primaryColor = "#A0245E"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F2F2F2"
 textColor = "#262626"
-font = "sans serif"
+font = "sans-serif"
+headingFont = "Public Sans"
+
+[[theme.fontFaces]]
+family = "Public Sans"
+url = "app/static/PublicSans-Titre.woff2"
+weight = "600 700"
+style = "normal"
+
+[server]
+enableStaticServing = true
 
 [client]
 toolbarMode = "minimal"

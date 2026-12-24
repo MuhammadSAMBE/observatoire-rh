@@ -29,14 +29,26 @@ theme_charte <- function() {
           legend.position = "top", legend.justification = "left", axis.title = element_text(colour = GRIS_FONCE))
 }
 
+# polices de la charte, servies par l'application depuis www/polices/ (copiées par `python -m observatoire.charte`) ;
+# déclarées dans la page avec des chemins relatifs, valables quel que soit le dossier où l'application est servie
+face <- function(famille, fichier, poids, style = "normal")
+  sprintf("@font-face { font-family: '%s'; src: url('polices/%s') format('woff2'); font-weight: %s; font-style: %s; font-display: swap; }",
+          famille, fichier, poids, style)
+polices <- tags$head(tags$style(HTML(paste(
+  face(charte$police, "SourceSans3-Regular.ttf.woff2", "400"), face(charte$police, "SourceSans3-It.ttf.woff2", "400", "italic"),
+  face(charte$police, "SourceSans3-Semibold.ttf.woff2", "600 700"),
+  face(charte$police_titre, paste0(gsub(" ", "", charte$police_titre), "-Titre.woff2"), "600 700")))))
+
 theme <- bs_theme(version = 5, primary = PRUNE, secondary = GRIS_FONCE, bg = COUL$blanc, fg = TEXTE,
-                  base_font = font_collection(font_google(charte$police, local = FALSE), "Arial", "sans-serif"),
+                  base_font = font_collection(charte$police, "Arial", "sans-serif"),
+                  heading_font = font_collection(charte$police_titre, "Arial", "sans-serif"), "headings-font-weight" = 600,
                   "navbar-bg" = COUL$blanc, "card-border-color" = GRIS_CLAIR, "card-cap-bg" = COUL$blanc,
                   "border-radius" = "2px", "headings-color" = PRUNE, "card-box-shadow" = "none") |>
-  bs_add_rules(sprintf(".chiffres { width: auto !important; min-width: 460px; max-width: 640px; } .shiny-table thead th { background: %s; }
+  bs_add_rules(sprintf(".navbar-brand { font-family: $headings-font-family; font-weight: 700; color: %s !important; }
+                        .chiffres { width: auto !important; min-width: 460px; max-width: 640px; } .shiny-table thead th { background: %s; }
                         .chiffres th { background: %s; font-weight: 600; } .chiffres td, .chiffres th { border: 1px solid %s; padding: 4px 8px; }
                         .chiffres td.valeur { text-align: right; font-variant-numeric: tabular-nums; } .source { color: %s; font-size: .85rem; }",
-                       COUL$vert_eau_clair, COUL$vert_eau_clair, GRIS_CLAIR, GRIS_FONCE))
+                       PRUNE, COUL$vert_eau_clair, COUL$vert_eau_clair, GRIS_CLAIR, GRIS_FONCE))
 
 # chiffres clés : un tableau simple plutôt que des tuiles
 chiffres <- function(titre, lignes) card(
@@ -50,6 +62,7 @@ chiffres <- function(titre, lignes) card(
 ui <- page_navbar(
   title = "Prospective RH : départs et masse salariale",
   theme = theme,
+  header = polices,
   fillable = FALSE,
   sidebar = sidebar(
     width = 320,

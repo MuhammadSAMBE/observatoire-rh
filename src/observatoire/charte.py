@@ -126,10 +126,26 @@ def _scss_site() -> str:
             f'$fichier-police-titre: "{POLICE_TITRE.replace(" ", "")}-Titre.woff2";\n')
 
 
+# Polices web des applications : mêmes fichiers que le site (charte/polices/web/), copiés à côté de chaque application
+POLICES_WEB = POLICES / "web"
+FICHIER_POLICE_TITRE = f"{POLICE_TITRE.replace(' ', '')}-Titre.woff2"
+FACES_TEXTE = [("SourceSans3-Regular.ttf.woff2", "400", "normal"), ("SourceSans3-It.ttf.woff2", "400", "italic"),
+               ("SourceSans3-Semibold.ttf.woff2", "600 700", "normal")]
+LICENCES_POLICES = ["OFL-SourceSans3.txt", f"OFL-{POLICE_TITRE.replace(' ', '')}.txt"]
+
+
 def _config_streamlit() -> str:
+    """Configuration de l'étude d'impact, à la racine du dépôt : Streamlit Community Cloud lance l'application depuis la
+    racine et y lit .streamlit/config.toml. Le texte garde la police Source Sans intégrée à Streamlit (même caractère
+    qu'Adobe Source Sans 3, dont le nom, terminé par un chiffre, n'est pas mis entre guillemets par Streamlit) ;
+    la police de titre est servie depuis apps/streamlit_impact/static/."""
+    faces = [(FICHIER_POLICE_TITRE, POLICE_TITRE, "600 700", "normal")]
+    declarations = "".join(f'\n[[theme.fontFaces]]\nfamily = "{famille}"\nurl = "app/static/{fichier}"\nweight = "{poids}"\n'
+                           f'style = "{style}"\n' for fichier, famille, poids, style in faces)
     return (f"# {AVERTISSEMENT}\n[theme]\nbase = \"light\"\nprimaryColor = \"{PRUNE}\"\nbackgroundColor = \"{BLANC}\"\n"
-            f"secondaryBackgroundColor = \"{FOND}\"\ntextColor = \"{TEXTE}\"\nfont = \"sans serif\"\n\n"
-            "[client]\ntoolbarMode = \"minimal\"\n\n[browser]\ngatherUsageStats = false\n")
+            f"secondaryBackgroundColor = \"{FOND}\"\ntextColor = \"{TEXTE}\"\nfont = \"sans-serif\"\n"
+            f"headingFont = \"{POLICE_TITRE}\"\n{declarations}\n"
+            "[server]\nenableStaticServing = true\n\n[client]\ntoolbarMode = \"minimal\"\n\n[browser]\ngatherUsageStats = false\n")
 
 
 def _json_applications() -> str:
@@ -142,10 +158,19 @@ def _json_applications() -> str:
 def fichiers_derives() -> dict[Path, str]:
     return {
         RACINE / "site" / "couleurs.scss": _scss_site(),
-        RACINE / "apps" / "streamlit_impact" / ".streamlit" / "config.toml": _config_streamlit(),
+        RACINE / ".streamlit" / "config.toml": _config_streamlit(),
         RACINE / "apps" / "streamlit_impact" / "donnees" / "charte.json": _json_applications(),
         RACINE / "apps" / "shiny_prospective" / "donnees" / "charte.json": _json_applications(),
     }
+
+
+def polices_applications() -> dict[Path, Path]:
+    """Copies des polices web (et de leurs licences) servies par les applications : cible -> source."""
+    shiny = [f for f, _, _ in FACES_TEXTE] + [FICHIER_POLICE_TITRE] + LICENCES_POLICES
+    streamlit = [FICHIER_POLICE_TITRE, LICENCES_POLICES[1]]
+    copies = {RACINE / "apps" / "shiny_prospective" / "www" / "polices" / f: POLICES_WEB / f for f in shiny}
+    copies.update({RACINE / "apps" / "streamlit_impact" / "static" / f: POLICES_WEB / f for f in streamlit})
+    return copies
 
 
 def ecrire_derives() -> list[Path]:
@@ -154,6 +179,10 @@ def ecrire_derives() -> list[Path]:
         chemin.parent.mkdir(parents=True, exist_ok=True)
         chemin.write_text(contenu, encoding="utf-8")
         ecrits.append(chemin)
+    for cible, source in polices_applications().items():
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_bytes(source.read_bytes())
+        ecrits.append(cible)
     return ecrits
 
 
