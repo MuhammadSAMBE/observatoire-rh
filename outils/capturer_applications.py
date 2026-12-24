@@ -1,7 +1,8 @@
 """Captures des applications Shiny et Streamlit pour le portfolio : un élément lisible par image.
 
 Lancer d'abord les applications (`make shiny` et `make streamlit`), puis :
-    uv run python outils/capturer_applications.py
+    uv run python outils/capturer_applications.py            (les deux applications)
+    uv run python outils/capturer_applications.py streamlit  (une seule : shiny ou streamlit)
 
 Les captures vont dans livrables/captures/ ; outils/visuels_site.py en tire les versions WebP du site.
 """
@@ -130,8 +131,12 @@ def shiny(navigateur) -> list[Path]:
 
 
 if __name__ == "__main__":
+    import sys
+
+    choix = sys.argv[1:] or ["shiny", "streamlit"]
     with sync_playwright() as p:
         navigateur = p.chromium.launch()
-        for chemin in shiny(navigateur) + streamlit(navigateur):
-            print(chemin)
+        for application in choix:
+            for chemin in {"shiny": shiny, "streamlit": streamlit}[application](navigateur):
+                print(chemin)
         navigateur.close()

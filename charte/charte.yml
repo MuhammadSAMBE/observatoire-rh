@@ -12,6 +12,8 @@ couleurs:
   prune: "#A0245E"
   # nuance foncée du prune : survol des liens, dernière classe des dégradés
   prune_fonce: "#601036"
+  # prune intermédiaire : aplat discret sur un fond prune foncé (année mise en avant sur l'accueil du site)
+  prune_moyen: "#7D2450"
   # couleur secondaire : deuxième série des graphiques, mise en valeur ; jamais en texte sur fond blanc
   vert_eau: "#6FCBAE"
   # vert d'eau éclairci : fonds d'en-têtes de tableaux et d'encadrés, sous un texte foncé
@@ -53,3 +55,4 @@ contrastes:
   - [prune_fonce, blanc]
   - [blanc, prune_fonce]
   - [prune_fonce, vert_eau]
+  - [blanc, prune_moyen]

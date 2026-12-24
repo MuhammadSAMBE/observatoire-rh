@@ -65,7 +65,7 @@ Les schémas pandera vérifient en plus les types et les valeurs admises de chaq
 
 *Diffusion.* Vues agrégées avec secret statistique, seules exposées au tableau de bord.
 
-*Tests.* 73 tests dbt : génériques (unicité, non-nullité, relations, valeurs admises, valeurs positives, bornes), et singuliers (absences inférieures à la présence, absence de chevauchement après consolidation, secret statistique, cohérence entre effectifs et paie). 57 tests pytest complètent l'ensemble (pseudonymisation, secret, arrondi, schéma open data, projection, concordance des implémentations Python et R, charte, préparation du déploiement des applications).
+*Tests.* 73 tests dbt : génériques (unicité, non-nullité, relations, valeurs admises, valeurs positives, bornes), et singuliers (absences inférieures à la présence, absence de chevauchement après consolidation, secret statistique, cohérence entre effectifs et paie). 66 tests pytest complètent l'ensemble (pseudonymisation, secret, arrondi, schéma open data, projection, concordance des implémentations Python et R, charte, préparation du déploiement des applications, chiffres et graphiques de l'accueil du site).
 
 ## Diagnostic territorial
 

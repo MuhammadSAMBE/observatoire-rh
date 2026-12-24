@@ -8,13 +8,24 @@ import pytest
 
 APP = Path(__file__).resolve().parents[1] / "apps" / "streamlit_impact"
 sys.path.insert(0, str(APP))
-from scenario import Parametres, detail, effets  # noqa: E402
+from scenario import Parametres, classes_legende, detail, effets, par_commune  # noqa: E402
 
 
 @pytest.fixture(scope="module")
 def donnees():
     lire = lambda nom: pd.read_csv(APP / "donnees" / nom, dtype={"code_commune": str})  # noqa: E731
     return lire("flux_domicile_travail.csv"), lire("temps_trajet.csv")
+
+
+@pytest.mark.parametrize("accueil, prune_attendu", [("K04", False), ("K01", False), ("K03", True)])
+def test_legende_sans_classe_absente(donnees, accueil, prune_attendu):
+    # la couleur « allongé de plus de 15 min » n'apparaît dans la légende que si une commune de la carte la porte
+    flux, trajets = donnees
+    communes = pd.read_csv(APP / "donnees" / "communes.csv", dtype={"code_commune": str})
+    carte = par_commune(detail(flux, trajets, ["S02", "S03"], accueil), communes)
+    cles = [cle for cle, _ in classes_legende(carte)]
+    assert ("allonge" in cles) == prune_attendu
+    assert set(cles) == set(carte.classe)
 
 
 def test_scenario_par_defaut(donnees):

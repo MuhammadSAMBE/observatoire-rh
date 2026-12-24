@@ -20,12 +20,12 @@ website:
   site-url: "https://MuhammadSAMBE.github.io/observatoire-rh/"
   repo-url: "https://github.com/MuhammadSAMBE/observatoire-rh"
   page-navigation: false
+  search: false
   navbar:
+    title: "Mouhamed Sambe"
     background: light
-    collapse-below: lg
-    left:
-      - href: index.qmd
-        text: Accueil
+    collapse: false
+    right:
       - href: realisations/index.qmd
         text: Réalisations
       - href: cartes.qmd
@@ -35,8 +35,9 @@ website:
       - href: a-propos.qmd
         text: À propos
   page-footer:
-    left: "Département fictif, données RH simulées."
-    right: "Mouhamed Sambe, [mouhamedsambe4591@gmail.com](mailto:mouhamedsambe4591@gmail.com). [Code source](https://github.com/MuhammadSAMBE/observatoire-rh)"
+    left: "Mouhamed Sambe, [mouhamedsambe4591@gmail.com](mailto:mouhamedsambe4591@gmail.com)"
+    center: "Département fictif, données RH simulées"
+    right: "[Code source](https://github.com/MuhammadSAMBE/observatoire-rh)"
 
 format:
   html:

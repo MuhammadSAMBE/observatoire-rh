@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-from scenario import CLASSES_CARTE, JOURS_TRAVAILLES, SEUIL_COMMUNE, Parametres, detail, effets, par_commune
+from scenario import JOURS_TRAVAILLES, SEUIL_COMMUNE, Parametres, classes_legende, detail, effets, par_commune
 
 DONNEES = Path(__file__).parent / "donnees"
 # couleurs de la charte (charte/charte.yml, copiée dans donnees/charte.json par `python -m observatoire.charte`)
@@ -157,7 +157,7 @@ with onglet_scenario:
                           [max(p[0] for p in points), max(p[1] for p in points)]], padding=(24, 24))
         st_folium(carte, height=470, use_container_width=True, returned_objects=[])
         tailles = " ".join(f"{rond(GRIS, rayon(n))} {n}" for n in (5, 50, 200))
-        classes = "".join(f"<div>{rond(COULEUR_CLASSE[cle], 6)} {libelle}</div>" for cle, libelle in CLASSES_CARTE)
+        classes = "".join(f"<div>{rond(COULEUR_CLASSE[cle], 6)} {libelle}</div>" for cle, libelle in classes_legende(communes_carte))
         st.markdown(f"""<div style="display:flex;flex-wrap:wrap;gap:.4rem 2rem;font-size:.9rem;line-height:1.9">
 <div><div>{carre(TEXTE)} Site d'accueil</div><div>{carre(BLANC)} Site regroupé</div></div>
 <div><b>Trajet moyen des agents de la commune</b>{classes}</div>

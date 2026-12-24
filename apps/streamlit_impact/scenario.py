@@ -83,3 +83,9 @@ def par_commune(c: pd.DataFrame, communes: pd.DataFrame) -> pd.DataFrame:
     g = g[g.agents >= SEUIL_COMMUNE].copy()
     g["classe"] = g.ecart.map(classe_ecart)
     return g
+
+
+def classes_legende(communes_carte: pd.DataFrame) -> list[tuple[str, str]]:
+    """Classes de la légende : seulement celles qui figurent sur la carte, dans l'ordre de CLASSES_CARTE."""
+    presentes = set(communes_carte.classe)
+    return [(cle, libelle) for cle, libelle in CLASSES_CARTE if cle in presentes]

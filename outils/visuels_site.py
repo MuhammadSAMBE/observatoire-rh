@@ -1,11 +1,13 @@
-"""Visuels du portfolio : image d'ouverture, figures des pages et versions allégées (WebP) des cartes et captures.
+"""Visuels du portfolio : graphiques et cartes de l'accueil, figures des pages, versions allégées (WebP) des cartes
+et des captures.
 
 Lit le GeoPackage du diagnostic territorial, les fichiers agrégés de l'étude d'impact, les cartes, les captures, un
 bilan Excel et le rapport de qualité ; n'interroge pas la base. Les fichiers produits vont dans livrables/site/, que
 site/preparer.py copie dans le site.
 
 Usage (LibreOffice pour l'extrait du bilan) :
-    uv run --with pymupdf python outils/visuels_site.py
+    uv run --with pymupdf python outils/visuels_site.py          (tous les visuels)
+    uv run python outils/visuels_site.py accueil                 (graphiques et cartes de la page d'accueil seulement)
 """
 
 import json
@@ -16,13 +18,13 @@ from pathlib import Path
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from PIL import Image
 
-from observatoire.charte import (BLANC, GRIS, GRIS_CLAIR, GRIS_FONCE, PRUNE, TEXTE, VERT_EAU, appliquer_style, nombre)
+from observatoire.charte import GRIS_CLAIR, GRIS_FONCE, PRUNE, TEXTE, appliquer_style, nombre
 from observatoire.config import LIVRABLES, RACINE
 from observatoire.notes_bilans import figure_directions
-from observatoire.territoire import LIMITE_TERRITOIRE, largeur_flux
 
 IMPACT = RACINE / "apps" / "streamlit_impact"
 sys.path.insert(0, str(IMPACT))
@@ -148,32 +150,6 @@ def directions_etroit() -> Path:
         png = Path(dossier) / "directions.png"
         figure_directions(resume, png, etroit=True)
         return webp(Image.open(png).convert("RGB"), "note_bilan_absenteisme_2025_directions_etroit", 800)
-
-
-def ouverture() -> Path:
-    """Carte des flux domicile-travail sans habillage, sur fond transparent, pour l'ouverture de l'accueil."""
-    couche = lambda nom: gpd.read_file(GPKG, layer=nom)  # noqa: E731
-    dep, terr, sites, flux = couche("departement"), couche("territoires"), couche("sites"), couche("flux_domicile_travail")
-    fig = plt.figure(figsize=(12, 7.2))
-    ax = fig.add_axes((0, 0, 1, 1))
-    terr.plot(ax=ax, color=BLANC, edgecolor="none")
-    interieures = gpd.GeoSeries([terr.boundary.union_all().difference(dep.boundary.union_all().buffer(80))], crs=terr.crs)
-    interieures.plot(ax=ax, color=GRIS_CLAIR, lw=LIMITE_TERRITOIRE["lw"])
-    dep.boundary.plot(ax=ax, color=GRIS, lw=0.9)
-    f = flux.sort_values("agents")
-    f.plot(ax=ax, color=PRUNE, linewidth=1.3 * largeur_flux(f.agents.astype(float)), alpha=0.62, capstyle="round")
-    sites.plot(ax=ax, color=VERT_EAU, markersize=26, edgecolor=TEXTE, lw=0.6, zorder=5)
-    ax.set_axis_off()
-    xmin, ymin, xmax, ymax = dep.total_bounds
-    marge = 0.02 * (xmax - xmin)
-    ax.set_xlim(xmin - marge, xmax + marge)
-    ax.set_ylim(ymin - marge, ymax + marge)
-    ax.set_aspect("equal")
-    with tempfile.TemporaryDirectory() as dossier:
-        png = Path(dossier) / "ouverture.png"
-        fig.savefig(png, transparent=True, dpi=170, bbox_inches="tight", pad_inches=0)
-        plt.close(fig)
-        return webp(Image.open(png), "ouverture_flux", 2000)
 
 
 def scenarios() -> pd.DataFrame:
@@ -311,22 +287,218 @@ def vignettes_documents() -> list[Path]:
     return produits
 
 
+# Accueil : graphiques et cartes en HTML et SVG, sans couleur écrite : les classes sont stylées par site/charte.scss.
+# Chaque fragment est un bloc HTML brut que site/index.qmd inclut ; les textes de la page restent dans index.qmd.
+ACCUEIL = SORTIE / "accueil"
+FINE, INSECABLE = "\u202f", "\u00a0"
+LARGEUR_CARTE = 1000                  # unités du repère SVG des cartes, marge de 6 unités autour
+ECHELLE_ABSENTEISME = (6.2, 11.2)     # taux mensuel (%) aux bords bas et haut du graphique de l'absentéisme
+CLASSES_RESIDENCE = [2, 5, 10]        # agents pour 1 000 habitants : bornes des classes c0 à c3
+# villes nommées sur les cartes : place de l'étiquette (h au-dessus, g à gauche, c centrée)
+VILLES_FLUX = [("Montpellier", "h"), ("Béziers", "g"), ("Ganges", "g"), ("Lodève", "h")]
+VILLES_RESIDENCE = [("Montpellier", "c"), ("Béziers", "c"), ("Lodève", "h")]
+
+
+def fr(x: float, decimales: int = 1) -> str:
+    """Nombre au format français, espace fine insécable entre les milliers."""
+    return f"{x:,.{decimales}f}".replace(",", FINE).replace(".", ",")
+
+
+def bloc_html(html: str) -> str:
+    """Bloc HTML brut à inclure dans site/index.qmd."""
+    return f"```{{=html}}\n<!-- Fichier produit par outils/visuels_site.py : ne pas modifier. -->\n{html}\n```\n"
+
+
+class Projection:
+    """Lambert 93 vers le repère des cartes de l'accueil : le Département sur 1000 unités de large, nord en haut."""
+
+    def __init__(self, emprise):
+        self.x0, self.y0, x1, self.y1 = emprise
+        self.k = LARGEUR_CARTE / (x1 - self.x0)
+        self.hauteur = (self.y1 - self.y0) * self.k
+
+    @property
+    def viewbox(self) -> str:
+        return f"-6 -6 {LARGEUR_CARTE + 12} {self.hauteur + 12:.0f}"
+
+    def xy(self, x: float, y: float) -> tuple[float, float]:
+        return (x - self.x0) * self.k, (self.y1 - y) * self.k
+
+    def chemin(self, geometrie) -> str:
+        """Attribut d d'un path SVG (polygones fermés, lignes ouvertes), au dixième d'unité."""
+        traces = []
+
+        def trace(coords, ferme):
+            points = [self.xy(x, y) for x, y in coords]
+            texte = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in points)
+            traces.append(texte + ("Z" if ferme else ""))
+
+        geometries = getattr(geometrie, "geoms", [geometrie])
+        for g in geometries:
+            if g.geom_type == "Polygon":
+                for anneau in [g.exterior, *g.interiors]:
+                    trace(anneau.coords[:-1], True)
+            elif g.geom_type == "LineString":
+                trace(g.coords, False)
+            else:
+                traces.append(self.chemin(g))
+        return "".join(traces)
+
+    def etiquettes(self, communes, villes: list[tuple[str, str]]) -> str:
+        """Noms de villes posés sur la carte, au centre de leur commune (en % du cadre du SVG)."""
+        spans = []
+        for nom, place in villes:
+            p = communes[communes.nom_commune == nom].geometry.iloc[0].centroid
+            x, y = self.xy(p.x, p.y)
+            gauche, haut = 100 * (x + 6) / (LARGEUR_CARTE + 12), 100 * (y + 6) / (self.hauteur + 12)
+            spans.append(f'<span class="v {place}" style="left:{gauche:.1f}%;top:{haut:.1f}%">{nom}</span>')
+        return "".join(spans)
+
+
+def fonds_accueil():
+    """Couches du GeoPackage simplifiées ensemble (sans trou ni chevauchement), tolérance de 100 m (0,75 unité)."""
+    import shapely
+
+    couche = lambda nom: gpd.read_file(GPKG, layer=nom)  # noqa: E731
+    terr, communes = couche("territoires"), couche("communes")
+    terr["geometry"] = shapely.coverage_simplify(terr.geometry.values, 100)
+    communes["geometry"] = shapely.coverage_simplify(communes.geometry.values, 100)
+    contour = terr.union_all()
+    limites = terr.boundary.union_all().difference(contour.boundary.buffer(1))
+    return Projection(couche("departement").total_bounds), contour, limites, communes, couche("sites"), couche(
+        "flux_domicile_travail")
+
+
+def carte_flux_accueil(fonds) -> str:
+    proj, contour, limites, communes, sites, flux = fonds
+    f = flux.sort_values("agents")
+    mini, maxi = f.agents.min(), f.agents.max()
+    traits = "".join(f'<path d="{proj.chemin(r.geometry)}" stroke-width="{1 + 4.2 * (r.agents - mini) / (maxi - mini):.2f}"/>'
+                     for r in f.itertuples())
+    ronds = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2"/>' for x, y in (proj.xy(p.x, p.y) for p in sites.geometry))
+    return (f'<div class="carte"><svg viewBox="{proj.viewbox}" role="img" aria-label="Carte des trajets domicile-travail '
+            f'vers les sites du Département, concentrés sur Montpellier et Béziers">'
+            f'<path class="dep" d="{proj.chemin(contour)}"/><g class="ter"><path d="{proj.chemin(limites)}"/></g>'
+            f'<g class="flx">{traits}</g><g class="sit">{ronds}</g></svg>{proj.etiquettes(communes, VILLES_FLUX)}</div>')
+
+
+def carte_residence_accueil(fonds) -> str:
+    """Agents résidents pour 1 000 habitants par commune ; les communes sous le seuil de diffusion restent dans le fond."""
+    proj, contour, limites, communes, _, _ = fonds
+    diffusees = communes[communes.secret_statistique == "non"]
+    classe = pd.cut(diffusees.agents_pour_1000_hab, [0, *CLASSES_RESIDENCE, float("inf")], right=False, labels=False)
+    groupes = "".join(
+        f'<g class="c{c}">' + "".join(f'<path d="{proj.chemin(r.geometry)}"><title>{r.nom_commune.replace(chr(39), "’")}'
+                                      f'</title></path>' for r in diffusees[classe == c].itertuples()) + "</g>"
+        for c in range(len(CLASSES_RESIDENCE) + 1))
+    return (f'<div class="carte"><svg viewBox="{proj.viewbox}" role="img" aria-label="Agents résidents pour 1 000 habitants, '
+            f'par commune"><path class="fond" d="{proj.chemin(contour)}"/>{groupes}'
+            f'<g class="ter"><path d="{proj.chemin(limites)}"/></g></svg>'
+            f'{proj.etiquettes(communes, VILLES_RESIDENCE)}</div>')
+
+
+def candidats_accueil(s: pd.DataFrame) -> str:
+    """Trajet aller moyen après regroupement, par site candidat, et trajet actuel en pointillé."""
+    echelle = np.ceil(1.25 * s.trajet_apres.max())
+    meilleur = s.trajet_apres.idxmin()
+    lignes = "".join(
+        f'<div{" class=\"ok\"" if i == meilleur else ""}><span>{r.site.replace(chr(39), "’")}</span>'
+        f'<i style="--w:{100 * r.trajet_apres / echelle:.1f}%"></i>'
+        f'<b style="left:{100 * r.trajet_apres / echelle:.1f}%">{fr(r.trajet_apres)}{INSECABLE}min</b></div>'
+        for i, r in s.iterrows())
+    actuel = s.trajet_avant.iloc[0]
+    return (f'<div class="cand">{lignes}<em style="left:{100 * actuel / echelle:.1f}%">Aujourd’hui{FINE}: '
+            f'{fr(actuel)}{INSECABLE}min</em></div>')
+
+
+def absenteisme_accueil() -> str:
+    """Taux d'absentéisme mensuel (onglet Évolution du bilan trimestriel) et taux annuels des deux bilans annuels."""
+    feuille = pd.read_excel(LIVRABLES / "bilans" / "bilan_absenteisme_T3_2026.xlsx", sheet_name="Évolution", header=None)
+    debut = feuille.index[feuille[1] == "Mois"][0] + 1
+    serie = feuille.loc[debut:, [1, 3]].dropna()
+    serie = serie[serie[3].map(lambda v: isinstance(v, float))]
+    taux = 100 * serie[3].astype(float).to_numpy()
+    mois = serie[1].tolist()
+    annuel = json.loads((LIVRABLES / "bilans" / "bilan_absenteisme_2025.json").read_text(encoding="utf-8"))
+    moyennes = {2024: 100 * annuel["indicateurs_comparaison"]["taux_absenteisme"], 2025: 100 * annuel["indicateurs"]["taux_absenteisme"]}
+    bas, haut = ECHELLE_ABSENTEISME
+    pas = 1000 / (len(taux) - 1)
+    y = lambda v: 300 * (haut - v) / (haut - bas)  # noqa: E731
+    debut_annee = {int(m[-4:]): i for i, m in reversed(list(enumerate(mois)))}
+    courbe = "M" + "L".join(f"{i * pas:.1f} {y(v):.1f}" for i, v in enumerate(taux))
+    x0, x1 = debut_annee[2025] * pas, (debut_annee[2025] + 11) * pas
+    segments = "".join(f'<path class="moy" d="M{debut_annee[a] * pas:.1f} {y(v):.1f}L{(debut_annee[a] + 11) * pas:.1f} {y(v):.1f}"/>'
+                       for a, v in moyennes.items())
+    annees = "".join(f'<span class="x" style="left:{i * pas / 10:.1f}%">{a}</span>' for a, i in sorted(debut_annee.items()))
+    valeurs = "".join(f'<span class="m{" f" if a == 2025 else ""}" style="left:{(debut_annee[a] + 5.5) * pas / 10:.1f}%">'
+                      f'{fr(v)}{FINE}%</span>' for a, v in moyennes.items())
+    return (f'<div class="ligne"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Taux '
+            f'd’absentéisme mensuel de {mois[0].replace("janv.", "janvier")} à {mois[-1].replace("sept.", "septembre")}{FINE}; '
+            f'moyenne {fr(moyennes[2024])}{FINE}% en 2024 et {fr(moyennes[2025])}{FINE}% en 2025">'
+            f'<rect class="an" x="{x0:.1f}" y="0" width="{x1 - x0:.1f}" height="300"/><path class="mois" d="{courbe}"/>'
+            f'{segments}</svg>{annees}{valeurs}</div>')
+
+
+def anomalies_accueil() -> str:
+    """Une pastille par anomalie du contrôle qualité : lignes écartées (bloquantes), puis avertissements."""
+    liste = pd.read_excel(LIVRABLES / "qualite" / "anomalies.xlsx", sheet_name="Anomalies", header=4).dropna(subset=["Gravité"])
+    ecartees, signalees = (liste["Gravité"] == "bloquante").sum(), (liste["Gravité"] == "avertissement").sum()
+    assert ecartees + signalees == len(liste)
+    rond = lambda n: f'<circle cx="{5 + 10 * (n % 21)}" cy="{5 + 10 * (n // 21)}" r="3.6"/>'  # noqa: E731
+    total = ecartees + signalees
+    return (f'<svg class="pts" viewBox="0 0 210 {10 * -(-total // 21)}" role="img" aria-label="{fr(total, 0)} anomalies{FINE}: '
+            f'{fr(ecartees, 0)} lignes écartées, {fr(signalees, 0)} signalées">'
+            f'<g class="e">{"".join(rond(n) for n in range(ecartees))}</g>'
+            f'<g class="s">{"".join(rond(n) for n in range(ecartees, total))}</g></svg>'
+            f'<p class="cle"><span><i class="e"></i>{fr(ecartees, 0)} écartées</span>'
+            f'<span><i class="s"></i>{fr(signalees, 0)} signalées</span></p>')
+
+
+def departs_accueil() -> str:
+    """Départs à la retraite projetés par année ; les cinq premières années en blanc."""
+    from observatoire import prospective
+
+    resultat = prospective.synthese()
+    par_an = resultat["departs"].groupby("annee").departs.sum()
+    premiere = par_an.index.min()
+    barres = "".join(f'<div{" class=\"p\"" if a < premiere + 5 else ""}><i style="height:{100 * d / par_an.max():.1f}%">'
+                     f'<b>{fr(d, 0)}</b></i><span>{a}</span></div>' for a, d in par_an.items())
+    return f'<div class="deps">{barres}</div>'
+
+
+def fragments_accueil(s: pd.DataFrame | None = None) -> dict[str, str]:
+    """Les six graphiques et cartes de la page d'accueil, par nom de fichier (tests/test_accueil.py les compare)."""
+    s = scenarios() if s is None else s
+    fonds = fonds_accueil()
+    contenus = {"carte_flux": carte_flux_accueil(fonds), "candidats": candidats_accueil(s), "absenteisme": absenteisme_accueil(),
+                "anomalies": anomalies_accueil(), "departs": departs_accueil(), "carte_residence": carte_residence_accueil(fonds)}
+    return {nom: bloc_html(html) for nom, html in contenus.items()}
+
+
+def accueil(s: pd.DataFrame | None = None) -> list[Path]:
+    ACCUEIL.mkdir(parents=True, exist_ok=True)
+    produits = []
+    for nom, contenu in fragments_accueil(s).items():
+        chemin = ACCUEIL / f"{nom}.html"
+        chemin.write_text(contenu, encoding="utf-8")
+        produits.append(chemin)
+    return produits
+
+
 def produire() -> None:
     SORTIE.mkdir(parents=True, exist_ok=True)
     s = scenarios()
-    produits = [ouverture(), figure_candidats(s), figure_candidats(s, etroit=True), tableau_kilometres(s), extrait_bilan(),
+    produits = [*accueil(s), figure_candidats(s), figure_candidats(s, etroit=True), tableau_kilometres(s), extrait_bilan(),
                 extrait_rapport_qualite(), extrait_rapport_qualite(4, 560, "extrait_rapport_qualite_etroit", masquer=(2, 5, 7))]
     # cartes : versions allégées pour la galerie
     for nom in ("carte_flux_domicile_travail", "carte_residence_agents", "carte_absenteisme_sites"):
         produits.append(recadrer(CARTES / f"{nom}.png", nom, largeur=1800))
     produits.append(recadrer(CAPTURES / "carte_interactive.png", "carte_interactive", largeur=1600))
     # captures des applications, un élément par image (outils/capturer_applications.py)
-    for nom in ("streamlit_carte_castelnau", "streamlit_carte_saint_jean", "streamlit_tableau", "shiny_departs", "shiny_departs_etroit",
+    for nom in ("streamlit_carte_castelnau", "streamlit_carte_saint_jean", "streamlit_tableau",
                 "streamlit_carte_castelnau_etroit", "streamlit_carte_saint_jean_etroit", "shiny_pyramide_10_ans_etroit",
                 "shiny_pyramide_10_ans"):
         produits.append(recadrer(CAPTURES / f"{nom}.png", nom, largeur=1400))
-    # aperçu de la carte de résidence pour l'accueil, sans le titre ni les sources de la carte
-    produits.append(recadrer(CARTES / "carte_residence_agents.png", "apercu_residence", (0.0, 0.125, 1.0, 0.9), 1600))
     # figures des notes (sans titre intégré : le titre est donné par la page)
     for nom in ("note_bilan_absenteisme_2025_directions", "synthese_departs"):
         produits.append(recadrer(FIGURES / f"{nom}.png", nom, largeur=1440))
@@ -348,4 +520,8 @@ def produire() -> None:
 
 
 if __name__ == "__main__":
-    produire()
+    if sys.argv[1:] == ["accueil"]:
+        for chemin in accueil():
+            print(f"{chemin.relative_to(RACINE)}  {chemin.stat().st_size / 1024:.0f} Ko")
+    else:
+        produire()

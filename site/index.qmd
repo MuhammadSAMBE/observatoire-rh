@@ -4,191 +4,54 @@ description: "Infocentre, bilans d'absentéisme, tableau de bord, études et car
 page-layout: full
 ---
 
-::: {.column-screen}
-::: {.ouverture}
-::: {.texte}
-# L'observatoire RH d'un Département
+<!-- Mosaïque de blocs bord à bord, chaque bloc mène à sa page. Graphiques et cartes : outils/visuels_site.py accueil. -->
 
-[Les données RH d'un Département, vérifiées puis mises en bilans, tableau de bord, études et cartes. Tous les chiffres viennent d'une même base.]{.chapo}
+```{=html}
+<div class="mos column-screen">
+<header class="ti"><span id="contenu"></span><h1>L’observatoire RH d’un Département</h1><p>5 568 agents, 86 sites, une seule base de données.</p><div class="bas"><a class="bt" href="realisations/index.html">Voir les réalisations</a><a class="bt" href="a-propos.html">Me contacter</a><p class="mention">Département fictif, données RH simulées</p></div></header>
+<a class="t ca" href="cartes.html">
+```
 
-::: {.boutons}
-[Voir les réalisations](realisations/index.qmd){.bouton}
-[Voir les applications](applications.qmd){.bouton .bouton-second}
-:::
+{{< include ../livrables/site/accueil/carte_flux.html >}}
 
-[Projet personnel. Département fictif, données RH simulées.]{.mention}
-:::
+```{=html}
+<p>Trajets domicile-travail de 5 agents ou plus</p></a>
+<a class="t im" href="realisations/etude-impact.html"><h2>Castelnau-le-Lez, le site qui allonge le moins les trajets</h2><p>550 agents à regrouper, trajet aller moyen</p><div class="bas">
+```
 
-::: {.image}
-![](visuels/ouverture_flux.webp){.no-lightbox fig-alt="Carte de l'Hérault : traits prune entre les communes de résidence et les sites du Département, très concentrés vers Montpellier et Béziers." width="1884" height="1224"}
+{{< include ../livrables/site/accueil/candidats.html >}}
 
-[Trajets domicile-travail de 5 agents ou plus. En vert d'eau : les sites.]{.legende-carte}
-:::
-:::
-:::
+```{=html}
+</div></a>
+<a class="t ab" href="realisations/bilans.html"><h2>L’absentéisme baisse de 0,3 point en 2025</h2><p>Taux mensuel et moyenne annuelle</p><div class="bas">
+```
 
-::: {.column-screen .bande .bande-prune}
-::: {.conteneur}
-## La collectivité en quatre chiffres
+{{< include ../livrables/site/accueil/absenteisme.html >}}
 
-::: {.chiffres}
-::: {.chiffre}
-[5 568]{.valeur}
+```{=html}
+</div></a>
+<a class="t qu" href="realisations/infocentre.html"><h2>377 anomalies repérées avant les calculs</h2><div class="bas">
+```
 
-agents sur emploi permanent en septembre 2026
-:::
+{{< include ../livrables/site/accueil/anomalies.html >}}
 
-::: {.chiffre}
-[8,2 %]{.valeur}
+```{=html}
+</div></a>
+<a class="t re" href="realisations/prospective.html"><h2>Environ 740 départs en retraite d’ici 2031</h2><div class="bas">
+```
 
-d'absentéisme pour raison de santé en 2025
-:::
+{{< include ../livrables/site/accueil/departs.html >}}
 
-::: {.chiffre}
-[740]{.valeur}
+```{=html}
+</div></a>
+<a class="t me" href="cartes.html"><h2>La métropole loge la moitié des agents</h2><p class="cle"><span>Agents pour 1 000 habitants :</span><span><i class="c0"></i>moins de 2</span><span><i class="c1"></i>2 à 5</span><span><i class="c2"></i>5 à 10</span><span><i class="c3"></i>10 et plus</span><span><i class="nd"></i>non diffusé</span></p>
+```
 
-départs à la retraite attendus d'ici 2031
-:::
+{{< include ../livrables/site/accueil/carte_residence.html >}}
 
-::: {.chiffre}
-[+11,4 M€]{.valeur}
-
-de cotisations retraite en 2028
-:::
-:::
-
-[Source : infocentre RH, données simulées.]{.source}
-:::
-:::
-
-::: {.column-screen .bande}
-::: {.conteneur}
-## Six réalisations
-
-::: {.realisation}
-::: {.image}
-::: {.d-none .d-sm-block}
-![](visuels/streamlit_carte_castelnau.webp){fig-alt="Carte de l'application pour un regroupement à Castelnau-le-Lez : communes de résidence en gris ou vert d'eau, aucune en prune ; carré noir du site d'accueil et carrés blancs des deux maisons des solidarités de Montpellier, avec leur légende."}
-:::
-
-::: {.d-sm-none}
-![](visuels/streamlit_carte_castelnau_etroit.webp){fig-alt="Carte de l'application pour un regroupement à Castelnau-le-Lez : communes de résidence en gris ou vert d'eau, aucune en prune ; carré noir du site d'accueil et carrés blancs des deux maisons des solidarités de Montpellier, avec leur légende."}
-:::
-
-[Carte de l'application, scénario Castelnau-le-Lez.]{.source}
-:::
-
-::: {.texte}
-### Castelnau-le-Lez allonge le moins les trajets des 550 agents à regrouper
-
-Quatre sites comparés : trajets, kilomètres, télétravail.
-
-[Voir l'étude d'impact](realisations/etude-impact.qmd){.lien-suite}
-:::
-:::
-
-::: {.realisation .inverse}
-::: {.image}
-![](visuels/apercu_residence.webp){fig-alt="Carte des agents résidents pour 1 000 habitants par commune de l'Hérault, en quatre classes de prune, communes en secret statistique hachurées."}
-:::
-
-::: {.texte}
-### La métropole loge la moitié des agents et concentre 56 % des postes
-
-Résidence, trajets et absentéisme par site.
-
-[Voir les cartes](cartes.qmd){.lien-suite}
-:::
-:::
-
-::: {.paire .paire-basse}
-::: {.bloc}
-::: {.image}
-::: {.d-none .d-sm-block}
-![](visuels/extrait_bilan_2025.webp){fig-alt="Extrait du bilan Excel 2025 : premières lignes du tableau des indicateurs, dont le taux d'absentéisme pour raison de santé, 8,2 % en 2025 contre 8,5 % en 2024."}
-:::
-
-::: {.d-sm-none}
-![](visuels/extrait_bilan_2025_etroit.webp){fig-alt="Extrait du bilan Excel 2025, colonnes indicateur, 2025 et écart : taux d'absentéisme pour raison de santé 8,2 %, en baisse de 0,3 point."}
-:::
-:::
-
-### 8,2 % d'absentéisme en 2025, en baisse de 0,3 point
-
-Deux bilans Excel et leurs notes, sans retouche.
-
-[Voir les bilans](realisations/bilans.qmd){.lien-suite}
-:::
-
-::: {.bloc}
-::: {.image}
-::: {.d-none .d-sm-block}
-![](visuels/metabase_indicateurs.webp){fig-alt="Trois indicateurs du tableau de bord Metabase en septembre 2026 : 8,4 % d'absentéisme, 5,3 % pour maladie ordinaire, 18,0 M€ de coût direct, avec leur écart sur un an."}
-:::
-
-::: {.d-sm-none}
-![](visuels/metabase_indicateurs_etroit.webp){fig-alt="Trois indicateurs du tableau de bord Metabase en septembre 2026 : 8,4 % d'absentéisme, 5,3 % pour maladie ordinaire, 18,0 M€ de coût direct, avec leur écart sur un an."}
-:::
-:::
-
-### Neuf indicateurs clés, comparés à l'année précédente
-
-Un tableau de bord filtrable par direction et par mois.
-
-[Voir le tableau de bord](realisations/tableau-de-bord.qmd){.lien-suite}
-:::
-:::
-
-::: {.paire}
-::: {.bloc}
-::: {.image}
-::: {.d-none .d-sm-block}
-![](visuels/shiny_departs.webp){fig-alt="Graphique de l'application de prospective : départs à la retraite par année et par catégorie, de 125 en 2027 à 184 en 2036."}
-:::
-
-::: {.d-sm-none}
-![](visuels/shiny_departs_etroit.webp){fig-alt="Graphique de l'application de prospective : départs à la retraite par année et par catégorie, de 125 en 2027 à 184 en 2036."}
-:::
-:::
-
-### 740 départs à la retraite attendus d'ici 2031
-
-Départs et masse salariale projetés sur dix ans.
-
-[Voir la prospective](realisations/prospective.qmd){.lien-suite}
-:::
-
-::: {.bloc}
-::: {.image}
-::: {.d-none .d-sm-block}
-![](visuels/extrait_rapport_qualite.webp){fig-alt="Premières lignes du tableau des contrôles du rapport qualité : règle, table, contrôle, gravité, lignes contrôlées et anomalies."}
-:::
-
-::: {.d-sm-none}
-![](visuels/extrait_rapport_qualite_etroit.webp){fig-alt="Trois premières lignes du tableau des contrôles du rapport qualité : règle, contrôle, gravité et nombre d'anomalies."}
-:::
-:::
-
-### 377 anomalies détectées avant le chargement de l'infocentre
-
-18 règles contrôlent chaque extraction avant la base.
-
-[Voir l'infocentre](realisations/infocentre.qmd){.lien-suite}
-:::
-:::
-:::
-:::
-
-::: {.column-screen .bande .bande-serree .bande-vert}
-::: {.conteneur .appel}
-::: {.texte}
-## Deux applications à manipuler
-
-Choisir un site, régler le télétravail et voir les chiffres changer.
-:::
-
-::: {.boutons}
-[Voir les applications](applications.qmd){.bouton .bouton-grand}
-:::
-:::
-:::
+```{=html}
+</a>
+<a class="t ta" href="realisations/tableau-de-bord.html"><h2>Le tableau de bord, comparé à l’an dernier</h2><p>Septembre 2026, douze mois glissants</p><dl><div><dt>absentéisme, +0,3 pt</dt><dd class="n">8,4 %</dd></div><div><dt>maladie ordinaire, +0,1 pt</dt><dd class="n">5,3 %</dd></div><div><dt>coût direct, +0,4 M€</dt><dd class="n">18,0 M€</dd></div></dl></a>
+<section class="ap"><h2>Deux applications à manipuler</h2><div><a class="bt" href="applications.html">Étude d’impact</a><a class="bt" href="applications.html">Prospective RH</a></div></section>
+</div>
+```
