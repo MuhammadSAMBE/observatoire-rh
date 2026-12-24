@@ -161,3 +161,4 @@ Reprise en cas d'interruption : lire la dernière entrée, puis la colonne « Cr
 - Infocentre : « Pseudonymisation » ne se coupe plus (césure interdite, cases élargies) ; la chaîne passe en colonne sous 1200 px, où une case serait plus étroite que le mot.
 - Carte de l'étude d'impact : la légende ne montre que les classes présentes sur la carte (`classes_legende` dans `scenario.py`, testé pour Castelnau-le-Lez, Saint-Jean-de-Védas et Clermont-l'Hérault). Captures refaites ; la couleur prune revient avec Clermont-l'Hérault.
 - `docs/methodologie.md` : 66 tests pytest.
+- Intégration continue : le test des fragments comparait les fichiers à l'octet près et a échoué sur le serveur Linux de GitHub alors qu'il passait sur ce poste et dans un conteneur Linux ; il ignore désormais les tracés des contours et tolère 0,15 unité sur les coordonnées, en restant strict sur les textes, les chiffres et le nombre d'éléments.

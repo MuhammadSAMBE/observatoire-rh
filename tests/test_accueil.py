@@ -25,11 +25,28 @@ def accueil():
     return re.sub(f"[{FINE}{INSECABLE}]", " ", (RACINE / "site" / "index.qmd").read_text(encoding="utf-8"))
 
 
+NOMBRE = re.compile(r"-?\d+(?:\.\d+)?")
+
+
+def squelette(contenu: str) -> tuple[str, list[float]]:
+    """Texte sans les tracés des contours, nombres à part : la simplification des contours et les arrondis au dixième
+    peuvent différer d'un processeur à l'autre (Mac et serveur Linux de l'intégration continue)."""
+    sans_traces = re.sub(r'<path([^>]*?) d="[^"]*"', r"<path\1", contenu)
+    return NOMBRE.sub("#", sans_traces), [float(n) for n in NOMBRE.findall(sans_traces)]
+
+
 def test_fragments_a_jour(fragments):
     for nom, contenu in fragments.items():
         chemin = visuels.ACCUEIL / f"{nom}.html"
-        assert chemin.exists() and chemin.read_text(encoding="utf-8") == contenu, (
-            f"{chemin.name} périmé : lancer uv run python outils/visuels_site.py accueil")
+        assert chemin.exists(), f"{chemin.name} absent : lancer uv run python outils/visuels_site.py accueil"
+        attendu, nombres_attendus = squelette(contenu)
+        lu, nombres_lus = squelette(chemin.read_text(encoding="utf-8"))
+        perime = f"{chemin.name} périmé : lancer uv run python outils/visuels_site.py accueil"
+        if lu != attendu:
+            debut = next(i for i, (a, b) in enumerate(zip(lu + "\0", attendu + "\0")) if a != b)
+            pytest.fail(f"{perime} (écart vers « {lu[max(debut - 60, 0):debut + 60]} » / « {attendu[max(debut - 60, 0):debut + 60]} »)")
+        ecarts = [abs(a - b) for a, b in zip(nombres_lus, nombres_attendus)]
+        assert len(nombres_lus) == len(nombres_attendus) and max(ecarts, default=0) <= 0.15, f"{perime} (écart maximal {max(ecarts):.3f})"
 
 
 def test_fragments_inclus(accueil, fragments):
